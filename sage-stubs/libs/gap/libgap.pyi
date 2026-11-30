@@ -1,15 +1,60 @@
 # Generated from the pinned Sage 10.7 source tree.
-from collections.abc import Iterable
-
 from sage.libs.gap.context_managers import GlobalVariableContext
-from sage.libs.gap.element import GapElement
+from sage.libs.gap.element import (
+    GapElement,
+    GapElement_Boolean,
+    GapElement_Function,
+    GapElement_Integer,
+    GapElement_List,
+)
 from sage.rings.integer import Integer
+from sage.structure.parent import Parent
 
-class Gap:
+class Gap(Parent[GapElement]):
+    # GAP global functions resolved by libgap.pyx:762. The declarations
+    # distinguish known functions from other dynamically resolved globals.
+    ActionHomomorphism: GapElement_Function[GapElement]
+    Centralizer: GapElement_Function[GapElement]
+    DoubleCosets: GapElement_Function[GapElement_List]
+    Elements: GapElement_Function[GapElement_List]
+    EpimorphismFromFreeGroup: GapElement_Function[GapElement]
+    ExtRepOfObj: GapElement_Function[GapElement_List]
+    FreeGroup: GapElement_Function[GapElement]
+    GeneratorsOfGroup: GapElement_Function[GapElement_List]
+    Group: GapElement_Function[GapElement]
+    GroupHomomorphismByImages: GapElement_Function[GapElement]
+    Image: GapElement_Function[GapElement]
+    Int: GapElement_Function[GapElement_Integer | GapElement_Boolean]
+    Intersection: GapElement_Function[GapElement]
+    IsSubgroup: GapElement_Function[GapElement_Boolean]
+    IsSubset: GapElement_Function[GapElement_Boolean]
+    LLLReducedGramMat: GapElement_Function[GapElement]
+    Normalizer: GapElement_Function[GapElement]
+    NullspaceIntMat: GapElement_Function[GapElement_List]
+    NullspaceMat: GapElement_Function[GapElement_List]
+    OnPoints: GapElement_Function[GapElement]
+    OnRight: GapElement_Function[GapElement]
+    OnSets: GapElement_Function[GapElement]
+    OnTuples: GapElement_Function[GapElement]
+    OnTuplesSets: GapElement_Function[GapElement]
+    One: GapElement_Function[GapElement]
+    Orbit: GapElement_Function[GapElement_List]
+    Orbits: GapElement_Function[GapElement_List]
+    PermList: GapElement_Function[GapElement]
+    Position: GapElement_Function[GapElement_Integer | GapElement_Boolean]
+    PreImage: GapElement_Function[GapElement]
+    PreImagesRepresentative: GapElement_Function[GapElement]
+    RepresentativeAction: GapElement_Function[GapElement]
+    Size: GapElement_Function[GapElement]
+    Stabilizer: GapElement_Function[GapElement]
+    Subgroup: GapElement_Function[GapElement]
+    TrivialSubgroup: GapElement_Function[GapElement]
+    ZmodnZ: GapElement_Function[GapElement]
+    fail: GapElement_Boolean
     # libgap.pyx:479: ``None`` when GAP returns no value.
     def eval(self, gap_command: str) -> GapElement | None: ...
     def load_package(self, pkg: str) -> GapElement: ...
-    def function_factory(self, function_name: str) -> GapElement: ...
+    def function_factory(self, function_name: str) -> GapElement_Function: ...
     def set_global(self, variable: str, value: object) -> None: ...
     def unset_global(self, variable: str) -> None: ...
     def get_global(self, variable: str) -> GapElement: ...
@@ -18,7 +63,8 @@ class Gap:
     def zero(self) -> GapElement: ...
     def one(self) -> GapElement: ...
     def __init__(self) -> None: ...
-    def __dir__(self) -> Iterable[str]: ...
+    def __repr__(self) -> str: ...
+    def __dir__(self) -> list[str]: ...
     def __getattr__(self, name: str) -> GapElement: ...
     # libgap.pyx:796: the object count, ``TotalMemoryAllocated()`` and the
     # ``GasmanStatistics()`` record, converted by ``.sage()``.
