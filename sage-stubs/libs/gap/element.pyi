@@ -1,6 +1,9 @@
 from collections.abc import Mapping, Sequence
 from typing import Generic, TypeVar, overload
 
+from sage.combinat.permutation import Permutation
+from sage.groups.perm_gps.permgroup import PermutationGroup_generic
+from sage.groups.perm_gps.permgroup_element import PermutationGroupElement
 from sage.matrix.matrix import Matrix
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.integer import Integer
@@ -87,6 +90,13 @@ class GapElement_List(GapElement):
     def vector(self, ring: None = None) -> FreeModuleElement[RingElement]: ...
     @overload
     def vector(self, ring: Ring[_Scalar]) -> FreeModuleElement[_Scalar]: ...
+
+class GapElement_Permutation(GapElement):
+    # element.pyx:3279-3305: the optional group parent selects the Sage representation.
+    @overload
+    def sage(self, parent: None = None) -> Permutation: ...
+    @overload
+    def sage(self, parent: PermutationGroup_generic) -> PermutationGroupElement: ...
 
 # element.pyx:3326-3463: GAP records are keyed by strings and iterate over pairs.
 class GapElement_Record(GapElement):

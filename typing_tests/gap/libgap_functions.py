@@ -1,5 +1,8 @@
 from typing import assert_type
 
+from sage.combinat.permutation import Permutation
+from sage.groups.perm_gps.permgroup import PermutationGroup_generic
+from sage.groups.perm_gps.permgroup_element import PermutationGroupElement
 from sage.libs.gap.element import (
     GapElement,
     GapElement_Boolean,
@@ -7,6 +10,7 @@ from sage.libs.gap.element import (
     GapElement_Integer,
     GapElement_List,
     GapElement_MethodProxy,
+    GapElement_Permutation,
     GapElement_Record,
     GapSageValue,
 )
@@ -68,3 +72,13 @@ def check_list_and_integer_conversion(
     assert_type(values.vector(ZZ), FreeModuleElement[Integer])
     # iter() supports the real Python sequence protocol, without a fabricated __iter__.
     assert_type(next(iter(values)), GapElement)
+
+
+def check_permutation_conversion(parent: PermutationGroup_generic) -> None:
+    value = assert_type(
+        libgap.PermList([2, 1]), GapElement_Permutation | GapElement_Boolean
+    )
+    if isinstance(value, GapElement_Permutation):
+        assert_type(value.sage(), Permutation)
+        assert_type(value.sage(parent), PermutationGroupElement)
+        assert_type(libgap.ListPerm(value), GapElement_List)

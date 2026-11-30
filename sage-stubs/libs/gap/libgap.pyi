@@ -6,6 +6,7 @@ from sage.libs.gap.element import (
     GapElement_Function,
     GapElement_Integer,
     GapElement_List,
+    GapElement_Permutation,
     GapElement_Record,
 )
 from sage.rings.integer import Integer
@@ -29,6 +30,7 @@ class Gap(Parent[GapElement]):
     Intersection: GapElement_Function[GapElement]
     IsSubgroup: GapElement_Function[GapElement_Boolean]
     IsSubset: GapElement_Function[GapElement_Boolean]
+    ListPerm: GapElement_Function[GapElement_List]
     # GAP Reference Manual §25.5-2: result is a record with remainder,
     # relations, and transformation components.
     LLLReducedGramMat: GapElement_Function[GapElement_Record]
@@ -43,7 +45,8 @@ class Gap(Parent[GapElement]):
     One: GapElement_Function[GapElement]
     Orbit: GapElement_Function[GapElement_List]
     Orbits: GapElement_Function[GapElement_List]
-    PermList: GapElement_Function[GapElement]
+    # GAP Reference Manual §42.5-2: invalid image lists return fail.
+    PermList: GapElement_Function[GapElement_Permutation | GapElement_Boolean]
     Position: GapElement_Function[GapElement_Integer | GapElement_Boolean]
     PreImage: GapElement_Function[GapElement]
     PreImagesRepresentative: GapElement_Function[GapElement]
