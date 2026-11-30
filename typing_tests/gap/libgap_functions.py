@@ -6,6 +6,8 @@ from sage.libs.gap.element import (
     GapElement_Function,
     GapElement_List,
     GapElement_MethodProxy,
+    GapElement_Record,
+    GapSageValue,
 )
 from sage.libs.gap.libgap import libgap
 
@@ -35,3 +37,13 @@ def check_dynamic_function_and_procedure() -> None:
     procedure = libgap.function_factory("Add")
     assert_type(procedure(libgap([]), 3), GapElement | None)
     assert_type(libgap.GlobalRandomSource, GapElement)
+
+
+def check_lll_gram_record() -> None:
+    result = assert_type(libgap.LLLReducedGramMat([[2, 1], [1, 2]]), GapElement_Record)
+    assert_type(result["transformation"], GapElement)
+    assert_type(result["remainder"], GapElement)
+    assert_type(result.sage(), dict[str, GapSageValue])
+    for key, value in result:
+        assert_type(key, str)
+        assert_type(value, GapElement)

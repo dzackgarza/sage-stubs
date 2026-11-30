@@ -6,6 +6,7 @@ from sage.libs.gap.element import (
     GapElement_Function,
     GapElement_Integer,
     GapElement_List,
+    GapElement_Record,
 )
 from sage.rings.integer import Integer
 from sage.structure.parent import Parent
@@ -28,7 +29,9 @@ class Gap(Parent[GapElement]):
     Intersection: GapElement_Function[GapElement]
     IsSubgroup: GapElement_Function[GapElement_Boolean]
     IsSubset: GapElement_Function[GapElement_Boolean]
-    LLLReducedGramMat: GapElement_Function[GapElement]
+    # GAP Reference Manual §25.5-2: result is a record with remainder,
+    # relations, and transformation components.
+    LLLReducedGramMat: GapElement_Function[GapElement_Record]
     Normalizer: GapElement_Function[GapElement]
     NullspaceIntMat: GapElement_Function[GapElement_List]
     NullspaceMat: GapElement_Function[GapElement_List]
