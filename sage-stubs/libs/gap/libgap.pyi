@@ -39,9 +39,10 @@ class Gap(Parent[GapElement]):
     NullspaceMat: GapElement_Function[GapElement_List]
     OnPoints: GapElement_Function[GapElement]
     OnRight: GapElement_Function[GapElement]
-    OnSets: GapElement_Function[GapElement]
-    OnTuples: GapElement_Function[GapElement]
-    OnTuplesSets: GapElement_Function[GapElement]
+    # GAP Reference Manual §§41.2-4, 41.2-5, 41.2-10: list-valued actions.
+    OnSets: GapElement_Function[GapElement_List]
+    OnTuples: GapElement_Function[GapElement_List]
+    OnTuplesSets: GapElement_Function[GapElement_List]
     One: GapElement_Function[GapElement]
     Orbit: GapElement_Function[GapElement_List]
     Orbits: GapElement_Function[GapElement_List]
@@ -52,6 +53,8 @@ class Gap(Parent[GapElement]):
     PreImagesRepresentative: GapElement_Function[GapElement]
     RepresentativeAction: GapElement_Function[GapElement]
     Size: GapElement_Function[GapElement]
+    # GAP Reference Manual §39.22-4: a list of generators, not necessarily minimal.
+    SmallGeneratingSet: GapElement_Function[GapElement_List]
     Stabilizer: GapElement_Function[GapElement]
     Subgroup: GapElement_Function[GapElement]
     TrivialSubgroup: GapElement_Function[GapElement]

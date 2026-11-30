@@ -82,3 +82,16 @@ def check_permutation_conversion(parent: PermutationGroup_generic) -> None:
         assert_type(value.sage(), Permutation)
         assert_type(value.sage(parent), PermutationGroupElement)
         assert_type(libgap.ListPerm(value), GapElement_List)
+
+
+def check_group_actions_and_small_generators() -> None:
+    permutation = libgap.PermList([2, 3, 1])
+    if isinstance(permutation, GapElement_Permutation):
+        group = libgap.Group([permutation])
+        assert_type(libgap.SmallGeneratingSet(group), GapElement_List)
+        assert_type(libgap.OnPoints(1, permutation), GapElement)
+        assert_type(libgap.OnRight(permutation, permutation), GapElement)
+        assert_type(libgap.OnSets([1, 3], permutation), GapElement_List)
+        assert_type(libgap.OnTuples([1, 3], permutation), GapElement_List)
+        assert_type(libgap.OnTuplesSets([[1, 3]], permutation), GapElement_List)
+        assert_type(libgap.Orbit(group, [1, 3], libgap.OnSets), GapElement_List)
