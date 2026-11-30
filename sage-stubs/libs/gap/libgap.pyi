@@ -16,6 +16,9 @@ class Gap(Parent[GapElement]):
     # GAP global functions resolved by libgap.pyx:762. The declarations
     # distinguish known functions from other dynamically resolved globals.
     ActionHomomorphism: GapElement_Function[GapElement]
+    # GAP Reference Manual §§21.4-2, 21.4-5: side-effect-only list operations.
+    Add: GapElement_Function[None]
+    Append: GapElement_Function[None]
     Centralizer: GapElement_Function[GapElement]
     DoubleCosets: GapElement_Function[GapElement_List]
     Elements: GapElement_Function[GapElement_List]

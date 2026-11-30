@@ -29,6 +29,9 @@ type GapSageValue = (
 class GapElement(RingElement):
     # element.pyx:833: the attribute must be a GAP function, bound to self.
     def __getattr__(self, name: str) -> GapElement_MethodProxy: ...
+    # GAP Reference Manual §§21.4-2, 21.4-5; element.pyx:2848 binds self.
+    Add: GapElement_MethodProxy[None]
+    Append: GapElement_MethodProxy[None]
     GeneratorsOfGroup: GapElement_MethodProxy[GapElement_List]
     IsomorphismFpGroupByGenerators: GapElement_MethodProxy[GapElement]
     # GAP Reference Manual §§32.3-7, 47.4-3, 37.6-8.

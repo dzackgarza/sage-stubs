@@ -48,6 +48,15 @@ def check_dynamic_function_and_procedure() -> None:
     assert_type(procedure(libgap([]), 3), GapElement | None)
     assert_type(libgap.GlobalRandomSource, GapElement)
 
+    # GAP Reference Manual 21.4-2 and 21.4-5: neither procedure returns a value.
+    values = libgap([1, 2])
+    assert_type(libgap.Add, GapElement_Function[None])
+    assert_type(libgap.Append, GapElement_Function[None])
+    assert_type(values.Add, GapElement_MethodProxy[None])
+    assert_type(values.Append, GapElement_MethodProxy[None])
+    values.Add(3)
+    libgap.Append(values, [4, 5])
+
 
 def check_lll_gram_record() -> None:
     result = assert_type(libgap.LLLReducedGramMat([[2, 1], [1, 2]]), GapElement_Record)
