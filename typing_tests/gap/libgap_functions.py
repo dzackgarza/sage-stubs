@@ -4,12 +4,18 @@ from sage.libs.gap.element import (
     GapElement,
     GapElement_Boolean,
     GapElement_Function,
+    GapElement_Integer,
     GapElement_List,
     GapElement_MethodProxy,
     GapElement_Record,
     GapSageValue,
 )
 from sage.libs.gap.libgap import libgap
+from sage.matrix.matrix import Matrix
+from sage.modules.free_module_element import FreeModuleElement
+from sage.rings.integer import Integer
+from sage.rings.integer_ring import ZZ
+from sage.structure.element import RingElement
 
 
 def check_libgap_group_operations() -> None:
@@ -47,3 +53,18 @@ def check_lll_gram_record() -> None:
     for key, value in result:
         assert_type(key, str)
         assert_type(value, GapElement)
+
+
+def check_list_and_integer_conversion(
+    entry: GapElement_Integer, values: GapElement_List
+) -> None:
+    assert_type(entry.sage(), Integer)
+    assert_type(entry.sage(ZZ), Integer)
+    assert_type(entry.sage(int), int)
+    assert_type(entry.is_C_int(), bool)
+    assert_type(values.matrix(), Matrix[RingElement])
+    assert_type(values.matrix(ZZ), Matrix[Integer])
+    assert_type(values.vector(), FreeModuleElement[RingElement])
+    assert_type(values.vector(ZZ), FreeModuleElement[Integer])
+    # iter() supports the real Python sequence protocol, without a fabricated __iter__.
+    assert_type(next(iter(values)), GapElement)
