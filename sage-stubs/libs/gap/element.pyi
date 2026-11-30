@@ -31,6 +31,10 @@ class GapElement(RingElement):
     def __getattr__(self, name: str) -> GapElement_MethodProxy: ...
     GeneratorsOfGroup: GapElement_MethodProxy[GapElement_List]
     IsomorphismFpGroupByGenerators: GapElement_MethodProxy[GapElement]
+    # GAP Reference Manual §§32.3-7, 47.4-3, 37.6-8.
+    Range: GapElement_MethodProxy[GapElement]
+    RelatorsOfFpGroup: GapElement_MethodProxy[GapElement_List]
+    LetterRepAssocWord: GapElement_MethodProxy[GapElement_List]
     Representative: GapElement_MethodProxy[GapElement]
     def __copy__(self) -> GapElement: ...
     def deepcopy(self, mut: bool) -> GapElement: ...

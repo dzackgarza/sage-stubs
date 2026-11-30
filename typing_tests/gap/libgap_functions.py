@@ -95,3 +95,15 @@ def check_group_actions_and_small_generators() -> None:
         assert_type(libgap.OnTuples([1, 3], permutation), GapElement_List)
         assert_type(libgap.OnTuplesSets([[1, 3]], permutation), GapElement_List)
         assert_type(libgap.Orbit(group, [1, 3], libgap.OnSets), GapElement_List)
+
+
+def check_finite_group_presentation() -> None:
+    permutation = libgap.PermList([2, 1])
+    if isinstance(permutation, GapElement_Permutation):
+        group = libgap.Group([permutation])
+        isomorphism = group.IsomorphismFpGroupByGenerators([permutation])
+        fp_group = assert_type(isomorphism.Range(), GapElement)
+        relators = assert_type(fp_group.RelatorsOfFpGroup(), GapElement_List)
+        for relator in iter(relators):
+            letters = assert_type(relator.LetterRepAssocWord(), GapElement_List)
+            assert_type(next(iter(letters)), GapElement)
