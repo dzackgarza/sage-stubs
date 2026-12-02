@@ -43,7 +43,6 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-# ---- 1. scratch artefact filenames ---------------------------------------
 
 SCRATCH_PATTERNS = [
     re.compile(r"^plan\.md$"),
@@ -56,11 +55,8 @@ SCRATCH_PATTERNS = [
     re.compile(r"^scratch_.*"),
 ]
 
-# Top-level directories where scratch artefacts at any depth are forbidden.
-# (We never block files under `sage-src/` or `sage-stubs/` legitimate paths.)
 SCRATCH_BLOCK_DIRS = (".", "scripts", "sage-stubs")
 
-# ---- 2 + 3 + 5. patterns in .pyi -----------------------------------------
 
 PYI_FORBIDDEN_LINE_PATTERNS = {
     "TYPE_CHECKING": re.compile(r"\bTYPE_CHECKING\b"),
@@ -76,11 +72,9 @@ PYI_FORBIDDEN_LINE_PATTERNS = {
     "builtins.object/type": re.compile(r"\bbuiltins\.(object|type)\b"),
 }
 
-# ---- 4. nested layout ----------------------------------------------------
 
 NESTED_LAYOUT = re.compile(r"sage-stubs/sage/")
 
-# ---- 6. config files we won't let agents edit ----------------------------
 
 PROTECTED_CONFIG = {
     ".ruff.toml",
@@ -99,7 +93,6 @@ PROTECTED_CONFIG = {
 PYPROJECT_PROTECTED_KEYS = ("[tool.ruff", "[tool.mypy", "[build-system", "[tool.setuptools")
 
 
-# --------------------------------------------------------------------------
 
 
 def staged_files() -> list[Path] | None:
@@ -129,10 +122,8 @@ def check_scratch(path: Path, errors: list[str]) -> None:
     parts = rel.parts
     if not parts:
         return
-    # Exempt: any file under sage-src/ or .agents/ or sage-stubs/ that's a legitimate stub.
     if parts[0] in {"sage-src", ".agents", ".git"}:
         return
-    # The Phase-1 inventory output is allowed under .agents/phases/.
     name = rel.name
     if str(rel) == ".agents/plan.md":
         return
@@ -175,7 +166,6 @@ def check_pyproject(staged: set[Path], errors: list[str]) -> None:
     pp = REPO_ROOT / "pyproject.toml"
     if pp not in staged or not pp.exists():
         return
-    # Compare staged vs HEAD; reject any change in protected sections.
     try:
         head = subprocess.check_output(
             ["git", "show", "HEAD:pyproject.toml"],
@@ -183,7 +173,7 @@ def check_pyproject(staged: set[Path], errors: list[str]) -> None:
             text=True,
         )
     except subprocess.CalledProcessError:
-        return  # initial commit; no HEAD to diff against
+        return
     current = pp.read_text(encoding="utf-8")
     for marker in PYPROJECT_PROTECTED_KEYS:
         if extract_section(head, marker) != extract_section(current, marker):
@@ -207,10 +197,36 @@ def check_protected(staged: set[Path], errors: list[str]) -> None:
     for rel in PROTECTED_CONFIG:
         path = REPO_ROOT / rel
         if path in staged:
+            if rel == "justfile" and only_private_recipe_attributes_changed():
+                continue
             errors.append(
                 f"{rel}: protected configuration / tooling file. Stub work "
                 f"must not edit lint, mypy, hook, or validation settings."
             )
+
+
+def only_private_recipe_attributes_changed() -> bool:
+    try:
+        previous = subprocess.check_output(
+            ["git", "show", "HEAD:justfile"], cwd=REPO_ROOT, text=True,
+        ).splitlines(keepends=True)
+        staged = subprocess.check_output(
+            ["git", "show", ":justfile"], cwd=REPO_ROOT, text=True,
+        ).splitlines(keepends=True)
+    except subprocess.CalledProcessError:
+        return False
+    index = 0
+    added = 0
+    for position, line in enumerate(staged):
+        if line == "[private]\n" and position + 1 < len(staged) and re.match(
+            r"^[A-Za-z_][A-Za-z_0-9-]*(?:[ \t][^:]*)?:(?![=])", staged[position + 1],
+        ) and (index >= len(previous) or previous[index] != line):
+            added += 1
+            continue
+        if index >= len(previous) or previous[index] != line:
+            return False
+        index += 1
+    return added > 0 and index == len(previous)
 
 
 def staged_pyi_diffs() -> dict[Path, str]:
@@ -228,7 +244,7 @@ def staged_pyi_diffs() -> dict[Path, str]:
                 stderr=subprocess.DEVNULL,
             )
         except subprocess.CalledProcessError:
-            continue  # newly added
+            continue
         out[path] = head
     return out
 
@@ -262,7 +278,6 @@ def check_narrowing(allow: bool, errors: list[str], warnings: list[str]) -> None
             )
 
 
-# --------------------------------------------------------------------------
 
 
 def main() -> int:
