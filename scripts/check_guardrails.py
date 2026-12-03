@@ -15,7 +15,8 @@ Checks:
      /`typing.Union` / `builtins.object` / `builtins.type` imports in
      `.pyi` (use modern PEP 604/585 form).
   6. No edits to lint, mypy, ruff, hook, or validation configuration
-     (only `[tool.setuptools] packages` may be edited in `pyproject.toml`).
+     (only appending package registrations is permitted in protected
+     `pyproject.toml` sections).
   7. No destructive narrowing: a staged `.pyi` may not REMOVE existing
      top-level `class` / `def` definitions that were present in the
      previous version (warning unless `--allow-narrow` is set, since
@@ -39,6 +40,7 @@ import ast
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -90,7 +92,12 @@ PROTECTED_CONFIG = {
     "justfile",
 }
 
-PYPROJECT_PROTECTED_KEYS = ("[tool.ruff", "[tool.mypy", "[build-system", "[tool.setuptools")
+PYPROJECT_PROTECTED_KEYS = (
+    ("tool", "ruff"),
+    ("tool", "mypy"),
+    ("build-system",),
+    ("tool", "setuptools"),
+)
 
 
 
@@ -162,35 +169,98 @@ def check_layout(path: Path, errors: list[str]) -> None:
         )
 
 
-def check_pyproject(staged: set[Path], errors: list[str]) -> None:
-    pp = REPO_ROOT / "pyproject.toml"
-    if pp not in staged or not pp.exists():
-        return
-    try:
-        head = subprocess.check_output(
-            ["git", "show", "HEAD:pyproject.toml"],
-            cwd=REPO_ROOT,
-            text=True,
+def toml_value(data: object, keys: tuple[str, ...]) -> object:
+    for key in keys:
+        if not isinstance(data, dict) or key not in data:
+            return None
+        data = data[key]
+    return data
+
+
+def same_toml(previous: object, current: object) -> bool:
+    if type(previous) is not type(current):
+        return False
+    if isinstance(previous, dict) and isinstance(current, dict):
+        return previous.keys() == current.keys() and all(
+            same_toml(value, current[key]) for key, value in previous.items()
         )
-    except subprocess.CalledProcessError:
-        return
-    current = pp.read_text(encoding="utf-8")
-    for marker in PYPROJECT_PROTECTED_KEYS:
-        if extract_section(head, marker) != extract_section(current, marker):
-            errors.append(
-                f"pyproject.toml: section starting with `{marker}` was "
-                f"modified. Only `[tool.setuptools] packages` may be edited "
-                f"by stub tasks."
+    if isinstance(previous, list) and isinstance(current, list):
+        return len(previous) == len(current) and all(
+            same_toml(a, b) for a, b in zip(previous, current, strict=True)
+        )
+    return previous == current
+
+
+def registration_location(section: object) -> tuple[dict[str, object], str] | None:
+    if not isinstance(section, dict):
+        return None
+    if isinstance(section.get("packages"), list):
+        return section, "packages"
+    find = toml_value(section, ("packages", "find"))
+    if isinstance(find, dict) and isinstance(find.get("include"), list):
+        return find, "include"
+    return None
+
+
+def setuptools_append_only(previous: object, current: object) -> bool:
+    old_location = registration_location(previous)
+    new_location = registration_location(current)
+    if old_location is None or new_location is None:
+        return False
+    old_table, old_key = old_location
+    new_table, new_key = new_location
+    if old_key != new_key:
+        return False
+    old = old_table[old_key]
+    new = new_table[new_key]
+    if not isinstance(old, list) or not isinstance(new, list):
+        return False
+    if len(new) <= len(old) or not same_toml(old, new[:len(old)]):
+        return False
+    if not all(isinstance(entry, str) and entry for entry in new[len(old):]):
+        return False
+    new_table[new_key] = old
+    return same_toml(previous, current)
+
+
+def check_pyproject(files: set[Path], errors: list[str], *, index: bool) -> None:
+    pp = REPO_ROOT / "pyproject.toml"
+    try:
+        if index:
+            changed = subprocess.check_output(
+                ["git", "diff", "--cached", "--name-only", "--no-renames", "--", "pyproject.toml"],
+                cwd=REPO_ROOT,
+                text=True,
             )
+            if not changed:
+                return
+            current_text = subprocess.check_output(
+                ["git", "show", ":pyproject.toml"], cwd=REPO_ROOT, text=True,
+            )
+        elif pp in files:
+            current_text = pp.read_text(encoding="utf-8")
+        else:
+            return
+        head_text = subprocess.check_output(
+            ["git", "show", "HEAD:pyproject.toml"], cwd=REPO_ROOT, text=True,
+        )
+        head = tomllib.loads(head_text)
+        current = tomllib.loads(current_text)
+    except (OSError, UnicodeError, subprocess.CalledProcessError, tomllib.TOMLDecodeError) as exc:
+        errors.append(f"pyproject.toml: cannot compare protected configuration: {exc}")
+        return
 
-
-def extract_section(text: str, marker: str) -> str:
-    """Return the slice of `text` from `marker` until the next `[` heading."""
-    i = text.find(marker)
-    if i == -1:
-        return ""
-    end = text.find("\n[", i + len(marker))
-    return text[i:end] if end != -1 else text[i:]
+    for keys in PYPROJECT_PROTECTED_KEYS:
+        old = toml_value(head, keys)
+        new = toml_value(current, keys)
+        if same_toml(old, new):
+            continue
+        if keys == ("tool", "setuptools") and setuptools_append_only(old, new):
+            continue
+        errors.append(
+            f"pyproject.toml: protected table [{'.'.join(keys)}] was modified. "
+            "Only appending package names or discovery includes is permitted."
+        )
 
 
 def check_protected(staged: set[Path], errors: list[str]) -> None:
@@ -310,7 +380,7 @@ def main() -> int:
         check_pyi(path, errors)
         check_layout(path, errors)
 
-    check_pyproject(staged_set, errors)
+    check_pyproject(staged_set, errors, index=not args.all and not args.files)
     check_protected(staged_set, errors)
     if not args.all and not args.files:
         check_narrowing(args.allow_narrow, errors, warnings)

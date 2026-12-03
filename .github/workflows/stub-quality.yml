@@ -94,6 +94,11 @@ jobs:
           fi
           exit "$status"
 
+      - name: Exercise the package-registration commit guard
+        id: guardrails_regression
+        continue-on-error: true
+        run: python tests/guardrails_regression.py
+
       - name: Run repository guardrails over the complete tree
         id: guardrails
         continue-on-error: true
@@ -135,15 +140,17 @@ jobs:
           RUFF_FORMAT: ${{ steps.ruff_format.outcome }}
           CHECK_STUBS: ${{ steps.check_stubs.outcome }}
           GUARDRAILS: ${{ steps.guardrails.outcome }}
+          GUARDRAILS_REGRESSION: ${{ steps.guardrails_regression.outcome }}
           COMPILE: ${{ steps.compile.outcome }}
           QUALITY_CONFIG: ${{ steps.quality_config.outcome }}
         run: |
-          printf 'ruff=%s\nruff_format=%s\ncheck_stubs=%s\nguardrails=%s\ncompile=%s\nquality_config=%s\n' \
-            "$RUFF" "$RUFF_FORMAT" "$CHECK_STUBS" "$GUARDRAILS" "$COMPILE" "$QUALITY_CONFIG"
+          printf 'ruff=%s\nruff_format=%s\ncheck_stubs=%s\nguardrails=%s\nguardrails_regression=%s\ncompile=%s\nquality_config=%s\n' \
+            "$RUFF" "$RUFF_FORMAT" "$CHECK_STUBS" "$GUARDRAILS" "$GUARDRAILS_REGRESSION" "$COMPILE" "$QUALITY_CONFIG"
           [[ "$RUFF" == success ]]
           [[ "$RUFF_FORMAT" == success ]]
           [[ "$CHECK_STUBS" == success ]]
           [[ "$GUARDRAILS" == success ]]
+          [[ "$GUARDRAILS_REGRESSION" == success ]]
           [[ "$COMPILE" == success ]]
           [[ "$QUALITY_CONFIG" == success ]]
 
