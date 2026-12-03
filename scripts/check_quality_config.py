@@ -8,8 +8,10 @@ files, enable a baseline, or weaken the strict configurations.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import subprocess
 import sys
 import tomllib
 from pathlib import Path
@@ -33,9 +35,18 @@ def require_text(path: Path, needles: list[str], errors: list[str]) -> str:
     return text
 
 
-def check_pyproject(errors: list[str]) -> None:
-    path = ROOT / "pyproject.toml"
-    data = tomllib.loads(path.read_text(encoding="utf-8"))
+def check_pyproject(errors: list[str], *, staged: bool) -> None:
+    try:
+        if staged:
+            text = subprocess.check_output(
+                ["git", "show", ":pyproject.toml"], cwd=ROOT, text=True,
+            )
+        else:
+            text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        data = tomllib.loads(text)
+    except (OSError, UnicodeError, subprocess.CalledProcessError, tomllib.TOMLDecodeError) as exc:
+        fail(f"pyproject.toml: cannot read configuration: {exc}", errors)
+        return
 
     mypy = data.get("tool", {}).get("mypy", {})
     required_true = {
@@ -176,8 +187,11 @@ def check_semgrep(errors: list[str]) -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--staged", action="store_true", help="read pyproject.toml from the Git index")
+    args = parser.parse_args()
     errors: list[str] = []
-    check_pyproject(errors)
+    check_pyproject(errors, staged=args.staged)
     check_basedpyright(errors)
     check_workflows(errors)
     check_hook(errors)

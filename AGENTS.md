@@ -48,7 +48,9 @@ git submodule update --init --depth 1
 
 After this, every commit runs `ruff` + `scripts/check_stubs.py` +
 `scripts/check_guardrails.py` + `mypy --strict` on the staged `.pyi`
-files, and prints current coverage. **Do not skip this step.**
+files, checks the staged quality configuration, and prints current coverage
+as an informational signal. Full-tree mypy, basedpyright, Semgrep, and
+semantic-debt checks run in CI. **Do not skip this step.**
 
 ## How to work on the plan
 
@@ -202,9 +204,11 @@ runs automatically in the pre-commit hook.
 - **No lint or type-check relaxation.** Stub tasks must not edit
   `pyproject.toml` to weaken Ruff, mypy, hook, or validation settings.
   The only permitted `pyproject.toml` change for ordinary stub work is
-  adding a real package path under `[tool.setuptools] packages`. The
-  hook checks the protected sections (`[tool.ruff`, `[tool.mypy`,
-  `[build-system`) against `HEAD` and rejects any edit.
+  appending a real package registration to the existing
+  `[tool.setuptools] packages` or `[tool.setuptools.packages.find] include`
+  list. The hook compares the staged TOML with `HEAD`: all other values
+  in the setuptools, Ruff, mypy and build-system tables (including nested
+  tables) must be unchanged.
 - **No scratch artefacts in the repo.** Do not commit helper scripts,
   extraction scripts, inventories, plans, temporary tests, or generated
   notes such as `plan.md` (at repo root), `test_*.py`, `generate_*.py`,
@@ -240,9 +244,10 @@ inheritance.
 ## Package registration
 
 When adding a stub for a new module path, add the corresponding package
-to `pyproject.toml` under `[tool.setuptools] packages` if not already
-present. This is the **only** permitted edit to `pyproject.toml` for
-stub tasks.
+to the existing `pyproject.toml` registration list (`[tool.setuptools]`
+`packages` or `[tool.setuptools.packages.find]` `include`) if not already
+present. Append the entry without removing or replacing existing entries.
+This is the **only** permitted edit to `pyproject.toml` for stub tasks.
 
 ## Measuring progress
 
@@ -268,6 +273,7 @@ just queue       # outstanding-work queue (plan frontier + claimable tasks)
 just check       # ruff + check_stubs + check_guardrails + mypy --strict
 just lint        # ruff + check_stubs only (no mypy)
 just guardrails  # check_guardrails on staged set
+python3 tests/guardrails_regression.py  # package registration / real hook regression
 just coverage    # current parity report
 ```
 
