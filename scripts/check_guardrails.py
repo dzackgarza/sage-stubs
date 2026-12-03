@@ -223,7 +223,9 @@ def setuptools_append_only(previous: object, current: object) -> bool:
     return same_toml(previous, current)
 
 
-def check_pyproject(files: set[Path], errors: list[str], *, index: bool) -> None:
+def check_pyproject(
+    files: set[Path], errors: list[str], *, index: bool, full_tree: bool,
+) -> None:
     pp = REPO_ROOT / "pyproject.toml"
     try:
         if index:
@@ -237,7 +239,7 @@ def check_pyproject(files: set[Path], errors: list[str], *, index: bool) -> None
             current_text = subprocess.check_output(
                 ["git", "show", ":pyproject.toml"], cwd=REPO_ROOT, text=True,
             )
-        elif pp in files:
+        elif full_tree or pp in files:
             current_text = pp.read_text(encoding="utf-8")
         else:
             return
@@ -406,7 +408,7 @@ def main() -> int:
         check_pyi(path, errors)
         check_layout(path, errors)
 
-    check_pyproject(staged_set, errors, index=not args.all and not args.files)
+    check_pyproject(staged_set, errors, index=not args.all and not args.files, full_tree=args.all)
     check_protected(staged_set, errors, index=not args.all and not args.files, full_tree=args.all)
     if not args.all and not args.files:
         check_narrowing(args.allow_narrow, errors, warnings)

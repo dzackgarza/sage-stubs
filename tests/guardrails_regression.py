@@ -180,6 +180,18 @@ class GuardrailRegistration(unittest.TestCase):
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             self.assertIn("pyproject.toml", result.stderr)
 
+    def test_missing_worktree_configuration_fails(self) -> None:
+        repo = self.make_repo()
+        (repo / "pyproject.toml").unlink()
+        for args in (["--all"], ["--files", "pyproject.toml"]):
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    [sys.executable, "scripts/check_guardrails.py", *args],
+                    cwd=repo, text=True, capture_output=True,
+                )
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn("pyproject.toml", result.stderr)
+
     def test_missing_or_invalid_index_configuration_fails(self) -> None:
         for invalid in (None, "[invalid"):
             with self.subTest(invalid=invalid):
