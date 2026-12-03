@@ -263,28 +263,54 @@ def check_pyproject(files: set[Path], errors: list[str], *, index: bool) -> None
         )
 
 
-def check_protected(staged: set[Path], errors: list[str]) -> None:
-    for rel in PROTECTED_CONFIG:
-        path = REPO_ROOT / rel
-        if path in staged:
-            if rel == "justfile" and only_private_recipe_attributes_changed():
-                continue
-            errors.append(
-                f"{rel}: protected configuration / tooling file. Stub work "
-                f"must not edit lint, mypy, hook, or validation settings."
-            )
+def check_protected(
+    files: set[Path], errors: list[str], *, index: bool, full_tree: bool,
+) -> None:
+    paths = sorted(
+        rel for rel in PROTECTED_CONFIG
+        if index or full_tree or REPO_ROOT / rel in files
+    )
+    if not paths:
+        return
+    try:
+        comparison = "--cached" if index else "HEAD"
+        changed = set(subprocess.check_output(
+            ["git", "diff", comparison, "--name-only", "--no-renames", "-z", "--", *paths],
+            cwd=REPO_ROOT, text=True,
+        ).split("\0"))
+        if not index:
+            changed.update(subprocess.check_output(
+                ["git", "ls-files", "--others", "-z", "--", *paths],
+                cwd=REPO_ROOT, text=True,
+            ).split("\0"))
+    except (OSError, UnicodeError, subprocess.CalledProcessError) as exc:
+        errors.append(f"Cannot compare protected configuration: {exc}")
+        return
+    for rel in paths:
+        if rel not in changed:
+            continue
+        if rel == "justfile" and only_private_recipe_attributes_changed(index=index):
+            continue
+        errors.append(
+            f"{rel}: protected configuration / tooling file. Stub work "
+            f"must not edit lint, mypy, hook, or validation settings."
+        )
 
 
-def only_private_recipe_attributes_changed() -> bool:
+def only_private_recipe_attributes_changed(*, index: bool) -> bool:
     try:
         previous = subprocess.check_output(
             ["git", "show", "HEAD:justfile"], cwd=REPO_ROOT, text=True,
         ).splitlines(keepends=True)
-        staged = subprocess.check_output(
-            ["git", "show", ":justfile"], cwd=REPO_ROOT, text=True,
-        ).splitlines(keepends=True)
-    except subprocess.CalledProcessError:
+        if index:
+            current = subprocess.check_output(
+                ["git", "show", ":justfile"], cwd=REPO_ROOT, text=True,
+            )
+        else:
+            current = (REPO_ROOT / "justfile").read_text(encoding="utf-8")
+    except (OSError, UnicodeError, subprocess.CalledProcessError):
         return False
+    staged = current.splitlines(keepends=True)
     index = 0
     added = 0
     for position, line in enumerate(staged):
@@ -381,7 +407,7 @@ def main() -> int:
         check_layout(path, errors)
 
     check_pyproject(staged_set, errors, index=not args.all and not args.files)
-    check_protected(staged_set, errors)
+    check_protected(staged_set, errors, index=not args.all and not args.files, full_tree=args.all)
     if not args.all and not args.files:
         check_narrowing(args.allow_narrow, errors, warnings)
 

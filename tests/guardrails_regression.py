@@ -42,6 +42,7 @@ FIXTURE_FILES = (
     "scripts/check_guardrails.py",
     "scripts/check_quality_config.py",
     ".githooks/pre-commit",
+    "justfile",
     "pyrightconfig.json",
     ".github/workflows/stub-quality.yml",
     ".github/workflows/populate-stubs.yml",
@@ -61,12 +62,12 @@ class GuardrailRegistration(unittest.TestCase):
         self.git(repo, "config", "user.name", "Guardrail fixture")
         self.git(repo, "config", "user.email", "fixture@example.invalid")
         (repo / "pyproject.toml").write_text(baseline, encoding="utf-8")
-        self.git(repo, "add", "pyproject.toml")
-        self.git(repo, "commit", "--quiet", "-m", "Baseline configuration")
         for name in FIXTURE_FILES:
             target = repo / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, target)
+        self.git(repo, "add", "pyproject.toml", *FIXTURE_FILES)
+        self.git(repo, "commit", "--quiet", "-m", "Baseline configuration")
         return repo
 
     @staticmethod
@@ -77,13 +78,47 @@ class GuardrailRegistration(unittest.TestCase):
         (repo / "pyproject.toml").write_text(text, encoding="utf-8")
         self.git(repo, "add", "pyproject.toml")
 
-    def assert_hook(self, repo: Path, accepted: bool) -> None:
+    def assert_hook(self, repo: Path, accepted: bool, subject: str = "pyproject.toml") -> None:
         result = subprocess.run(
             ["bash", ".githooks/pre-commit"], cwd=repo, text=True, capture_output=True,
         )
         self.assertEqual(result.returncode, 0 if accepted else 1, result.stdout + result.stderr)
         if not accepted:
-            self.assertIn("pyproject.toml", result.stderr)
+            self.assertIn(subject, result.stderr)
+
+    def test_full_tree_distinguishes_protected_files_from_edits(self) -> None:
+        repo = self.make_repo()
+        for args in (["--all"], ["--files", "justfile"]):
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    [sys.executable, "scripts/check_guardrails.py", *args],
+                    cwd=repo, text=True, capture_output=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        recipe = repo / "justfile"
+        recipe.write_text(recipe.read_text(encoding="utf-8") + "\nextra:\n    echo altered\n", encoding="utf-8")
+        for args in (["--all"], ["--files", "justfile"]):
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    [sys.executable, "scripts/check_guardrails.py", *args],
+                    cwd=repo, text=True, capture_output=True,
+                )
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn("justfile: protected configuration", result.stderr)
+        recipe.unlink()
+        result = subprocess.run(
+            [sys.executable, "scripts/check_guardrails.py", "--all"],
+            cwd=repo, text=True, capture_output=True,
+        )
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("justfile: protected configuration", result.stderr)
+
+    def test_staged_protected_file_deletion_and_rename_are_rejected(self) -> None:
+        for operation in (("rm", "justfile"), ("mv", "justfile", "renamed.just")):
+            with self.subTest(operation=operation):
+                repo = self.make_repo()
+                self.git(repo, *operation)
+                self.assert_hook(repo, False, "justfile: protected configuration")
 
     def test_appends_in_both_existing_package_layouts(self) -> None:
         for baseline, old, new in (
