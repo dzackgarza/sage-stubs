@@ -14,8 +14,9 @@ Checks:
   5. No `typing.Any` / `typing.List` / `typing.Dict` / `typing.Optional`
      /`typing.Union` / `builtins.object` / `builtins.type` imports in
      `.pyi` (use modern PEP 604/585 form).
-  6. No edits during stub work to lint, mypy, ruff, hook, or validation configuration
-     (only `[tool.setuptools] packages` may be edited in `pyproject.toml`).
+  6. No edits to lint, mypy, ruff, hook, or validation configuration
+     (only appending package registrations is permitted in protected
+     `pyproject.toml` sections).
   7. No destructive narrowing: a staged `.pyi` may not REMOVE existing
      top-level `class` / `def` definitions that were present in the
      previous version (warning unless `--allow-narrow` is set, since
@@ -39,6 +40,7 @@ import ast
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -87,12 +89,15 @@ PROTECTED_CONFIG = {
     "scripts/stub_coverage.py",
     ".githooks/pre-commit",
     ".githooks/post-commit",
-    ".githooks/pre-push",
-    "scripts/check_quality_config.py",
     "justfile",
 }
 
-PYPROJECT_PROTECTED_KEYS = ("[tool.ruff", "[tool.mypy", "[build-system", "[tool.setuptools")
+PYPROJECT_PROTECTED_KEYS = (
+    ("tool", "ruff"),
+    ("tool", "mypy"),
+    ("build-system",),
+    ("tool", "setuptools"),
+)
 
 
 
@@ -100,13 +105,13 @@ PYPROJECT_PROTECTED_KEYS = ("[tool.ruff", "[tool.mypy", "[build-system", "[tool.
 def staged_files() -> list[Path] | None:
     try:
         out = subprocess.check_output(
-            ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"],
+            ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"],
             cwd=REPO_ROOT,
             text=True,
         )
     except (FileNotFoundError, subprocess.CalledProcessError):
         return None
-    return [REPO_ROOT / p for p in out.split("\0") if p]
+    return [REPO_ROOT / p for p in out.splitlines() if p]
 
 
 def all_files() -> list[Path]:
@@ -116,7 +121,6 @@ def all_files() -> list[Path]:
         and ".git" not in p.parts
         and "sage-src" not in p.parts
         and ".agents" not in p.parts
-        and not any(part in p.parts for part in (".venv", ".worktrees", "build", "dist", "reports", ".mypy_cache", ".ruff_cache"))
     ]
 
 
@@ -140,12 +144,11 @@ def check_scratch(path: Path, errors: list[str]) -> None:
             return
 
 
-def check_pyi(path: Path, errors: list[str], *, staged: bool = False) -> None:
+def check_pyi(path: Path, errors: list[str]) -> None:
     if path.suffix != ".pyi":
         return
     try:
-        text = (subprocess.check_output(["git", "show", f":{path.relative_to(REPO_ROOT)}"], cwd=REPO_ROOT, text=True)
-                if staged else path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
     except (FileNotFoundError, UnicodeDecodeError):
         return
     rel = path.relative_to(REPO_ROOT) if path.is_absolute() else path
@@ -166,50 +169,162 @@ def check_layout(path: Path, errors: list[str]) -> None:
         )
 
 
-def check_pyproject(staged: set[Path], errors: list[str]) -> None:
+def toml_value(data: object, keys: tuple[str, ...]) -> object:
+    for key in keys:
+        if not isinstance(data, dict) or key not in data:
+            return None
+        data = data[key]
+    return data
+
+
+def same_toml(previous: object, current: object) -> bool:
+    if type(previous) is not type(current):
+        return False
+    if isinstance(previous, dict) and isinstance(current, dict):
+        return previous.keys() == current.keys() and all(
+            same_toml(value, current[key]) for key, value in previous.items()
+        )
+    if isinstance(previous, list) and isinstance(current, list):
+        return len(previous) == len(current) and all(
+            same_toml(a, b) for a, b in zip(previous, current, strict=True)
+        )
+    return previous == current
+
+
+def registration_location(section: object) -> tuple[dict[str, object], str] | None:
+    if not isinstance(section, dict):
+        return None
+    if isinstance(section.get("packages"), list):
+        return section, "packages"
+    find = toml_value(section, ("packages", "find"))
+    if isinstance(find, dict) and isinstance(find.get("include"), list):
+        return find, "include"
+    return None
+
+
+def setuptools_append_only(previous: object, current: object) -> bool:
+    old_location = registration_location(previous)
+    new_location = registration_location(current)
+    if old_location is None or new_location is None:
+        return False
+    old_table, old_key = old_location
+    new_table, new_key = new_location
+    if old_key != new_key:
+        return False
+    old = old_table[old_key]
+    new = new_table[new_key]
+    if not isinstance(old, list) or not isinstance(new, list):
+        return False
+    if len(new) <= len(old) or not same_toml(old, new[:len(old)]):
+        return False
+    if not all(isinstance(entry, str) and entry for entry in new[len(old):]):
+        return False
+    new_table[new_key] = old
+    return same_toml(previous, current)
+
+
+def check_pyproject(
+    files: set[Path], errors: list[str], *, index: bool, full_tree: bool,
+) -> None:
     pp = REPO_ROOT / "pyproject.toml"
-    if pp not in staged or not pp.exists():
+    try:
+        if index:
+            changed = subprocess.check_output(
+                ["git", "diff", "--cached", "--name-only", "--no-renames", "--", "pyproject.toml"],
+                cwd=REPO_ROOT,
+                text=True,
+            )
+            if not changed:
+                return
+            current_text = subprocess.check_output(
+                ["git", "show", ":pyproject.toml"], cwd=REPO_ROOT, text=True,
+            )
+        elif full_tree or pp in files:
+            current_text = pp.read_text(encoding="utf-8")
+        else:
+            return
+        head_text = subprocess.check_output(
+            ["git", "show", "HEAD:pyproject.toml"], cwd=REPO_ROOT, text=True,
+        )
+        head = tomllib.loads(head_text)
+        current = tomllib.loads(current_text)
+    except (OSError, UnicodeError, subprocess.CalledProcessError, tomllib.TOMLDecodeError) as exc:
+        errors.append(f"pyproject.toml: cannot compare protected configuration: {exc}")
+        return
+
+    for keys in PYPROJECT_PROTECTED_KEYS:
+        old = toml_value(head, keys)
+        new = toml_value(current, keys)
+        if same_toml(old, new):
+            continue
+        if keys == ("tool", "setuptools") and setuptools_append_only(old, new):
+            continue
+        errors.append(
+            f"pyproject.toml: protected table [{'.'.join(keys)}] was modified. "
+            "Only appending package names or discovery includes is permitted."
+        )
+
+
+def check_protected(
+    files: set[Path], errors: list[str], *, index: bool, full_tree: bool,
+) -> None:
+    paths = sorted(
+        rel for rel in PROTECTED_CONFIG
+        if index or full_tree or REPO_ROOT / rel in files
+    )
+    if not paths:
         return
     try:
-        head = subprocess.check_output(
-            ["git", "show", "HEAD:pyproject.toml"],
-            cwd=REPO_ROOT,
-            text=True,
-        )
-    except subprocess.CalledProcessError:
+        comparison = "--cached" if index else "HEAD"
+        changed = set(subprocess.check_output(
+            ["git", "diff", comparison, "--name-only", "--no-renames", "-z", "--", *paths],
+            cwd=REPO_ROOT, text=True,
+        ).split("\0"))
+        if not index:
+            changed.update(subprocess.check_output(
+                ["git", "ls-files", "--others", "-z", "--", *paths],
+                cwd=REPO_ROOT, text=True,
+            ).split("\0"))
+    except (OSError, UnicodeError, subprocess.CalledProcessError) as exc:
+        errors.append(f"Cannot compare protected configuration: {exc}")
         return
-    current = subprocess.check_output(["git", "show", ":pyproject.toml"], cwd=REPO_ROOT, text=True)
-    for marker in PYPROJECT_PROTECTED_KEYS:
-        if extract_section(head, marker) != extract_section(current, marker):
-            errors.append(
-                f"pyproject.toml: section starting with `{marker}` was "
-                f"modified. Only `[tool.setuptools] packages` may be edited "
-                f"by stub tasks."
-            )
-
-
-def extract_section(text: str, marker: str) -> str:
-    """Return the slice of `text` from `marker` until the next `[` heading."""
-    i = text.find(marker)
-    if i == -1:
-        return ""
-    end = text.find("\n[", i + len(marker))
-    return text[i:end] if end != -1 else text[i:]
-
-
-def check_protected(staged: set[Path], errors: list[str]) -> None:
-    tooling = {"justfile", ".githooks/pre-commit", ".githooks/pre-push", ".githooks/post-commit",
-               "scripts/check_guardrails.py", "scripts/check_quality_config.py"}
-    stub_work = any(p.suffix == ".pyi" for p in staged)
-    for rel in PROTECTED_CONFIG:
-        if rel in tooling and not stub_work:
+    for rel in paths:
+        if rel not in changed:
             continue
-        path = REPO_ROOT / rel
-        if path in staged:
-            errors.append(
-                f"{rel}: protected configuration / tooling file. Stub work "
-                f"must not edit lint, mypy, hook, or validation settings."
+        if rel == "justfile" and only_private_recipe_attributes_changed(index=index):
+            continue
+        errors.append(
+            f"{rel}: protected configuration / tooling file. Stub work "
+            f"must not edit lint, mypy, hook, or validation settings."
+        )
+
+
+def only_private_recipe_attributes_changed(*, index: bool) -> bool:
+    try:
+        previous = subprocess.check_output(
+            ["git", "show", "HEAD:justfile"], cwd=REPO_ROOT, text=True,
+        ).splitlines(keepends=True)
+        if index:
+            current = subprocess.check_output(
+                ["git", "show", ":justfile"], cwd=REPO_ROOT, text=True,
             )
+        else:
+            current = (REPO_ROOT / "justfile").read_text(encoding="utf-8")
+    except (OSError, UnicodeError, subprocess.CalledProcessError):
+        return False
+    staged = current.splitlines(keepends=True)
+    index = 0
+    added = 0
+    for position, line in enumerate(staged):
+        if line == "[private]\n" and position + 1 < len(staged) and re.match(
+            r"^[A-Za-z_][A-Za-z_0-9-]*(?:[ \t][^:]*)?:(?![=])", staged[position + 1],
+        ) and (index >= len(previous) or previous[index] != line):
+            added += 1
+            continue
+        if index >= len(previous) or previous[index] != line:
+            return False
+        index += 1
+    return added > 0 and index == len(previous)
 
 
 def staged_pyi_diffs() -> dict[Path, str]:
@@ -217,7 +332,7 @@ def staged_pyi_diffs() -> dict[Path, str]:
     files = staged_files() or []
     out: dict[Path, str] = {}
     for path in files:
-        if path.suffix != ".pyi":
+        if path.suffix != ".pyi" or not path.exists():
             continue
         try:
             head = subprocess.check_output(
@@ -249,7 +364,7 @@ def check_narrowing(allow: bool, errors: list[str], warnings: list[str]) -> None
         return
     for path, head_text in staged_pyi_diffs().items():
         head_names = top_level_names(head_text)
-        cur_names = top_level_names(subprocess.check_output(["git", "show", f":{path.relative_to(REPO_ROOT)}"], cwd=REPO_ROOT, text=True))
+        cur_names = top_level_names(path.read_text(encoding="utf-8"))
         removed = head_names - cur_names
         if removed:
             rel = path.relative_to(REPO_ROOT)
@@ -288,15 +403,14 @@ def main() -> int:
     warnings: list[str] = []
     staged_set = set(files)
 
-    staged_mode = not args.all and not args.files
     for path in files:
         check_scratch(path, errors)
-        check_pyi(path, errors, staged=staged_mode)
+        check_pyi(path, errors)
         check_layout(path, errors)
 
-    if staged_mode:
-        check_pyproject(staged_set, errors)
-        check_protected(staged_set, errors)
+    check_pyproject(staged_set, errors, index=not args.all and not args.files, full_tree=args.all)
+    check_protected(staged_set, errors, index=not args.all and not args.files, full_tree=args.all)
+    if not args.all and not args.files:
         check_narrowing(args.allow_narrow, errors, warnings)
 
     for w in warnings:

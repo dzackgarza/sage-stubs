@@ -1,5 +1,4 @@
 name: Mathematical typing contracts
-
 on:
   push:
     paths:
@@ -11,6 +10,7 @@ on:
       - pyproject.toml
       - pyrightconfig.json
       - .github/workflows/typing-contracts.yml
+      - scripts/check_libgap_rejection.py
   pull_request:
     paths:
       - "sage-stubs/**/*.pyi"
@@ -21,30 +21,26 @@ on:
       - pyproject.toml
       - pyrightconfig.json
       - .github/workflows/typing-contracts.yml
+      - scripts/check_libgap_rejection.py
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   contracts:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-
       - uses: extractions/setup-just@v3
-
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-
       - name: Install type checkers
-        run: python -m pip install --upgrade "mypy==2.0.0" basedpyright
-
+        run: python -m pip install --upgrade "mypy==2.0.0" basedpyright .
+      - name: Check libgap invalid-call rejection with both type checkers
+        run: python scripts/check_libgap_rejection.py
       - name: Check contract examples with mypy
         run: just test-ci contracts-mypy
-
       - name: Check contract examples with basedpyright
         if: always()
         run: just test-ci contracts-pyright
