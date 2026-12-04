@@ -8,7 +8,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
 
 ## Phase 1: User Story 1 — Complete the owned mathematical interface
 
-- [ ] T001 [US1] Complete Object and owner graph: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
+- [x] T001 [US1] Complete Object and owner graph: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `structure/category_object.pyx`
   - `structure/element.pyx`
   - `structure/element_wrapper.pyx`
