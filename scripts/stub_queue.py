@@ -1,187 +1,100 @@
 #!/usr/bin/env python3
-"""Print the outstanding stub-work queue from .agents/plan.md and phase cards.
-
-This is the live worklist. Coverage (`just coverage`) locates missing files;
-it is not the queue. Method gaps and consumer mismatches are derived from
-source vs stubs and from running mypy — do not keep a sidecar gaps ledger.
-"""
+"""Print the ready Spec Kit feature tasks; tasks.md is the single status source."""
 
 from __future__ import annotations
 
 import argparse
 import re
-import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-PLAN = REPO_ROOT / ".agents" / "plan.md"
-PHASES = REPO_ROOT / ".agents" / "phases"
-
-PHASE_ROW = re.compile(
-    r"^\|\s*(\d{2})\s*\|\s*\[([^\]]+)\]\(([^)]+)\)\s*\|"
-    r"[^|]*\|[^|]*\|[^|]*\|\s*([^|]+)\|"
-)
-TASK_ROW = re.compile(
-    r"^\|\s*(T\d{2}\.\S+)\s*\|\s*(.*?)\s*\|"
-    r"[^|]*\|\s*([^|]*)\|\s*([^|]+)\|"
-)
+ROOT = Path(__file__).resolve().parent.parent
+SPECS = ROOT / ".agents" / "specs"
+FEATURE = re.compile(r"^(\d{3})-[a-z0-9-]+$")
+DEPENDS = re.compile(r"^\*\*Depends on\*\*: (.+?)\s*$", re.MULTILINE)
+TASK = re.compile(r"^- \[([ xX])\] (T\d{3}) (.+)$", re.MULTILINE)
 
 
-def status_kind(cell: str) -> str:
-    text = cell.strip()
-    if "✅" in text:
-        return "done"
-    if "🔵" in text:
-        return "blocked"
-    if "⚪" in text:
-        return "na"
-    if "🟡" in text:
-        return "partial"
-    if "⬜" in text:
-        return "pending"
-    return "unknown"
-
-
-def task_title(raw: str) -> str:
-    text = re.sub(r"\*+", "", raw).strip()
-    text = re.sub(r"\s+", " ", text)
-    if "—" in text:
-        text = text.split("—", 1)[0].strip()
-    return text
-
-
-EN_DASH = "\u2013"
-EM_DASH = "\u2014"
-
-
-def parse_depends(cell: str) -> list[str]:
-    text = cell.strip()
-    if text in {"", EM_DASH, "-"}:
-        return []
-    if EN_DASH in text or text.count("T") > 1:
-        # Range like T06.1<en dash>T06.11: not claimable until those rows are done.
-        return [text]
-    return [part.strip() for part in text.split(",") if part.strip()]
-
-
-def load_plan_phases() -> list[dict[str, str]]:
-    rows: list[dict[str, str]] = []
-    for line in PLAN.read_text().splitlines():
-        match = PHASE_ROW.match(line)
-        if match is None:
+def load_features(directory: Path) -> dict[str, dict]:
+    """Replace the phase-card loader with the authoritative Spec Kit queue."""
+    features = {}
+    for path in sorted(directory.iterdir()):
+        match = FEATURE.fullmatch(path.name)
+        if not match or not path.is_dir():
             continue
-        number, name, rel, status = match.groups()
-        rows.append(
-            {
-                "id": number,
-                "name": name,
-                "path": (PHASES.parent / rel).resolve(),
-                "status": status.strip(),
-                "kind": status_kind(status),
-            }
-        )
-    return rows
-
-
-def load_tasks(path: Path) -> list[dict[str, str]]:
-    rows: list[dict[str, str]] = []
-    if not path.is_file():
-        return rows
-    for line in path.read_text().splitlines():
-        match = TASK_ROW.match(line)
-        if match is None:
-            continue
-        ident, title, depends, status = match.groups()
-        rows.append(
-            {
-                "id": ident,
-                "title": task_title(title),
-                "depends": depends.strip(),
-                "status": status.strip(),
-                "kind": status_kind(status),
-            }
-        )
-    return rows
-
-
-def deps_satisfied(depends: str, tasks: list[dict[str, str]]) -> bool:
-    needed = parse_depends(depends)
-    if not needed:
-        return True
-    done = {task["id"] for task in tasks if task["kind"] == "done"}
-    for item in needed:
-        if EN_DASH in item or item.count("T") > 1:
-            return False
-        if item not in done:
-            return False
-    return True
+        ident = match.group(1)
+        if ident in features:
+            raise ValueError(f"duplicate feature ID {ident}")
+        spec = (path / "spec.md").read_text()
+        (path / "plan.md").read_text()
+        depends = DEPENDS.search(spec)
+        if depends is None:
+            raise ValueError(f"{path}: no dependency declaration")
+        deptext = depends.group(1).strip()
+        deps = [] if deptext == "—" else [d.strip() for d in deptext.split(",")]
+        tasks = [
+            (state.lower() == "x", task, title)
+            for state, task, title in TASK.findall((path / "tasks.md").read_text())
+        ]
+        if not tasks or len({task for _, task, _ in tasks}) != len(tasks):
+            raise ValueError(f"{path}: missing or duplicate task IDs")
+        if len(set(deps)) != len(deps):
+            raise ValueError(f"{path}: duplicate prerequisite")
+        features[ident] = {
+            "path": path,
+            "deps": deps,
+            "tasks": tasks,
+            "done": all(done for done, _, _ in tasks),
+        }
+    if not features:
+        raise ValueError(f"{directory}: no feature specifications found")
+    for ident, feature in features.items():
+        for dep in feature["deps"]:
+            if dep not in features or dep >= ident:
+                raise ValueError(f"{ident}: unknown/non-earlier prerequisite {dep}")
+        if feature["done"] and any(not features[d]["done"] for d in feature["deps"]):
+            raise ValueError(f"{ident}: marked complete before prerequisites")
+    return features
 
 
 def print_queue(*, all_open: bool) -> int:
-    if not PLAN.is_file():
-        print(f"missing plan: {PLAN}", file=sys.stderr)
+    try:
+        features = load_features(SPECS)
+    except (OSError, ValueError) as exc:
+        print(f"invalid Spec Kit feature queue: {exc}")
         return 1
-    phases = load_plan_phases()
-    if not phases:
-        print("no phase rows found in .agents/plan.md", file=sys.stderr)
-        return 1
-
-    frontier = [p for p in phases if p["kind"] == "partial"]
-    print("sage-stubs work queue")
-    print("source: .agents/plan.md + .agents/phases/")
-    if frontier:
-        names = ", ".join(f"Phase {p['id']} ({p['name']})" for p in frontier)
-        print(f"frontier: {names}")
-    else:
-        nxt = next((p for p in phases if p["kind"] == "pending"), None)
-        if nxt is None:
-            print("frontier: no open phases")
-        else:
-            print(f"frontier: Phase {nxt['id']} ({nxt['name']})")
-
-    targets = phases if all_open else frontier or phases
-    if not all_open:
-        targets = frontier
-
-    claimable: list[str] = []
-    waiting: list[str] = []
-    for phase in targets:
-        tasks = load_tasks(phase["path"])
-        open_tasks = [t for t in tasks if t["kind"] in {"pending", "partial"}]
-        if not open_tasks:
+    complete = {ident for ident, feat in features.items() if feat["done"]}
+    ready = waiting = 0
+    print("sage-stubs Spec Kit work queue")
+    print("source: .agents/specs/*/spec.md + tasks.md")
+    print(f"complete features: {len(complete)}/{len(features)}")
+    for ident, feat in features.items():
+        if feat["done"]:
             continue
-        print()
-        print(f"Phase {phase['id']} — {phase['name']}  [{phase['status']}]")
-        for task in open_tasks:
-            line = f"  {task['id']:<8} {task['title']}  [{task['status']}]"
-            if deps_satisfied(task["depends"], tasks):
-                claimable.append(f"{phase['id']}/{task['id']}")
-                print(line)
-            else:
-                waiting.append(f"{task['id']} waits on {task['depends']}")
-                print(f"{line}  (waits on {task['depends']})")
-
-    print()
-    if claimable:
-        print(f"claimable now: {len(claimable)} task(s)")
-        print("pick one row, mark it 🟡 In Progress on the phase card, then stub.")
-    else:
-        print("no claimable tasks in the current frontier.")
-    if waiting and not all_open:
-        print(f"blocked on earlier rows: {len(waiting)}")
+        outstanding = [d for d in feat["deps"] if d not in complete]
+        if outstanding:
+            waiting += 1
+            if not all_open:
+                continue
+            print(f"WAIT  {feat['path'].name}: requires {', '.join(outstanding)}")
+        else:
+            ready += 1
+            print(f"READY {feat['path'].name}")
+        done, task, title = next(t for t in feat["tasks"] if not t[0])
+        remaining = sum(not t[0] for t in feat["tasks"])
+        print(f"  {task}: {title}")
+        print(f"  .agents/specs/{feat['path'].name}/tasks.md ({remaining} tasks open)")
+    print(f"ready features: {ready}; waiting features: {waiting}")
+    if ready:
+        print("Pick the earliest ready task; check it only with implementation and evidence.")
     return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--all",
-        action="store_true",
-        help="include every incomplete phase, not only the in-progress frontier",
-    )
+    parser.add_argument("--all", action="store_true", help="also show waiting features")
     args = parser.parse_args()
     return print_queue(all_open=args.all)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

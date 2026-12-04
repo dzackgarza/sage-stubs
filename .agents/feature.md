@@ -1,5 +1,7 @@
 # Feature: Full Stub Parity for sage-stubs
 
+> Historical full-parity specification. Active feature requirements, plans, tasks and acceptance now live in [the Spec Kit feature index](plan.md). The source/typing contract remains binding; the historical queue/status instructions below are superseded.
+
 ## Goal
 
 Bring `sage-stubs` to **complete PEP 561 parity** with the Sage 10.7 Python

@@ -43,42 +43,45 @@ files, and prints current coverage. **Do not skip this step.**
 
 ## How to work on the plan
 
-1. **Run `just queue`.** It prints the live worklist from `.agents/plan.md`
-   and the in-progress phase cards. That is the only outstanding-work
-   queue. Then open the named phase card under `.agents/phases/`.
-2. **Pick a claimable task** (`⬜` / `🟡 Partial`, `Depends` satisfied).
-   Coverage `--missing` is a file-presence report, not the queue. Missing
-   methods and consumer mismatches are derived from source vs stubs and
-   from running mypy; do not keep a sidecar gaps ledger.
-3. **Mark the task `🟡 In Progress`** in the phase card, and update the
-   phase status in `plan.md` if you are the first to start work in it.
-   The hooks accept these doc-only edits.
-4. **Follow the stub authoring procedure below** (Phases 1–3).
-5. **Commit.** Hooks enforce every rule in this document and coverage
-   is printed automatically. Mark the task `✅ Done` in the phase card
-   as part of the same commit.
-6. **Repeat.** Run `just queue` again. If no task remains in the current
-   phase, the queue will name the next phase. Within a phase, tasks with
-   `Depends: —` can run in parallel — claim by setting an owner annotation
-   in the task row.
+The Spec Kit constitution at `.specify/memory/constitution.md` and the
+dependency-ordered [feature index](.agents/plan.md) govern the parity work.
+
+1. Run `just queue`. Pick the earliest ready feature and its first unchecked
+   task. Read the feature's `spec.md`, `plan.md`, and `tasks.md` under
+   `.agents/specs/NNN-name/`. Each task gives its literal source/stub scope.
+2. Claim that task using an owner annotation on its unchecked checkbox. Keep
+   it unchecked until implementation and acceptance are complete. Do not
+   race a claimed task. Disjoint ready features can proceed concurrently.
+3. For Spec Kit commands, set `SPECIFY_FEATURE_DIRECTORY=.agents/specs/NNN-name`.
+   The repository uses this supported override to keep durable plans under
+   `.agents/` rather than violate the scratch-file guardrail.
+4. Follow the source-first authoring procedure below. Complete the owning
+   prerequisite contract before a dependent feature; reconcile true cyclic
+   interfaces together rather than introducing a placeholder or widening
+   a foundational type. Update dependencies if the source proves a change
+   is required.
+5. Commit the complete task, tests and checked checkbox together. A feature
+   completes only after all its tasks and final feature acceptance are done.
+   The existing strict gates and no-narrowing contract remain unchanged.
+6. Repeat. Coverage is file presence, not semantic completion. The historical
+   phase cards and sweep queue are provenance only; do not claim work there.
+   No sidecar gap ledger.
 
 ### Document index
 
 | Document | Purpose |
 |----------|---------|
-| `AGENTS.md` *(this file)* | Workflow, quality contract, banned patterns |
-| `.agents/feature.md` | Full-parity requirements, scope, tooling references |
-| `.agents/plan.md` | Master tracking card and outstanding-work queue |
-| `.agents/phases/phase-NN-*.md` | One card per phase: tasks, dependencies, risks |
-| `.agents/phases/phase-01-exempt.md` | Produced by T01.1: modules excluded from parity denominator |
-| `README.md` | User-facing scope description (rewritten at end of Phase 18) |
+| `AGENTS.md` | Source-first authoring and quality contract |
+| `.specify/memory/constitution.md` | Mathematical ownership and dependency-first closure |
+| `.agents/plan.md` | Ordered feature index, scope baseline and dependencies |
+| `.agents/specs/NNN-*/{spec,plan,tasks}.md` | Spec Kit feature requirements, plan, literal work and acceptance |
+| `.agents/phases/phase-01-exempt.md` | Existing coverage exemptions; revalidate at release |
+| `.agents/feature.md`, `.agents/phases/`, `.agents/sweep-queue.md` | Historical planning/source-review evidence, not active queue |
+| `CATEGORY_TYPES.md` | Category-provided mathematical types and method ownership |
 | `justfile` | Canonical entrypoints (`just queue`, `just check`, `just coverage`) |
-| `scripts/stub_queue.py` | Prints claimable tasks from the plan and phase cards |
-| `scripts/stub_coverage.py` | Measures stub coverage vs `sage-src` |
-| `scripts/check_stubs.py` | AST-level `Any` / `object` ban enforcement |
-| `scripts/check_guardrails.py` | Banned patterns, scratch artefacts, protected config |
-| `.githooks/pre-commit` | Auto-enforces all of the above on staged files |
-| `.githooks/post-commit` | Reports coverage delta after each commit |
+| `scripts/stub_queue.py` | Ready Spec Kit tasks and prerequisite enforcement |
+| `scripts/stub_coverage.py` | File-presence coverage vs pinned Sage source |
+| `scripts/check_stubs.py`, `scripts/check_guardrails.py`, `.githooks/` | Unchanged quality gates |
 
 ## Sage source reference
 
@@ -255,7 +258,7 @@ The pre-commit hook runs all of the following on staged files. They can
 also be invoked manually:
 
 ```bash
-just queue       # outstanding-work queue (plan frontier + claimable tasks)
+just queue       # dependency-ready Spec Kit tasks
 just check       # ruff + check_stubs + check_guardrails + mypy --strict
 just lint        # ruff + check_stubs only (no mypy)
 just guardrails  # check_guardrails on staged set

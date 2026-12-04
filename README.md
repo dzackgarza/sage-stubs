@@ -1,6 +1,6 @@
 # sage-stubs
 
-PEP 561 stub-only package for Sage 10.7 category/structure interfaces.
+PEP 561 stub-only package for Sage 10.7.
 
 Provides `.pyi` type stubs for the Sage category infrastructure surface
 (Category, CategoryWithAxiom, Parent, Element, Morphism, Homset, cached_method,
@@ -29,7 +29,7 @@ This package is versioned to the Sage release it covers:
 
 ## Scope
 
-Stubs cover the plugin-facing infrastructure surface:
+The project targets full source-grounded Python-facing Sage 10.7 parity. File presence does not imply semantic completion; see the [dependency-ordered Spec Kit feature plan](.agents/plan.md) and run `just queue` for the current work. The original plugin-facing infrastructure includes:
 
 - `sage.categories.category` — Category, CategoryWithParameters, JoinCategory
 - `sage.categories.category_with_axiom` — CategoryWithAxiom variants, all_axioms

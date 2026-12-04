@@ -1,168 +1,71 @@
-# Plan: sage-stubs Full Parity Rollout
+# Sage 10.7 parity: dependency-ordered Spec Kit features
 
-Master tracking card for the [Full Stub Parity feature](feature.md).
+The authoritative work queue is `just queue`, derived from [Spec Kit feature tasks](specs/). The previous eighteen phase cards and sweep queue are historical evidence only; do not claim work there. Preserve their source citations and the existing exemption file. No completion status has been migrated merely from a coverage claim.
 
-The plan is a tree. The eighteen entries in the phase table below are the
-**first-level children of the plan**. They are domain-scale bodies of work,
-not names for individual pull requests or small file batches.
+## Planning baseline
 
-## Planning hierarchy
+- Repository baseline: `c2c1ac791b8f526b246d2a10fe8b35a6b7edafe4`.
+- Source gitlink: `68d7e0e4d056f82449c8daeca7e7c21b0691c8c7`. Complete recursive Git tree retrieved from the upstream GitHub Git Trees API (not truncated). The local submodule was not initialized; these are verified literal source paths, not a claim that their implementations have been reviewed.
+- Current coverage filter yields 2754 source module keys, 121 existing exemptions and **2633 in-scope modules**, of which 2618 have a stub and 15 lack one. File presence is not semantic completion. Every in-scope module and existing non-initializer Sage stub belongs to exactly one feature.
+- Existing exclusions and stub-only/export paths are reviewed, not silently deleted. Package initializers and exempt modules without stubs are audited in the final feature.
 
-```text
-Full Stub Parity Plan
-├── Phase 01: Foundation completion
-│   ├── task/workstream
-│   │   ├── commit
-│   │   └── commit
-│   └── task/workstream
-│       └── commit
-├── Phase 02: Core rings & arithmetic
-│   └── ...
-└── Phase 18: Infrastructure
-    └── ...
-```
+## Dependency ordering
 
-The node types have fixed meanings:
+The front of the graph is deliberately small and deep: category/owner/map/coercion kernel → sets and algebraic categories → scalar/ring kernel → generic polynomial and matrix/module interfaces → concrete arithmetic, matrix and module families. Foreign library boundaries are established before consumers. Category providers are assigned to the corresponding mathematical family, not bulk-completed as an isolated directory. Higher mathematics depends on those interfaces. A broad late feature never gets to redefine an upstream owner.
 
-- **Plan** — the full Sage 10.7 parity objective.
-- **Phase** — a first-level, domain-scale component of the plan, normally
-  covering roughly 50–330 source modules and completed only when every task
-  and phase-wide acceptance criterion is complete.
-- **Task/workstream** — a coherent mathematical or package-level component
-  inside one phase, normally covering 5–30 files. A task may require several
-  commits.
-- **Commit** — a terminal leaf containing one reviewable source-grounded
-  increment. Commits do not become phases merely because they are delivered
-  through separate branches or pull requests.
-- **Pull request** — a delivery envelope around one or more adjacent commit
-  leaves; it is not an additional planning level.
+An AST scan of current stub imports gives the reason for prioritizing these owners (counts of explicit from-import occurrences): Element 912, Parent 531, Integer 525, Ring 287, Polynomial 232, SageObject 202, Category 191, Rational 139, free-module elements 134, Morphism 131, generic FreeModule 113, Matrix0 107, symbolic Expression 91. Existing stubs are diagnostic evidence, not proof of Sage contracts.
 
-Every commit must belong to exactly one task. A necessary cross-phase
-foundation repair must be recorded in both affected task cards, but it does
-not complete either phase. Numeric labels `Phase NN` are reserved exclusively
-for the eighteen first-level nodes below.
+The sequence represents **contract** dependencies, not an acyclic claim about Sage imports. Actual source may reveal mutually recursive annotations. In that case reconcile the real boundary together, keep one owner for each file, and update the prerequisite graph rather than introduce temporary erased types. A mere import of an advanced type does not require completing the entire advanced domain before the foundational API; the source-backed part of that type's contract must already be valid. Inspect and complete the necessary owner contract first.
 
-## Status semantics
+| ID | Feature | Requires completed features | In-scope modules | Other existing stubs |
+|---|---|---|---:|---:|
+| 001 | [Categorical kernel: parents, elements, maps and coercion](specs/001-categorical-kernel/spec.md) | — | 53 | 19 |
+| 002 | [Sets, enumeration and elementary algebraic categories](specs/002-sets-and-algebraic-categories/spec.md) | 001 | 61 | 12 |
+| 003 | [Ring, field, ideal and scalar kernel](specs/003-ring-kernel/spec.md) | 001, 002 | 67 | 3 |
+| 004 | [Core native library boundaries](specs/004-native-boundaries/spec.md) | 001 | 61 | 1 |
+| 005 | [Polynomial parent, element, ideal and constructor kernel](specs/005-polynomial-kernel/spec.md) | 003, 004 | 24 | 0 |
+| 006 | [Modules, free modules and generic matrices](specs/006-module-matrix-kernel/spec.md) | 003, 005, 002 | 45 | 5 |
+| 007 | [Finite fields, residue rings and real/complex scalar fields](specs/007-finite-and-real-fields/spec.md) | 003, 004, 005 | 44 | 0 |
+| 008 | [Symbolic expression and function kernel](specs/008-symbolic-kernel/spec.md) | 003, 007, 005 | 20 | 7 |
+| 009 | [Concrete dense and sparse matrix/vector implementations](specs/009-matrix-vector-backends/spec.md) | 006, 007, 004, 008 | 59 | 1 |
+| 010 | [Polynomial algorithms and concrete backends](specs/010-polynomial-backends/spec.md) | 005, 007, 009, 004 | 72 | 1 |
+| 011 | [Number fields, orders, ideals and algebraic numbers](specs/011-number-fields/spec.md) | 003, 010, 009, 004 | 31 | 0 |
+| 012 | [Valuations, completions and p-adic arithmetic](specs/012-valuations-and-padics/spec.md) | 011, 007, 005 | 64 | 2 |
+| 013 | [Formal series, Tate algebras and asymptotic rings](specs/013-series-and-asymptotics/spec.md) | 010, 012 | 27 | 0 |
+| 014 | [Function fields and Drinfeld modules](specs/014-function-fields/spec.md) | 011, 012, 010 | 49 | 10 |
+| 015 | [Presented modules, tensors and quadratic forms](specs/015-presented-modules-and-forms/spec.md) | 006, 009, 011 | 78 | 0 |
+| 016 | [Abstract, finitely presented and abelian groups](specs/016-abstract-and-abelian-groups/spec.md) | 002, 003, 004 | 32 | 0 |
+| 017 | [Permutation, matrix and arithmetic groups](specs/017-permutation-matrix-groups/spec.md) | 016, 009, 011 | 60 | 1 |
+| 018 | [Algebra, coalgebra and Hopf structures; basic constructions](specs/018-algebra-categories-and-core/spec.md) | 006, 005, 016 | 55 | 12 |
+| 019 | [Combinatorial enumeration and primitive objects](specs/019-enumerative-combinatorics/spec.md) | 002, 003, 005 | 98 | 1 |
+| 020 | [Root systems, Weyl and Coxeter groups](specs/020-root-systems/spec.md) | 019, 017, 015 | 64 | 4 |
+| 021 | [Symmetric and quasisymmetric functions, species and combinatorial algebras](specs/021-symmetric-functions/spec.md) | 018, 019, 010 | 67 | 0 |
+| 022 | [Lie, conformal, Kac–Moody and quantum algebras](specs/022-lie-and-quantum/spec.md) | 018, 020 | 64 | 12 |
+| 023 | [Hecke, Steenrod and remaining specialized algebras](specs/023-specialized-algebras/spec.md) | 018, 020, 021, 022 | 30 | 0 |
+| 024 | [Crystals and rigged configurations](specs/024-crystals-and-combinatorics/spec.md) | 020, 019, 021 | 63 | 2 |
+| 025 | [Designs, cluster quivers and residual combinatorial algorithms](specs/025-designs-and-combinatorial-algorithms/spec.md) | 019, 021, 020, 009 | 108 | 1 |
+| 026 | [Graphs, matroids and quivers](specs/026-graphs-and-matroids/spec.md) | 019, 006 | 127 | 1 |
+| 027 | [Chain complexes, simplicial objects and topology](specs/027-homology-and-topology/spec.md) | 015, 026 | 39 | 1 |
+| 028 | [Convex, polyhedral and lattice geometry](specs/028-convex-and-lattice-geometry/spec.md) | 015, 009, 011 | 88 | 1 |
+| 029 | [Scheme, point and morphism kernel](specs/029-scheme-kernel/spec.md) | 010, 011, 018 | 35 | 0 |
+| 030 | [Algebraic curves, elliptic and hyperelliptic curves](specs/030-curves-and-elliptic/spec.md) | 029, 014, 011, 015 | 99 | 0 |
+| 031 | [Toric schemes, Berkovich geometry and dynamics](specs/031-toric-and-dynamical/spec.md) | 029, 028, 012 | 36 | 0 |
+| 032 | [Arithmetic groups, Hecke modules and modular symbols](specs/032-hecke-and-modular-symbols/spec.md) | 015, 011, 017 | 44 | 1 |
+| 033 | [Modular forms, abelian varieties and arithmetic analytic constructions](specs/033-modular-forms/spec.md) | 032, 030, 013, 014 | 85 | 0 |
+| 034 | [Calculus and special functions](specs/034-symbolic-and-calculus/spec.md) | 008 | 37 | 0 |
+| 035 | [Manifolds, differential geometry and vector bundles](specs/035-manifolds/spec.md) | 015, 034, 027 | 70 | 1 |
+| 036 | [Coding, cryptography and discrete optimization](specs/036-applied-mathematics/spec.md) | 026, 007, 010 | 91 | 0 |
+| 037 | [Numerical mathematics, probability and statistics](specs/037-numerics-and-statistics/spec.md) | 009, 034 | 43 | 0 |
+| 038 | [Remaining external library wrappers and interfaces](specs/038-external-interfaces/spec.md) | 004, 034, 017 | 80 | 0 |
+| 039 | [Utilities, containers, feature discovery and infrastructure](specs/039-utilities-and-infrastructure/spec.md) | 001, 002 | 155 | 20 |
+| 040 | [Plotting, REPL, documentation and remaining nonmathematical surface](specs/040-presentation-and-tooling/spec.md) | 039, 034, 037, 038 | 208 | 0 |
+| 041 | [Residual category surface, re-exports and release parity](specs/041-category-residue-and-release/spec.md) | 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032, 033, 034, 035, 036, 037, 038, 039, 040 | 0 | 39 |
 
-- `⬜ Not Started` — no accepted task work.
-- `🟡 In Progress` — at least one task has accepted or partial work, but the
-  phase acceptance criteria are not complete.
-- `✅ Complete` — every task and phase-wide gate is complete.
-- `🔵 Blocked` — no further valid work can proceed until the stated blocker is
-  resolved.
-- `⚪ N/A` — excluded by a documented scope decision.
+## Execution
 
-A phase cannot be declared complete from coverage, violation-count reduction,
-or the landing of a small batch. Completion is a statement about the entire
-first-level subtree.
+1. Run `just queue` (or `just queue --all` for waiting features).
+2. Select the earliest ready task. Read its spec, plan and literal source paths; initialize the pinned source with the repository's existing setup procedure before implementation. To select a feature for the actual Spec Kit workflow, set `SPECIFY_FEATURE_DIRECTORY=.agents/specs/NNN-feature-name` and invoke the corresponding Spec Kit skills. This location uses Spec Kit's supported directory override and honors the existing guardrail that plans live under .agents.
+3. Follow AGENTS.md and the constitution. Read full source and native declarations; resolve signatures and land complete implementation tasks with evidence; check the task in the same change. Keep task checkboxes as the only status source. A feature is complete only when every task, including final acceptance, is checked.
+4. Use the unchanged strict full-tree gates; never generate skeletons, erase types or relax checks. The full parity release must pass all repository gates.
 
-## Phase tracking table
-
-| ID | Phase | Tier | Depends on | Source files | Status |
-|----|-------|------|------------|--------------|--------|
-| 01 | [Foundation completion](phases/phase-01-foundation.md) | 0 | — | ~145 | 🟡 In Progress |
-| 02 | [Core rings & arithmetic](phases/phase-02-core-rings.md) | 1 | 01 | ~80 | ✅ Complete |
-| 03 | [Polynomial rings](phases/phase-03-polynomial-rings.md) | 1 | 01 | ~95 | ✅ Complete |
-| 04 | [Number-theoretic rings](phases/phase-04-number-theory-rings.md) | 1 | 01 | ~130 | 🟡 In Progress |
-| 05 | [Linear algebra: matrices & modules](phases/phase-05-linear-algebra.md) | 1 | 01 | ~120 | 🟡 In Progress |
-| 06 | [Algebras: associative & non-Lie](phases/phase-06-algebras-core.md) | 2 | 02, 05 | ~70 | 🟡 In Progress |
-| 07 | [Lie algebras & quantum groups](phases/phase-07-lie-quantum.md) | 2 | 02, 05 | ~50 | ⬜ Not Started |
-| 08 | [Groups](phases/phase-08-groups.md) | 2 | 02, 05 | ~92 | ⬜ Not Started |
-| 09 | [Combinatorics: leaves & foundations](phases/phase-09-combinat-leaves.md) | 2 | 02 | ~135 | ⬜ Not Started |
-| 10 | [Combinatorics: symmetric functions & root systems](phases/phase-10-combinat-sf-roots.md) | 3 | 09 | ~95 | ⬜ Not Started |
-| 11 | [Combinatorics: crystals, posets, words, tableaux](phases/phase-11-combinat-crystals-posets.md) | 3 | 09 | ~115 | ⬜ Not Started |
-| 12 | [Geometry & polyhedra](phases/phase-12-geometry.md) | 3 | 05 | ~88 | ⬜ Not Started |
-| 13 | [Schemes & dynamics](phases/phase-13-schemes-dynamics.md) | 4 | 04, 12 | ~170 | ⬜ Not Started |
-| 14 | [Modular forms & Hecke modules](phases/phase-14-modular.md) | 4 | 04, 05 | ~130 | ⬜ Not Started |
-| 15 | [Topology, manifolds, graphs, homology](phases/phase-15-topology-manifolds-graphs.md) | 3 | 05 | ~195 | ⬜ Not Started |
-| 16 | [Symbolic, calculus, functions](phases/phase-16-symbolic.md) | 3 | 02 | 56 + 6 support | ✅ Complete |
-| 17 | [Applied domains](phases/phase-17-applied-domains.md) | 3 | 02, 05 | ~155 | ⬜ Not Started |
-| 18 | [Infrastructure: numerical, plot, interfaces, dev](phases/phase-18-infrastructure.md) | 5 | 02 | ~330 | ⬜ Not Started |
-
-At kickoff, approximately 2,160 in-scope source modules remained after
-exemptions and deduplication. They are grouped into roughly 140–160 tasks
-across these eighteen phases. This is a module count, **not a prediction of
-2,160 phases or 2,160 commits**.
-
-## Dependency graph
-
-```text
-                 ┌─ 02 ─┐
-                 │      ├─ 06, 07, 08 ──┐
-        01 ─────┼─ 03 ─┤                │
-                 │      ├─ 09 ── 10, 11 │
-                 ├─ 04 ─┤                │
-                 │      └─ 14            ├─ 13
-                 ├─ 05 ─┤                │
-                 │      └─ 12 ──────────┤
-                 │      └─ 15            │
-                 │      └─ 17            │
-                 ├─ 16
-                 └─ 18
-```
-
-The graph constrains phase completion and interface stabilization. Partial
-source-grounded work may expose a dependency earlier, but that work must be
-recorded as partial and cannot be used to claim the dependent phase complete.
-
-## Commit and task rules
-
-- Commits are leaf nodes. Name them for the mathematical interface changed,
-  not `Phase NN`.
-- A task is normally 5–30 files, but semantic coherence outranks file count.
-  A one-file commit is valid when the file is a substantial mathematical API;
-  it remains a commit inside a task, not a phase.
-- A pull request may contain one task or several adjacent commits from one
-  task. It must not invent a new phase number.
-- A task is `✅` only when all files named by the task are source-grounded and
-  its task-level checks pass.
-- A phase is `✅` only when all task rows are `✅`, its dependency contracts
-  are reconciled, and the phase-wide source-parity and quality gates pass.
-
-## Quality gate for every commit leaf
-
-```bash
-just check
-```
-
-This runs the repository's structural, semantic, lint, and strict typing
-checks. A green local leaf does not imply that its parent task or phase is
-complete.
-
-## Measuring progress
-
-```bash
-just queue
-just coverage
-just coverage -- --subpackage rings --missing
-just coverage -- --threshold 0.95
-```
-
-Coverage and diagnostic counts locate weak or absent typing. They are evidence
-for task selection, not substitutes for mathematically meaningful signatures.
-See [feature.md](feature.md#measuring-progress) for the full workflow.
-
-## Current work frontier
-
-Run `just queue`. That prints the only outstanding-work list: the in-progress
-frontier and every claimable task row (`Depends` satisfied, not `✅`).
-
-> **Completed first-level subtrees:** Phases 01 (foundation), 02 (core rings),
-> 03 (polynomial rings), 04 (number-theoretic rings), 05 (linear algebra), and
-> 16 (symbolic, calculus, and functions) are complete.
->
-> **Latest completed workstream:** Phase 06 tasks T06.1 (Clifford/exterior) and
-> T06.2 (free algebras and quotients) are complete.
->
-> **Active first-level phase:** Phase 06 (associative and non-Lie algebras).
->
-> **Next valid work:** advance remaining Phase 06 tasks (T06.3+). Phases 07,
-> 08, 09, 12, 14, 15, and 17 are dependency-ready; Phase 13 remains
-> additionally gated by Phase 12, and Phases 10–11 remain gated by Phase 09.
-
-Coverage (`just coverage`) measures file presence. It is not the queue.
-Method gaps and consumer mismatches are derived from current stubs vs
-`sage-src` and from running mypy; do not keep a sidecar gaps ledger.
-`TODO.md` and `STUBS_PROGRESS.md` were retired; do not resurrect them.
-
-Update the frontier whenever a first-level phase or task status changes.
+The ordering is a dependency-constrained priority, not a mandate to serialize disjoint ready features. Work on different ready features may proceed concurrently if ownership and prerequisite contracts do not overlap.

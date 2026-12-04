@@ -1,5 +1,7 @@
 # Sweep queue — `Any`/`object` cleanup
 
+> Historical diagnostic queue only. Claim work exclusively through [the Spec Kit feature index](plan.md) and `just queue`.
+
 Durable work queue for removing every remaining `Any`/`object` violation
 from the stub tree. Generated 2026-08-16 from `scripts/check_stubs.py` over
 all `sage-stubs/**/*.pyi`.
