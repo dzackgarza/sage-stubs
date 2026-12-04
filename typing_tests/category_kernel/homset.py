@@ -1,7 +1,11 @@
 from typing import assert_type
 
 from sage.categories.homset import Homset
-from sage.categories.morphism import Morphism, SetMorphism
+from sage.categories.morphism import (
+    IdentityMorphism,
+    Morphism,
+    SetMorphism,
+)
 from sage.structure.element import Element
 from sage.structure.parent import Parent
 
@@ -18,7 +22,7 @@ def check_general_homset(
     assert_type(homset.domain(), Parent[DomainElement])
     assert_type(homset.codomain(), Parent[CodomainElement])
     assert_type(homset.an_element(), Morphism)
-    assert_type(homset.identity(), Morphism)
+    assert_type(homset.identity(), IdentityMorphism[DomainElement])
 
 
 def check_set_homset(
@@ -30,6 +34,4 @@ def check_set_homset(
 ) -> None:
     assert_type(homset.domain(), Parent[DomainElement])
     assert_type(homset.codomain(), Parent[CodomainElement])
-    assert_type(
-        homset.an_element(), SetMorphism[DomainElement, CodomainElement]
-    )
+    assert_type(homset.an_element(), SetMorphism[DomainElement, CodomainElement])

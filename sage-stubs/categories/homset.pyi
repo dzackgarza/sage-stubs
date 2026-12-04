@@ -13,7 +13,7 @@ _DomainElement = TypeVar("_DomainElement", default=Element)
 _CodomainElement = TypeVar("_CodomainElement", default=Element)
 _MorphismType = TypeVar(
     "_MorphismType",
-    bound=Map,
+    bound=Element,
     default=Map,
     covariant=True,
 )
@@ -40,23 +40,19 @@ def Hom(
     _DomainElement,
     _CodomainElement,
 ]: ...
-
 def hom(
     X: Parent[_DomainElement],
     Y: Parent[_CodomainElement],
     f: Map[_DomainElement, _CodomainElement]
     | Callable[[_DomainElement], _CodomainElement],
 ) -> Morphism[_DomainElement, _CodomainElement]: ...
-
 def End(
     X: Parent[_DomainElement],
     category: Category | None = None,
 ) -> Homset[Map[_DomainElement, _DomainElement], _DomainElement, _DomainElement]: ...
-
 def end(
     X: Parent[_DomainElement],
-    f: Map[_DomainElement, _DomainElement]
-    | Callable[[_DomainElement], _DomainElement],
+    f: Map[_DomainElement, _DomainElement] | Callable[[_DomainElement], _DomainElement],
 ) -> Morphism[_DomainElement, _DomainElement]: ...
 
 class Homset(
@@ -73,28 +69,16 @@ class Homset(
         base: Ring | None = None,
         check: bool = True,
     ) -> None: ...
+    def __reduce__(self) -> tuple[type, tuple[object, ...]]: ...
     def _repr_(self) -> str: ...
     def __hash__(self) -> int: ...
     def __bool__(self) -> bool: ...
     def homset_category(self) -> Category: ...
-    def _abstract_element_class(self) -> type[_MorphismType]: ...
+    @property
+    def _abstract_element_class(self) -> type[Element]: ...
     def element_class_set_morphism(
         self,
     ) -> type[SetMorphism[_DomainElement, _CodomainElement]]: ...
-    @overload
-    def __call__(
-        self,
-        x: _MorphismType,
-        check: bool | None = None,
-        **options: bool | int | str | None,
-    ) -> _MorphismType: ...
-    @overload
-    def __call__(
-        self,
-        x: Callable[[_DomainElement], _CodomainElement],
-        check: bool | None = None,
-        **options: bool | int | str | None,
-    ) -> SetMorphism[_DomainElement, _CodomainElement]: ...
     def _element_constructor_(
         self,
         x: _MorphismType | Callable[[_DomainElement], _CodomainElement],

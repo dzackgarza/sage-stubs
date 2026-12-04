@@ -29,7 +29,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `structure/factory.pyx`
   - `structure/unique_representation.py`
 
-- [ ] T003 [US1] Complete Maps, homsets, functors and coercion: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
+- [x] T003 [US1] Complete Maps, homsets, functors and coercion: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `categories/action.pyx`
   - `sage-stubs/categories/coercion_methods.pyi` — historical exemption; validate existing exported stub (`categories/coercion_methods.pyx`)
   - `categories/covariant_functorial_construction.py`

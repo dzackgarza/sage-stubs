@@ -1,20 +1,21 @@
 from collections.abc import Iterable
-from typing import ClassVar
-from typing import Self
-from typing import TypeAlias
+from typing import ClassVar, Self
 
 from sage.categories.category import Category
-from sage.structure.sage_object import SageObject
 from sage.structure.parent import Parent
+from sage.structure.sage_object import SageObject
 from sage.structure.unique_representation import UniqueRepresentation
 
-_ConstructionArg: TypeAlias = Category | Parent | SageObject | int | str
-_ConstructionKwarg: TypeAlias = Category | Parent | SageObject | bool | int | str | None
+type _ConstructionArg = Category | Parent | SageObject | int | str
+type _ConstructionKwarg = Category | Parent | SageObject | bool | int | str | None
 
 class CovariantFunctorialConstruction(UniqueRepresentation, SageObject):
     def category_from_parents(self, parents: Iterable[Parent]) -> Category: ...
-    def category_from_categories(self, categories: tuple[Category, ...]) -> Category: ...
+    def category_from_categories(
+        self, categories: tuple[Category, ...]
+    ) -> Category: ...
     def category_from_category(self, category: Category) -> Category: ...
+    def _repr_(self) -> str: ...
     def __call__(
         self, args: Iterable[SageObject], **kwargs: _ConstructionKwarg
     ) -> SageObject: ...
@@ -32,10 +33,14 @@ class FunctorialConstructionCategory(Category):
 
 class CovariantConstructionCategory(FunctorialConstructionCategory):
     @classmethod
-    def default_super_categories(cls, category: Category, *args: _ConstructionArg) -> Category: ...
+    def default_super_categories(
+        cls, category: Category, *args: _ConstructionArg
+    ) -> Category: ...
     def is_construction_defined_by_base(self) -> bool: ...
     def additional_structure(self) -> Self | None: ...
 
 class RegressiveCovariantConstructionCategory(CovariantConstructionCategory):
     @classmethod
-    def default_super_categories(cls, category: Category, *args: _ConstructionArg) -> Category: ...
+    def default_super_categories(
+        cls, category: Category, *args: _ConstructionArg
+    ) -> Category: ...
