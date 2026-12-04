@@ -1,9 +1,6 @@
 from collections.abc import Callable
-from typing import TypeVar
 
 from sage.misc.classcall_metaclass import ClasscallMetaclass
-
-_T = TypeVar("_T")
 
 class CmpKey:
     count: int
@@ -17,13 +14,13 @@ _cmp_key: CmpKey
 _cmp_key_named: CmpKeyNamed
 
 def C3_merge(lists: list[list[object]]) -> list[object]: ...
-def identity(x: _T) -> _T: ...
+def identity[T](x: T) -> T: ...
 def C3_sorted_merge(
     lists: list[list[object]],
     key: Callable[[object], object] = ...,
 ) -> tuple[list[object], list[object]]: ...
 
-class HierarchyElement(object, metaclass=ClasscallMetaclass):
+class HierarchyElement(metaclass=ClasscallMetaclass):
     value: object
     _bases: list[HierarchyElement]
     _key: Callable[[object], object]
@@ -43,6 +40,7 @@ class HierarchyElement(object, metaclass=ClasscallMetaclass):
         key: Callable[[object], object],
         from_value: Callable[[object], HierarchyElement],
     ) -> None: ...
+    def __repr__(self) -> str: ...
     @property
     def bases(self) -> list[HierarchyElement]: ...
     @property

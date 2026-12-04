@@ -6,11 +6,10 @@ from types import (
     MethodType,
     WrapperDescriptorType,
 )
-from typing import TypeAlias
 
 from sage.structure.sage_object import SageObject
 
-AttributeValue: TypeAlias = (
+type AttributeValue = (
     property
     | Callable[..., object]
     | FunctionType
@@ -28,6 +27,7 @@ AttributeValue: TypeAlias = (
 
 class AttributeErrorMessage:
     def __init__(self, obj: object | None = None, name: str = "") -> None: ...
+    def __repr__(self) -> str: ...
 
 def raw_getattr(obj: object, name: str) -> AttributeValue: ...
 def getattr_from_other_class(

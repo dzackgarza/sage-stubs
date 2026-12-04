@@ -46,7 +46,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `structure/coerce_exceptions.py`
   - `structure/coerce_maps.pyx`
 
-- [ ] T004 [US1] Complete Kernel decorators and Cython support: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
+- [x] T004 [US1] Complete Kernel decorators and Cython support: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `cpython/atexit.pyx`
   - `sage-stubs/cpython/builtin_types.pyi` — historical exemption; validate existing exported stub (`cpython/builtin_types.pyx`)
   - `sage-stubs/cpython/cython_metaclass.pyi` — historical exemption; validate existing exported stub (`cpython/cython_metaclass.pyx`)
