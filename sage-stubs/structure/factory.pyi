@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Generic, ParamSpec, Protocol, Self, TypeVar, overload
+from typing import Generic, ParamSpec, Protocol, Self, TypeVar
 
 from sage.rings.integer import Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
@@ -31,9 +31,6 @@ _Product = TypeVar("_Product", default=SageObject)
 _Extra = TypeVar("_Extra", default=FactoryArgument)
 _Arguments = ParamSpec("_Arguments", default=...)
 
-# factory.pyx:340-372 forwards the complete key-producer call, including
-# keyword names and defaults, to get_object. Infer these from the supplied
-# factory rather than fixing one global argument or key shape.
 class _FactoryCall[**P, K, R, E](Protocol):
     def create_key_and_extra_args(
         self, *args: P.args, **kwds: P.kwargs
@@ -86,21 +83,7 @@ class UniqueFactory(SageObject, Generic[_Key, _Product, _Extra, _Arguments]):
     ): ...
 
 def register_factory_unpickle(name: str, callable: Callable[..., Parent]) -> None: ...
-@overload
-def generic_factory_unpickle(
-    factory: UniqueFactory,
-    version: FactoryVersion,
-    key: FactoryCacheKey,
-    extra_args: FactoryExtraArgs,
-) -> SageObject: ...
-@overload
-def generic_factory_unpickle(
-    factory: UniqueFactory,
-    version: FactoryVersion,
-    key: FactoryCacheKey,
-    extra_args: FactoryExtraArgs,
-    state: FactoryPickleState,
-) -> SageObject: ...
+def generic_factory_unpickle(factory: UniqueFactory, *args: object) -> SageObject: ...
 def generic_factory_reduce(
     self: SageObject, proto: int
 ) -> tuple[Callable[..., SageObject], ...]: ...

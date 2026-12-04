@@ -16,7 +16,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `structure/parent_gens.pyx`
   - `structure/sage_object.pyx`
 
-- [ ] T002 [US1] Complete Category and dynamic method providers: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
+- [x] T002 [US1] Complete Category and dynamic method providers: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `sage-stubs/categories/basic.pyi` — historical exemption; validate existing exported stub (`categories/basic.py`)
   - `categories/category.py`
   - `sage-stubs/categories/category_cy_helper.pyi` — historical exemption; validate existing exported stub (`categories/category_cy_helper.pyx`)
