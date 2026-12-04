@@ -18,36 +18,23 @@ suggestions — every one of them is checked mechanically before a commit
 lands. Bypassing the hooks (`--no-verify`) is forbidden without explicit
 human authorisation.
 
-## First-clone setup (run once)
+## First-clone setup (maintainer, once)
 
-```bash
-just setup
-```
+`just setup` prepares Python 3.12 checking tools, configures the tracked
+hooks, and initializes the pinned Sage source submodule. Static stub
+development does not need an installed Sage runtime. A runtime witness
+requires an already prepared, compatible Sage executable in `SAGE_BIN`.
 
-That command:
-
-1. Points git at the tracked hooks in `.githooks/`
-   (`git config core.hooksPath .githooks`).
-2. Initialises the `sage-src` submodule at the Sage 10.7 source tree.
-
-If `just` is unavailable, the equivalent shell is:
-
-```bash
-git config core.hooksPath .githooks
-git submodule update --init --depth 1
-```
-
-After this, every commit runs `ruff` + `scripts/check_stubs.py` +
-`scripts/check_guardrails.py` + `mypy --strict` on the staged `.pyi`
-files, and prints current coverage. **Do not skip this step.**
+See [Development feedback](README.md#development-feedback) for the public
+edit-loop interface and the automatic commit, push and CI gates.
 
 ## How to work on the plan
 
 The Spec Kit constitution at `.specify/memory/constitution.md` and the
 dependency-ordered [feature index](.agents/plan.md) govern the parity work.
 
-1. Run `just queue`. Pick the earliest ready feature and its first unchecked
-   task. Read the feature's `spec.md`, `plan.md`, and `tasks.md` under
+1. Use the dependency-ordered feature index to pick the earliest ready
+   feature and its first unchecked task. The private `queue` recipe is available to maintainers. Read the feature's `spec.md`, `plan.md`, and `tasks.md` under
    `.agents/specs/NNN-name/`. Each task gives its literal source/stub scope.
 2. Claim that task using an owner annotation on its unchecked checkbox. Keep
    it unchecked until implementation and acceptance are complete. Do not
@@ -254,20 +241,19 @@ Baseline at plan kickoff: ~12.7 % (349 / 2745 in-scope modules).
 
 ## Verification
 
-The pre-commit hook runs all of the following on staged files. They can
-also be invoked manually:
+After an edit, invoke one focused public recipe on the relevant file:
 
-```bash
-just queue       # dependency-ready Spec Kit tasks
-just check       # ruff + check_stubs + check_guardrails + mypy --strict
-just lint        # ruff + check_stubs only (no mypy)
-just guardrails  # check_guardrails on staged set
-just coverage    # current parity report
+```sh
+just check-file sage-stubs/structure/element.pyi
+just test-file typing_tests/category_kernel/homset.py
 ```
 
-If you ever bypass the hook (`--no-verify`), the next contributor's
-hook will catch the violation on their next commit and your file will
-block their work. Don't.
+Do not run private recipes or their commands by hand in the agent edit
+loop. Commit and push with hooks enabled. The commit gate checks staged
+syntax, stub bans and guardrails; the push gate checks outgoing committed
+syntax and strict typing/lint for changed stubs and contracts. CI owns
+the full-tree checks and retained diagnostic reports. Broader quality
+checks are never removed or substituted by the focused result.
 
 ## Legacy backlog
 
@@ -275,5 +261,4 @@ A subset of existing `.pyi` files in `sage-stubs/` predate this
 contract and contain `TYPE_CHECKING`, `# noqa`, or `Any` patterns. They
 were captured in the initial 402-stub baseline. `just check` will print
 these under the `check_guardrails --all` section but will not block.
-The hook only fails on *new or staged* violations, so the backlog is
-cleaned up progressively as agents touch each file.
+Commit checks staged violations, push checks outgoing changes, and CI enforces the full tree without a debt baseline.

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+if [[ -x "$HOME/ai-review-ci/repo-hooks/pre-push" ]]; then
+    exec "$HOME/ai-review-ci/repo-hooks/pre-push" "$@"
+fi
+export AI_REVIEW_CI_PRE_PUSH_REMOTE="${1:-origin}"
+exec just test-push

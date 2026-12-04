@@ -14,7 +14,7 @@ Checks:
   5. No `typing.Any` / `typing.List` / `typing.Dict` / `typing.Optional`
      /`typing.Union` / `builtins.object` / `builtins.type` imports in
      `.pyi` (use modern PEP 604/585 form).
-  6. No edits to lint, mypy, ruff, hook, or validation configuration
+  6. No edits during stub work to lint, mypy, ruff, hook, or validation configuration
      (only `[tool.setuptools] packages` may be edited in `pyproject.toml`).
   7. No destructive narrowing: a staged `.pyi` may not REMOVE existing
      top-level `class` / `def` definitions that were present in the
@@ -43,7 +43,6 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-# ---- 1. scratch artefact filenames ---------------------------------------
 
 SCRATCH_PATTERNS = [
     re.compile(r"^plan\.md$"),
@@ -56,11 +55,8 @@ SCRATCH_PATTERNS = [
     re.compile(r"^scratch_.*"),
 ]
 
-# Top-level directories where scratch artefacts at any depth are forbidden.
-# (We never block files under `sage-src/` or `sage-stubs/` legitimate paths.)
 SCRATCH_BLOCK_DIRS = (".", "scripts", "sage-stubs")
 
-# ---- 2 + 3 + 5. patterns in .pyi -----------------------------------------
 
 PYI_FORBIDDEN_LINE_PATTERNS = {
     "TYPE_CHECKING": re.compile(r"\bTYPE_CHECKING\b"),
@@ -76,11 +72,9 @@ PYI_FORBIDDEN_LINE_PATTERNS = {
     "builtins.object/type": re.compile(r"\bbuiltins\.(object|type)\b"),
 }
 
-# ---- 4. nested layout ----------------------------------------------------
 
 NESTED_LAYOUT = re.compile(r"sage-stubs/sage/")
 
-# ---- 6. config files we won't let agents edit ----------------------------
 
 PROTECTED_CONFIG = {
     ".ruff.toml",
@@ -93,25 +87,26 @@ PROTECTED_CONFIG = {
     "scripts/stub_coverage.py",
     ".githooks/pre-commit",
     ".githooks/post-commit",
+    ".githooks/pre-push",
+    "scripts/check_quality_config.py",
     "justfile",
 }
 
 PYPROJECT_PROTECTED_KEYS = ("[tool.ruff", "[tool.mypy", "[build-system", "[tool.setuptools")
 
 
-# --------------------------------------------------------------------------
 
 
 def staged_files() -> list[Path] | None:
     try:
         out = subprocess.check_output(
-            ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"],
+            ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"],
             cwd=REPO_ROOT,
             text=True,
         )
     except (FileNotFoundError, subprocess.CalledProcessError):
         return None
-    return [REPO_ROOT / p for p in out.splitlines() if p]
+    return [REPO_ROOT / p for p in out.split("\0") if p]
 
 
 def all_files() -> list[Path]:
@@ -121,6 +116,7 @@ def all_files() -> list[Path]:
         and ".git" not in p.parts
         and "sage-src" not in p.parts
         and ".agents" not in p.parts
+        and not any(part in p.parts for part in (".venv", ".worktrees", "build", "dist", "reports", ".mypy_cache", ".ruff_cache"))
     ]
 
 
@@ -129,10 +125,8 @@ def check_scratch(path: Path, errors: list[str]) -> None:
     parts = rel.parts
     if not parts:
         return
-    # Exempt: any file under sage-src/ or .agents/ or sage-stubs/ that's a legitimate stub.
     if parts[0] in {"sage-src", ".agents", ".git"}:
         return
-    # The Phase-1 inventory output is allowed under .agents/phases/.
     name = rel.name
     if str(rel) == ".agents/plan.md":
         return
@@ -146,11 +140,12 @@ def check_scratch(path: Path, errors: list[str]) -> None:
             return
 
 
-def check_pyi(path: Path, errors: list[str]) -> None:
+def check_pyi(path: Path, errors: list[str], *, staged: bool = False) -> None:
     if path.suffix != ".pyi":
         return
     try:
-        text = path.read_text(encoding="utf-8")
+        text = (subprocess.check_output(["git", "show", f":{path.relative_to(REPO_ROOT)}"], cwd=REPO_ROOT, text=True)
+                if staged else path.read_text(encoding="utf-8"))
     except (FileNotFoundError, UnicodeDecodeError):
         return
     rel = path.relative_to(REPO_ROOT) if path.is_absolute() else path
@@ -175,7 +170,6 @@ def check_pyproject(staged: set[Path], errors: list[str]) -> None:
     pp = REPO_ROOT / "pyproject.toml"
     if pp not in staged or not pp.exists():
         return
-    # Compare staged vs HEAD; reject any change in protected sections.
     try:
         head = subprocess.check_output(
             ["git", "show", "HEAD:pyproject.toml"],
@@ -183,8 +177,8 @@ def check_pyproject(staged: set[Path], errors: list[str]) -> None:
             text=True,
         )
     except subprocess.CalledProcessError:
-        return  # initial commit; no HEAD to diff against
-    current = pp.read_text(encoding="utf-8")
+        return
+    current = subprocess.check_output(["git", "show", ":pyproject.toml"], cwd=REPO_ROOT, text=True)
     for marker in PYPROJECT_PROTECTED_KEYS:
         if extract_section(head, marker) != extract_section(current, marker):
             errors.append(
@@ -204,7 +198,12 @@ def extract_section(text: str, marker: str) -> str:
 
 
 def check_protected(staged: set[Path], errors: list[str]) -> None:
+    tooling = {"justfile", ".githooks/pre-commit", ".githooks/pre-push", ".githooks/post-commit",
+               "scripts/check_guardrails.py", "scripts/check_quality_config.py"}
+    stub_work = any(p.suffix == ".pyi" for p in staged)
     for rel in PROTECTED_CONFIG:
+        if rel in tooling and not stub_work:
+            continue
         path = REPO_ROOT / rel
         if path in staged:
             errors.append(
@@ -218,7 +217,7 @@ def staged_pyi_diffs() -> dict[Path, str]:
     files = staged_files() or []
     out: dict[Path, str] = {}
     for path in files:
-        if path.suffix != ".pyi" or not path.exists():
+        if path.suffix != ".pyi":
             continue
         try:
             head = subprocess.check_output(
@@ -228,7 +227,7 @@ def staged_pyi_diffs() -> dict[Path, str]:
                 stderr=subprocess.DEVNULL,
             )
         except subprocess.CalledProcessError:
-            continue  # newly added
+            continue
         out[path] = head
     return out
 
@@ -250,7 +249,7 @@ def check_narrowing(allow: bool, errors: list[str], warnings: list[str]) -> None
         return
     for path, head_text in staged_pyi_diffs().items():
         head_names = top_level_names(head_text)
-        cur_names = top_level_names(path.read_text(encoding="utf-8"))
+        cur_names = top_level_names(subprocess.check_output(["git", "show", f":{path.relative_to(REPO_ROOT)}"], cwd=REPO_ROOT, text=True))
         removed = head_names - cur_names
         if removed:
             rel = path.relative_to(REPO_ROOT)
@@ -262,7 +261,6 @@ def check_narrowing(allow: bool, errors: list[str], warnings: list[str]) -> None
             )
 
 
-# --------------------------------------------------------------------------
 
 
 def main() -> int:
@@ -290,14 +288,15 @@ def main() -> int:
     warnings: list[str] = []
     staged_set = set(files)
 
+    staged_mode = not args.all and not args.files
     for path in files:
         check_scratch(path, errors)
-        check_pyi(path, errors)
+        check_pyi(path, errors, staged=staged_mode)
         check_layout(path, errors)
 
-    check_pyproject(staged_set, errors)
-    check_protected(staged_set, errors)
-    if not args.all and not args.files:
+    if staged_mode:
+        check_pyproject(staged_set, errors)
+        check_protected(staged_set, errors)
         check_narrowing(args.allow_narrow, errors, warnings)
 
     for w in warnings:

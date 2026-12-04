@@ -99,17 +99,17 @@ def check_workflows(errors: list[str]) -> None:
         ROOT / ".github" / "workflows" / "stub-quality.yml",
         [
             "schedule:",
-            "ruff format --check sage-stubs/",
-            "Run strict mypy over every committed stub",
-            "--no-incremental",
-            "--follow-imports=normal",
-            "sage-stubs/",
-            "basedpyright --project pyrightconfig.json --outputjson",
-            "semgrep scan",
-            "scripts/audit_stub_quality.py",
-            "--fail-on warning",
-            "scripts/check_guardrails.py --all",
-            "scripts/check_quality_config.py",
+            "just test-ci ruff ",
+            "just test-ci ruff-format ",
+            "just test-ci check-stubs ",
+            "just test-ci guardrails ",
+            "just test-ci quality-config",
+            "just test-ci mypy ",
+            "just test-ci basedpyright ",
+            "just test-ci semgrep ",
+            "just test-ci semantic-audit",
+            "just test-ci coverage ",
+            "just test-ci orphans ",
             "actions/upload-artifact@v7",
         ],
         errors,
@@ -144,11 +144,30 @@ def check_workflows(errors: list[str]) -> None:
 
 
 def check_hook(errors: list[str]) -> None:
-    require_text(
-        ROOT / ".githooks" / "pre-commit",
-        ["scripts/check_quality_config.py"],
-        errors,
-    )
+    require_text(ROOT / ".githooks" / "pre-commit", ["just test-commit"], errors)
+    require_text(ROOT / ".githooks" / "pre-push", ["just test-push"], errors)
+    require_text(ROOT / "justfile", [
+        "[private]\ntest-commit:",
+        "[private]\ntest-push:",
+        '[private]\ntest-ci gate="all":',
+        "ai-review-ci local-check --scope staged",
+        "ai-review-ci local-check --scope push",
+        'python3 "$tmp/scripts/check_quality_config.py"',
+        "mypy --strict --no-incremental --follow-imports=normal --show-error-codes --show-column-numbers --no-pretty \"$imports/sage\" \"$imports/cypari2\"",
+        'basedpyright --project "$imports/pyrightconfig.json" --outputjson "$imports/sage" "$imports/cypari2"',
+        '"extends": str(Path("pyrightconfig.json").resolve())',
+        "ruff check --output-format=json sage-stubs/ cypari2-stubs/",
+        "ruff format --check sage-stubs/ cypari2-stubs/",
+        "scripts/check_stubs.py",
+        "scripts/check_guardrails.py --all",
+        "scripts/audit_stub_quality.py --root sage-stubs",
+        "--fail-on warning",
+        "semgrep scan --metrics=off --error",
+        "scripts/stub_coverage.py --json --threshold 1.0",
+        "scripts/stub_coverage.py --orphan",
+    ], errors)
+    require_text(ROOT / ".github/workflows/typing-contracts.yml",
+                 ["just test-ci contracts-mypy", "just test-ci contracts-pyright"], errors)
 
 
 def check_semgrep(errors: list[str]) -> None:

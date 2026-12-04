@@ -63,7 +63,7 @@ The sequence represents **contract** dependencies, not an acyclic claim about Sa
 
 ## Execution
 
-1. Run `just queue` (or `just queue --all` for waiting features).
+1. Consult the feature index and dependency statuses. Maintainers may use the private `just queue` report (or `just queue --all` for waiting features).
 2. Select the earliest ready task. Read its spec, plan and literal source paths; initialize the pinned source with the repository's existing setup procedure before implementation. To select a feature for the actual Spec Kit workflow, set `SPECIFY_FEATURE_DIRECTORY=.agents/specs/NNN-feature-name` and invoke the corresponding Spec Kit skills. This location uses Spec Kit's supported directory override and honors the existing guardrail that plans live under .agents.
 3. Follow AGENTS.md and the constitution. Read full source and native declarations; resolve signatures and land complete implementation tasks with evidence; check the task in the same change. Keep task checkboxes as the only status source. A feature is complete only when every task, including final acceptance, is checked.
 4. Use the unchanged strict full-tree gates; never generate skeletons, erase types or relax checks. The full parity release must pass all repository gates.

@@ -15,7 +15,7 @@ PEP 561 .pyi sidecar for Sage 10.7; source root `sage-src/src/sage/`, stub root 
 - Prerequisites: [029 Scheme, point and morphism kernel](../029-scheme-kernel/spec.md), [028 Convex, polyhedral and lattice geometry](../028-convex-and-lattice-geometry/spec.md), [012 Valuations, completions and p-adic arithmetic](../012-valuations-and-padics/spec.md). Finish those contracts before dependent work. Inspect both source and actual consumers; do not order a feature solely by import edges in existing stubs.
 - Ownership: literal module paths in tasks.md are exclusive. If a prerequisite signature creates a genuine mutual type dependency, reconcile both owners before completion; no temporary generic fallback or unrelated edits.
 - Source-grounded method ownership: CATEGORY_TYPES.md and AGENTS.md apply to every module. Source coverage and direct public API parity include existing files.
-- Checks: use `just lint`, `just typecheck`, `just semgrep`, `just check` as applicable; keep the repository's full-tree CI intact. Existing unrelated errors must not be hidden or treated as passing.
+- Checks: use the public `just check-file FILE` or `just test-file FILE` during editing; commit and push to trigger private gates; keep the repository's full-tree CI intact. Existing unrelated errors must not be hidden or treated as passing.
 
 ## Project Structure
 

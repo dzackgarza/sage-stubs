@@ -15,7 +15,7 @@ PEP 561 .pyi sidecar for Sage 10.7; source root `sage-src/src/sage/`, stub root 
 - Prerequisites: [019 Combinatorial enumeration and primitive objects](../019-enumerative-combinatorics/spec.md), [021 Symmetric and quasisymmetric functions, species and combinatorial algebras](../021-symmetric-functions/spec.md), [020 Root systems, Weyl and Coxeter groups](../020-root-systems/spec.md), [009 Concrete dense and sparse matrix/vector implementations](../009-matrix-vector-backends/spec.md). Finish those contracts before dependent work. Inspect both source and actual consumers; do not order a feature solely by import edges in existing stubs.
 - Ownership: literal module paths in tasks.md are exclusive. If a prerequisite signature creates a genuine mutual type dependency, reconcile both owners before completion; no temporary generic fallback or unrelated edits.
 - Source-grounded method ownership: CATEGORY_TYPES.md and AGENTS.md apply to every module. Source coverage and direct public API parity include existing files.
-- Checks: use `just lint`, `just typecheck`, `just semgrep`, `just check` as applicable; keep the repository's full-tree CI intact. Existing unrelated errors must not be hidden or treated as passing.
+- Checks: use the public `just check-file FILE` or `just test-file FILE` during editing; commit and push to trigger private gates; keep the repository's full-tree CI intact. Existing unrelated errors must not be hidden or treated as passing.
 
 ## Project Structure
 

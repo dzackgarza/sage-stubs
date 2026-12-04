@@ -13,6 +13,6 @@ Features are coherent mathematical interfaces with exclusive literal file owners
 Each task covers every listed source module, including existing stubs. Read source, enumerate, resolve, implement and run source/runtime witnesses plus strict mypy and basedpyright consumer contracts. Keep all existing lint, semantic audit, Semgrep and full-tree CI gates. No new suppressions, changed gate settings or placeholder stubs. A feature is complete only when all its tasks and its feature-wide acceptance checks are complete; a red global gate remains red and must be remediated, never waived. Final release requires just check green on the full tree and source/runtime parity.
 
 ## V. One queue
-The Spec Kit tasks.md checkboxes are the only outstanding-work queue. Historic phase cards are provenance, not executable work. Use just queue, claim a ready feature task, and land checked tasks with their source-grounded changes and evidence. Never tick a task based on a generated skeleton or historical coverage.
+The Spec Kit tasks.md checkboxes are the only outstanding-work queue. Historic phase cards are provenance, not executable work. Use the dependency-ordered feature index, claim a ready feature task, and land checked tasks with their source-grounded changes and evidence. Never tick a task based on a generated skeleton or historical coverage.
 
 **Version**: 1.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04

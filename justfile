@@ -1,95 +1,236 @@
-# sage-stubs quality pipeline
+export PATH := justfile_directory() / ".venv/bin" + ":" + env_var("PATH")
 
-# Full repository quality check. This is intentionally a full-tree gate: the
-# generated backlog remains red until its placeholder types are replaced.
-check:
-    @echo "--- ruff: syntax, imports, annotations, and stub rules ---"
-    ruff check sage-stubs/
-    ruff format --check sage-stubs/
-    @echo "--- check_stubs: Any/object and suppression bans ---"
-    python3 scripts/check_stubs.py
-    @echo "--- check_guardrails: repository-wide banned patterns ---"
-    python3 scripts/check_guardrails.py --all
-    @echo "--- quality configuration cannot be weakened ---"
-    python3 scripts/check_quality_config.py
-    @echo "--- semantic quality debt audit ---"
-    python3 scripts/audit_stub_quality.py --root sage-stubs --fail-on warning
-    @echo "--- mypy: strict full-tree type checking ---"
-    "$(dirname "$SAGE_BIN")/python" -m mypy --strict --no-incremental --follow-imports=normal sage-stubs/
-    @echo "--- basedpyright: strict full-tree type checking ---"
-    basedpyright --project pyrightconfig.json
-    @echo "--- semgrep: generated/erased-type rules ---"
-    semgrep --validate --config .semgrep/stub-quality.yml
-    semgrep scan --metrics=off --error --config .semgrep/stub-quality.yml --exclude sage-src .
-    @echo "All checks passed."
+[doc("Show available recipes")]
+[private]
+default:
+    @just --list
 
-# Fast lint only (no type checkers or Semgrep).
+[doc("Check one Python or stub file for syntax and undefined names (60 seconds maximum)")]
+check-file file:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    file={{quote(file)}}
+    [[ -f "$file" && "$file" != -* && ( "$file" == *.py || "$file" == *.pyi ) ]] || { echo "Expected one existing .py or .pyi file" >&2; exit 2; }
+    command -v ruff >/dev/null || { echo "Ruff is not prepared; ask the maintainer to run just test-prepare" >&2; exit 2; }
+    timeout 60s ruff check --select E9,F63,F7,F82 -- "$file"
+
+[doc("Check one static typing-contract file or run one Sage runtime witness (60 seconds maximum)")]
+test-file file:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    file={{quote(file)}}
+    [[ -f "$file" && "$file" != -* ]] || { echo "Expected one existing test file" >&2; exit 2; }
+    case "$(realpath --relative-to=. "$file")" in
+        typing_tests/*.py|typing-tests/*.py)
+            command -v mypy >/dev/null || { echo "Mypy is not prepared; ask the maintainer to run just test-prepare" >&2; exit 2; }
+            imports=$(mktemp -d)
+            trap 'rm -rf -- "$imports"' EXIT
+            ln -s "$PWD/sage-stubs" "$imports/sage"
+            ln -s "$PWD/cypari2-stubs" "$imports/cypari2"
+            sed '/^\[tool.mypy\]$/a follow_imports_for_stubs = true' pyproject.toml > "$imports/pyproject.toml"
+            MYPYPATH="$imports" timeout 60s mypy --config-file "$imports/pyproject.toml" --strict --no-incremental --follow-imports=silent "$file"
+            ;;
+        typing-tests/*.sage)
+            : "${SAGE_BIN:?Set SAGE_BIN to an already prepared Sage executable; no Sage installation is performed here}"
+            timeout 60s "$SAGE_BIN" "$file"
+            ;;
+        *) echo "Expected one file in typing_tests/ or typing-tests/" >&2; exit 2 ;;
+    esac
+
+[private]
+test-prepare:
+    uv venv --python 3.12 .venv
+    uv pip install --python .venv/bin/python 'mypy==2.0.0' ruff basedpyright semgrep build
+
+[private]
+test-commit:
+    ai-review-ci local-check --scope staged
+    python3 scripts/check_guardrails.py
+    @just _staged-stubs
+
+[private]
+_staged-stubs:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tmp=$(mktemp -d)
+    trap 'rm -rf -- "$tmp"' EXIT
+    git checkout-index --prefix="$tmp/" -- scripts/check_quality_config.py pyproject.toml pyrightconfig.json justfile .githooks/pre-commit .githooks/pre-push .github/workflows/stub-quality.yml .github/workflows/populate-stubs.yml .github/workflows/typing-contracts.yml .semgrep/stub-quality.yml
+    python3 "$tmp/scripts/check_quality_config.py"
+    git diff --cached --name-only --diff-filter=ACMR -z -- '*.pyi' > "$tmp/paths"
+    if [[ -s "$tmp/paths" ]]; then
+        git checkout-index --prefix="$tmp/" -z --stdin < "$tmp/paths"
+        mapfile -d '' -t paths < "$tmp/paths"
+        for i in "${!paths[@]}"; do paths[$i]="$tmp/${paths[$i]}"; done
+        python3 scripts/check_stubs.py "${paths[@]}"
+    fi
+
+[private]
+test-push:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    refs=$(mktemp)
+    trap 'rm -f -- "$refs"' EXIT
+    if [[ -n "${AI_REVIEW_CI_PRE_PUSH_REMOTE:-}" ]]; then cat > "$refs"; fi
+    ai-review-ci local-check --scope push < "$refs"
+    just _outgoing-contracts < "$refs"
+
+[private]
+_outgoing-contracts:
+    #!/usr/bin/env python3
+    import collections
+    import os
+    from pathlib import Path
+    import subprocess
+    import sys
+    import tempfile
+
+    sys.path.insert(0, str(Path.home() / "ai-review-ci/src"))
+    from ai_review_ci.local_check import push_changes
+
+    changes = collections.defaultdict(set)
+    for path, commit in push_changes():
+        if path.endswith(".pyi") or (path.endswith(".py") and path.startswith(("typing_tests/", "typing-tests/"))):
+            changes[commit].add(path)
+    for commit, paths in changes.items():
+        with tempfile.TemporaryDirectory(prefix="sage-stubs-push-") as directory:
+            with subprocess.Popen(["git", "archive", commit], stdout=subprocess.PIPE) as archive:
+                subprocess.run(["tar", "-xf", "-", "-C", directory], stdin=archive.stdout, check=True)
+                if archive.wait():
+                    sys.exit("Could not materialize outgoing Git tree")
+            stubs = sorted(p for p in paths if p.endswith(".pyi"))
+            contracts = sorted(paths - set(stubs))
+            commands = []
+            if stubs:
+                commands += [
+                    ["ruff", "check", "--", *stubs],
+                    ["ruff", "format", "--check", "--", *stubs],
+                    ["python3", "scripts/check_stubs.py", *stubs],
+                ]
+            imports = Path(directory) / ".typing-imports"
+            imports.mkdir()
+            (imports / "sage").symlink_to(Path(directory) / "sage-stubs", target_is_directory=True)
+            (imports / "cypari2").symlink_to(Path(directory) / "cypari2-stubs", target_is_directory=True)
+            typed_paths = [
+                str(imports / p.replace("sage-stubs/", "sage/", 1).replace("cypari2-stubs/", "cypari2/", 1))
+                if p.startswith(("sage-stubs/", "cypari2-stubs/")) else p
+                for p in sorted(paths)
+            ]
+            config = imports / "pyproject.toml"
+            config.write_text((Path(directory) / "pyproject.toml").read_text().replace("[tool.mypy]\n", "[tool.mypy]\nfollow_imports_for_stubs = true\n"))
+            commands += [["mypy", "--config-file", str(config), "--strict", "--no-incremental", "--follow-imports=silent", *typed_paths]]
+            env = os.environ.copy()
+            env["MYPYPATH"] = str(imports)
+            print(f"Outgoing {commit[:12]}: {len(stubs)} stubs, {len(contracts)} typing contracts", flush=True)
+            for command in commands:
+                subprocess.run(command, cwd=directory, env=env, check=True, timeout=120)
+
+[private]
+test-ci gate="all":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    imports=$(mktemp -d)
+    trap 'rm -rf -- "$imports"' EXIT
+    ln -s "$PWD/sage-stubs" "$imports/sage"
+    ln -s "$PWD/cypari2-stubs" "$imports/cypari2"
+    export MYPYPATH="$imports"
+    python3 -c 'import json, sys; from pathlib import Path; Path(sys.argv[1]).write_text(json.dumps({"extends": str(Path("pyrightconfig.json").resolve()), "stubPath": sys.argv[2], "extraPaths": [sys.argv[2]]}))' "$imports/pyrightconfig.json" "$imports"
+    case {{quote(gate)}} in
+        all)
+            status=0
+            for gate in ruff ruff-format check-stubs guardrails compile quality-config mypy basedpyright semgrep-validate semgrep semantic-audit coverage orphans contracts-mypy contracts-pyright build; do
+                echo "=== $gate ==="
+                just test-ci "$gate" || status=1
+            done
+            exit "$status"
+            ;;
+        ruff) ruff check --output-format=json sage-stubs/ cypari2-stubs/ ;;
+        ruff-format) ruff format --check sage-stubs/ cypari2-stubs/ ;;
+        check-stubs) find sage-stubs cypari2-stubs -name "*.pyi" -type f -print0 | xargs -0 -r python3 scripts/check_stubs.py ;;
+        guardrails) python3 scripts/check_guardrails.py --all ;;
+        compile) python3 -m compileall -q scripts ;;
+        quality-config) python3 scripts/check_quality_config.py ;;
+        mypy) mypy --strict --no-incremental --follow-imports=normal --show-error-codes --show-column-numbers --no-pretty "$imports/sage" "$imports/cypari2" ;;
+        basedpyright) basedpyright --project "$imports/pyrightconfig.json" --outputjson "$imports/sage" "$imports/cypari2" ;;
+        semgrep-validate) semgrep --validate --config .semgrep/stub-quality.yml ;;
+        semgrep) semgrep scan --metrics=off --error --config .semgrep/stub-quality.yml --exclude sage-src --json . ;;
+        semgrep-sarif) semgrep scan --metrics=off --config .semgrep/stub-quality.yml --exclude sage-src --sarif . ;;
+        semantic-audit) mkdir -p reports; python3 scripts/audit_stub_quality.py --root sage-stubs --json reports/stub-quality.json --sarif reports/stub-quality.sarif --fail-on warning --max-console 200 ;;
+        coverage) python3 scripts/stub_coverage.py --json --threshold 1.0 ;;
+        orphans)
+            orphans=$(python3 scripts/stub_coverage.py --orphan)
+            printf '%s' "$orphans"
+            [[ -z "$orphans" ]]
+            ;;
+        contracts-mypy) mypy --strict --no-incremental --follow-imports=normal --show-error-codes typing_tests/ typing-tests/ ;;
+        contracts-pyright) basedpyright --project "$imports/pyrightconfig.json" --pythonversion 3.12 --level error typing_tests/ typing-tests/ ;;
+        build) just build ;;
+        *) echo "Unknown CI gate" >&2; exit 2 ;;
+    esac
+
+[private]
+check: test-ci
+
+[private]
 lint:
-    ruff check sage-stubs/
-    ruff format --check sage-stubs/
-    python3 scripts/check_stubs.py
+    ruff check sage-stubs/ cypari2-stubs/
+    ruff format --check sage-stubs/ cypari2-stubs/
+    just test-ci check-stubs
     python3 scripts/check_guardrails.py --all
 
-# High-signal AST audit of placeholder and type-erasure debt.
+[private]
 audit *args:
     python3 scripts/audit_stub_quality.py --root sage-stubs {{args}}
 
-# Both independent full-tree type checkers.
+[private]
 typecheck:
-    "$(dirname "$SAGE_BIN")/python" -m mypy --strict --no-incremental --follow-imports=normal sage-stubs/
-    basedpyright --project pyrightconfig.json
+    just test-ci mypy
+    just test-ci basedpyright
 
-# Repository-local Semgrep rules.
+[private]
 semgrep:
-    semgrep --validate --config .semgrep/stub-quality.yml
-    semgrep scan --metrics=off --error --config .semgrep/stub-quality.yml --exclude sage-src .
+    just test-ci semgrep-validate
+    just test-ci semgrep
 
-# Fast lint for staged stub files only, used by the pre-commit hook.
-lint-staged:
-    @files="$(git diff --cached --name-only --diff-filter=ACM | grep -E '\\.pyi$' || true)"; \
-    if [ -n "$files" ]; then \
-        ruff check $files; \
-        python3 scripts/check_stubs.py $files; \
-    fi
+[private]
+lint-staged: _staged-stubs
 
-# Auto-fix what ruff can fix.
+[private]
 fix:
-    ruff check --fix sage-stubs/
+    ruff check --fix sage-stubs/ cypari2-stubs/
 
-# Report stub-vs-source coverage. Pass extra flags like --missing / --orphan /
-# --subpackage X / --threshold 0.95 / --json.
+[private]
 coverage *args:
     python3 scripts/stub_coverage.py {{args}}
 
-# Outstanding-work queue from .agents/plan.md and in-progress phase cards.
-# Pass --all to include every incomplete phase, not only the frontier.
+[private]
 queue *args:
     python3 scripts/stub_queue.py {{args}}
 
-# Scaffold a fresh stub for one Sage module using mypy stubgen.
-# Output lands under /tmp/stubgen/ so it can be hand-refined into sage-stubs/.
-# Example: just scaffold sage.rings.polynomial.polynomial_ring
+[private]
 scaffold module:
-    @rm -rf /tmp/stubgen
-    "$(dirname "$SAGE_BIN")/python" -m mypy.stubgen -m {{module}} --include-private --inspect-mode -o /tmp/stubgen || \
-      "$(dirname "$SAGE_BIN")/python" -m mypy.stubgen -p {{module}} -o /tmp/stubgen
-    @echo "Scaffold written under /tmp/stubgen/. Refine (replace every Any!) and copy into sage-stubs/."
+    .venv/bin/stubgen --no-import --parse-only {{quote("sage-src/src/" + replace(module, ".", "/") + ".py")}} --include-private -o /tmp/stubgen
 
-# One-shot setup: point git at the tracked hooks under .githooks/.
-# Run this once per clone. Idempotent.
-setup:
-    git config core.hooksPath .githooks
-    @git submodule update --init --depth 1
-    @echo "sage-stubs ready: hooks active, sage-src initialised."
-    @echo "Next: just queue, then claim a task on the named phase card."
+[private]
+setup: test-prepare install-hooks
+    git submodule update --init --depth 1
 
-# Legacy single-file installer for clones that haven't migrated to core.hooksPath.
+[private]
 install-hooks:
-    cp .githooks/pre-commit .git/hooks/pre-commit
-    cp .githooks/post-commit .git/hooks/post-commit
-    chmod +x .githooks/pre-commit .githooks/post-commit
-    @echo "pre-commit + post-commit hooks installed locally."
+    git config core.hooksPath .githooks
 
-# Guardrails — banned patterns + scratch artefacts + narrowing detection.
+[private]
 guardrails *args:
     python3 scripts/check_guardrails.py {{args}}
+
+[private]
+runtime:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    : "${SAGE_BIN:?Set SAGE_BIN to the prepared compatible Sage executable}"
+    for file in typing-tests/*.sage; do
+        timeout 60s "$SAGE_BIN" "$file"
+    done
+
+[private]
+build:
+    python3 -m build --wheel
