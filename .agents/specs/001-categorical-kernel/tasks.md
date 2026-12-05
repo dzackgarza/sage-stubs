@@ -8,7 +8,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
 
 ## Phase 1: User Story 1 — Complete the owned mathematical interface
 
-- [x] T001 [US1] Complete Object and owner graph: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
+- [ ] T001 [US1] Complete Object and owner graph: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `structure/category_object.pyx`
   - `structure/element.pyx`
   - `structure/element_wrapper.pyx`
@@ -16,7 +16,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `structure/parent_gens.pyx`
   - `structure/sage_object.pyx`
 
-- [x] T002 [US1] Complete Category and dynamic method providers: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
+- [ ] T002 [US1] Complete Category and dynamic method providers: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `sage-stubs/categories/basic.pyi` — historical exemption; validate existing exported stub (`categories/basic.py`)
   - `categories/category.py`
   - `sage-stubs/categories/category_cy_helper.pyi` — historical exemption; validate existing exported stub (`categories/category_cy_helper.pyx`)
@@ -29,7 +29,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `structure/factory.pyx`
   - `structure/unique_representation.py`
 
-- [x] T003 [US1] Complete Maps, homsets, functors and coercion: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
+- [ ] T003 [US1] Complete Maps, homsets, functors and coercion: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `categories/action.pyx`
   - `sage-stubs/categories/coercion_methods.pyi` — historical exemption; validate existing exported stub (`categories/coercion_methods.pyx`)
   - `categories/covariant_functorial_construction.py`
@@ -46,7 +46,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `structure/coerce_exceptions.py`
   - `structure/coerce_maps.pyx`
 
-- [x] T004 [US1] Complete Kernel decorators and Cython support: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
+- [ ] T004 [US1] Complete Kernel decorators and Cython support: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `cpython/atexit.pyx`
   - `sage-stubs/cpython/builtin_types.pyi` — historical exemption; validate existing exported stub (`cpython/builtin_types.pyx`)
   - `sage-stubs/cpython/cython_metaclass.pyi` — historical exemption; validate existing exported stub (`cpython/cython_metaclass.pyx`)
@@ -68,7 +68,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `sage-stubs/misc/lazy_import_cache.pyi` — historical exemption; validate existing exported stub (`misc/lazy_import_cache.py`)
   - `sage-stubs/misc/method_decorator.pyi` — historical exemption; validate existing exported stub (`misc/method_decorator.py`)
 
-- [x] T005 [US1] Complete Other structure primitives: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
+- [ ] T005 [US1] Complete Other structure primitives: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `sage-stubs/structure/debug_options.pyi` — historical exemption; validate existing exported stub (`structure/debug_options.pyx`)
   - `structure/factorization.py`
   - `structure/factorization_integer.py`
