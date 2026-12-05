@@ -1,9 +1,5 @@
-# Generated from the pinned Sage 10.7 source tree.
-import builtins
-from collections.abc import AsyncIterator as _AsyncIterator, Iterable as _Iterable, Iterator as _Iterator
-from typing import Self
-
-class _SageObject: ...
-
 class DebugOptions_class:
-    def __cinit__(self) -> _SageObject: ...
+    unique_parent_warnings: bool
+    refine_category_hash_check: bool
+
+debug: DebugOptions_class

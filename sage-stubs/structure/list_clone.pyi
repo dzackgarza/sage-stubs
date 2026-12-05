@@ -1,9 +1,9 @@
-from typing import Self
+from collections.abc import Iterable, Iterator
 from types import TracebackType
+from typing import Self, TypeVar
+
 from sage.structure.element import Element
 from sage.structure.parent import Parent
-from typing import TypeVar, overload
-from collections.abc import Iterable, Iterator
 
 _T = TypeVar("_T")
 
@@ -13,10 +13,21 @@ class ClonableElement(Element):
     def _set_mutable(self) -> None: ...
     def __hash__(self) -> int: ...
     def __enter__(self) -> Self: ...
-    def __exit__(self, typ: type[BaseException] | None, value: BaseException | None, traceback: TracebackType | None) -> bool: ...
+    def __exit__(
+        self,
+        typ: type[BaseException] | None,
+        value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> bool: ...
 
 class ClonableArray(ClonableElement, Iterable[_T]):
-    def __init__(self, parent: Parent, lst: list[_T] | tuple[_T, ...] | ClonableArray[_T], check: bool = True, immutable: bool = True) -> None: ...
+    def __init__(
+        self,
+        parent: Parent,
+        lst: list[_T] | tuple[_T, ...] | ClonableArray[_T],
+        check: bool = True,
+        immutable: bool = True,
+    ) -> None: ...
     def _repr_(self) -> str: ...
     def __bool__(self) -> bool: ...
     def _set_list(self, lst: list[_T] | tuple[_T, ...]) -> None: ...
@@ -42,7 +53,13 @@ class ClonableList(ClonableArray[_T]):
 
 class ClonableIntArray(ClonableElement):
     def __cinit__(self) -> None: ...
-    def __init__(self, parent: Parent, lst: list[int] | tuple[int, ...] | ClonableIntArray, check: bool = True, immutable: bool = True) -> None: ...
+    def __init__(
+        self,
+        parent: Parent,
+        lst: list[int] | tuple[int, ...] | ClonableIntArray,
+        check: bool = True,
+        immutable: bool = True,
+    ) -> None: ...
     def _alloc_(self, size: int) -> None: ...
     def __dealloc__(self) -> None: ...
     def _repr_(self) -> str: ...
@@ -59,6 +76,34 @@ class ClonableIntArray(ClonableElement):
     def __reduce__(self) -> tuple[object, tuple[object, ...]]: ...
 
 class NormalizedClonableList(ClonableList[_T]):
-    def __init__(self, parent: Parent, lst: list[_T] | tuple[_T, ...] | ClonableArray[_T], check: bool = True, immutable: bool = True) -> None: ...
-    def __exit__(self, typ: type[BaseException] | None, value: BaseException | None, traceback: TracebackType | None) -> bool: ...
+    def __init__(
+        self,
+        parent: Parent,
+        lst: list[_T] | tuple[_T, ...] | ClonableArray[_T],
+        check: bool = True,
+        immutable: bool = True,
+    ) -> None: ...
+    def __exit__(
+        self,
+        typ: type[BaseException] | None,
+        value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> bool: ...
     def normalize(self) -> None: ...
+
+def _make_array_clone[T](
+    clas: type[ClonableArray[T]],
+    parent: Parent,
+    lst: list[T] | tuple[T, ...],
+    needs_check: bool,
+    immutable: bool,
+    dic: dict[str, object] | None,
+) -> ClonableArray[T]: ...
+def _make_int_array_clone(
+    clas: type[ClonableIntArray],
+    parent: Parent,
+    lst: list[int] | tuple[int, ...],
+    needs_check: bool,
+    immutable: bool,
+    dic: dict[str, object] | None,
+) -> ClonableIntArray: ...

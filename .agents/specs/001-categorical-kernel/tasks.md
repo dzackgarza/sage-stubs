@@ -68,7 +68,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `sage-stubs/misc/lazy_import_cache.pyi` — historical exemption; validate existing exported stub (`misc/lazy_import_cache.py`)
   - `sage-stubs/misc/method_decorator.pyi` — historical exemption; validate existing exported stub (`misc/method_decorator.py`)
 
-- [ ] T005 [US1] Complete Other structure primitives: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
+- [x] T005 [US1] Complete Other structure primitives: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `sage-stubs/structure/debug_options.pyi` — historical exemption; validate existing exported stub (`structure/debug_options.pyx`)
   - `structure/factorization.py`
   - `structure/factorization_integer.py`
