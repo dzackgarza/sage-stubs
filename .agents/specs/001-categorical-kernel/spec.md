@@ -4,6 +4,8 @@
 **Created**: 2026-12-04
 **Depends on**: —
 **Prerequisite contracts**: None
+**Source**: Sage 10.7 at gitlink 68d7e0e4d056f82449c8daeca7e7c21b0691c8c7 (`sage-src/src/sage/`)
+**Baseline**: repository revision 8e19151 (mypy 2046 errors, 1249 `[override]`; basedpyright 8059)
 
 ## User Scenarios & Testing
 
@@ -12,6 +14,20 @@
 As a Sage user, I can consume this entire mathematical interface with strict static typing and retain the actual mathematical domain and result type.
 
 **Independent test**: Check Parent[E](input) → E, E.parent() with the correct owner, Hom(A,B) and Map[A,B] composition/call/domain/codomain, category axioms and dynamic classes, distinct domain/codomain examples, and native coercion/factory dispatch. Reuse typing_tests/category_kernel/homset.py, scripts/check_category_kernel.py, typing-tests/element_ownership.py and unique_representation_*.
+
+**Relationships the scenarios check** (source at the gitlink; `P[E]` is a parent whose elements have type `E`):
+
+| Relationship | Expected type | Source |
+|---|---|---|
+| `P(x)` for `P: Parent[E]` | `E` | `structure/parent.pyx` `Parent.__call__` |
+| `e.parent()` for an element of `P` | the parent type of `e` | `structure/element.pyx:769` |
+| `P.coerce_map_from(S)` | `Map` from `S` to `P`, or `None` | `structure/parent.pyx:2095` |
+| `Hom(A, B)` | `Homset` with domain `A` and codomain `B` | `categories/homset.py:89` |
+| `f(a)` for `f: Map[A, B]` | element of `B` | `categories/map.pyx` `Map.__call__` |
+| `g * f` for `f: Map[A, B]`, `g: Map[B, C]` | `Map[A, C]`; a codomain/domain mismatch raises `TypeError` | `categories/map.pyx:868` |
+| `f.post_compose(g)` for `f: Map[A, B]`, `g: Map[B, C]` | `Map[A, C]` | `categories/map.pyx:1104` |
+
+The group contract files named in [tasks.md](tasks.md) hold these as `assert_type` cases with concrete Sage parents, and the negative cases (a mismatched composition, a construction from an unsupported input) as lines that must fail.
 
 **Acceptance scenarios**
 
@@ -22,13 +38,14 @@ As a Sage user, I can consume this entire mathematical interface with strict sta
 ## Requirements
 
 - **FR-001**: The Parent/Element construction and ownership relationship, category membership, category-provided method ownership, map and homset endpoints, composition, coercion and action dispatch must agree across the entire mutually dependent kernel. Keep actual runtime ancestry distinct from category-provider edges; distinguish construction from coercion and ordinary maps from morphisms. Do not put methods on bare Parent merely because a concrete category supplies them.
-- **FR-002**: Complete all 53 in-scope source modules and review 19 additional existing stub modules (including historical exemptions or export/source-less candidates) assigned in [tasks.md](tasks.md); 0 in-scope modules lacked a stub at the planning baseline. Coverage alone does not satisfy this requirement.
+- **FR-002**: Complete all 54 in-scope source modules and review 18 additional existing stub modules (including historical exemptions or export/source-less candidates) assigned in [tasks.md](tasks.md); 0 in-scope modules lacked a stub at the planning baseline. Coverage alone does not satisfy this requirement.
 - **FR-003**: Follow source enumeration → type resolution → implementation, including native declarations and documented runtime aliases. Reconcile the actual public method ownership and inherited category surface. No speculative signatures or checker-driven weakening.
 - **FR-004**: Exercise the consumer scenarios with positive inference and negative cases where relevant. Reuse existing tests and add source-backed contract tests under typing_tests/ or typing-tests/ as appropriate.
+- **FR-006**: An exemption applies only to a module that has no consumer API (a demo, timing or doctest harness) or to a stub with no module at the gitlink. It is recorded as one bullet with its reason in the exemption sections of `.agents/phases/phase-01-exempt.md`. A stub with no module at the gitlink and no runtime export is removed, since the orphan gate rejects it.
 - **FR-005**: Respect exclusive file ownership and prerequisite contracts. Source-proven cross-feature interface repairs belong to the owning feature before dependent completion.
 
 ## Success Criteria
 
 - **SC-001**: Every module assigned to this feature has verified source parity or a justified existing/new exemption; all implementation tasks are checked with evidence in the landing changes.
-- **SC-002**: Feature consumer contracts and native runtime witnesses pass; changed files satisfy the existing quality gates, and no previously accepted consumer relationship regresses.
+- **SC-002**: Feature consumer contracts and native runtime witnesses pass; changed files satisfy the existing quality gates, and no previously accepted consumer relationship regresses: every file in `typing_tests/` and `typing-tests/` that passed at the baseline still passes, and the full-tree error counts do not exceed the baseline's.
 - **SC-003**: Feature-wide closure verifies its complete owned interface and prerequisites; final release requires the unchanged full-tree quality pipeline and package parity.
