@@ -4,7 +4,7 @@
 
 ## Goal
 
-Bring `sage-stubs` to **complete PEP 561 parity** with the Sage 10.7 Python
+Bring `sage-stubs` to **complete PEP 561 parity** with the pinned Sage develop Python
 surface tracked under `sage-src/src/sage/`. Every `.py` and `.pyx` source file
 that defines a public Python-facing symbol must have a corresponding `.pyi`
 file in `sage-stubs/` that exports the public class, function, and constant
@@ -176,7 +176,7 @@ matching `.pyi`; consumer mismatches show up when you run mypy.
 - **Forward references and import cycles.** Sage's runtime relies heavily
   on `LazyImport` to break import cycles. Stubs cannot use `LazyImport` and
   must use string forward references for genuinely recursive types.
-- **Surface drift.** Sage 10.7 is the pinned version; do not pull surface
+- **Surface drift.** The `sage-src` gitlink is the pinned version; do not pull surface
   from `sage-src` until the submodule has been confirmed at the
   appropriate tag/commit.
 - **Inheritance vs direct definition.** AGENTS.md forbids treating

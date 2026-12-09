@@ -4,7 +4,7 @@
 **Created**: 2026-12-04
 **Depends on**: —
 **Prerequisite contracts**: None
-**Source**: Sage 10.7 at gitlink 68d7e0e4d056f82449c8daeca7e7c21b0691c8c7 (`sage-src/src/sage/`)
+**Source**: the `sage-src` gitlink 6152ff51090be37e6bf503cc062bc9d7e1ca0f6c (Sage 11.0.beta5, the research container's Sage; `sage-src/src/sage/`)
 **Regression baseline**: repository revision 8e19151, the last revision before this feature's implementation (distinct from the planning baseline c2c1ac7 of `.agents/plan.md`). Its full-tree counts, from the mypy and basedpyright reports of CI run 47362311932: mypy 2046 errors, 1249 of them `[override]`; basedpyright 8059.
 
 ## User Scenarios & Testing

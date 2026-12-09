@@ -1,6 +1,6 @@
 # Implementation Plan: Sets, enumeration and elementary algebraic categories
 
-**Spec**: [spec.md](spec.md) | **Tasks**: [tasks.md](tasks.md) | **Source**: Sage gitlink 68d7e0e4d056f82449c8daeca7e7c21b0691c8c7
+**Spec**: [spec.md](spec.md) | **Tasks**: [tasks.md](tasks.md) | **Source**: Sage gitlink 6152ff51090be37e6bf503cc062bc9d7e1ca0f6c (see `.agents/plan.md`)
 
 ## Summary
 
@@ -8,7 +8,7 @@ Derive set, enumerated-set and magma/semigroup/monoid/group guarantees from the 
 
 ## Technical Context
 
-PEP 561 .pyi sidecar for Sage 10.7; source root `sage-src/src/sage/`, stub root `sage-stubs/`; native declarations are read-only context. Use the repository's existing Sage container, mypy, basedpyright, Ruff, AST checks and Semgrep. No toolchain or validation relaxation.
+PEP 561 .pyi sidecar for the pinned Sage develop; source root `sage-src/src/sage/`, stub root `sage-stubs/`; native declarations are read-only context. Use the repository's existing Sage container, mypy, basedpyright, Ruff, AST checks and Semgrep. No toolchain or validation relaxation.
 
 ## Constitution Check
 

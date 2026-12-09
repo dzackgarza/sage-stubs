@@ -1,11 +1,11 @@
-# Sage 10.7 parity: dependency-ordered Spec Kit features
+# Sage develop parity: dependency-ordered Spec Kit features
 
 The authoritative work queue is `just queue`, derived from [Spec Kit feature tasks](specs/). The previous eighteen phase cards and sweep queue are historical evidence only; do not claim work there. Preserve their source citations and the existing exemption file. No completion status has been migrated merely from a coverage claim.
 
 ## Planning baseline
 
 - Repository baseline: `c2c1ac791b8f526b246d2a10fe8b35a6b7edafe4`.
-- Source gitlink: `68d7e0e4d056f82449c8daeca7e7c21b0691c8c7`. Complete recursive Git tree retrieved from the upstream GitHub Git Trees API (not truncated). The local submodule was not initialized; these are verified literal source paths, not a claim that their implementations have been reviewed.
+- Source gitlink: `6152ff51090be37e6bf503cc062bc9d7e1ca0f6c` (dzackgarza/sage develop, Sage 11.0.beta5, the research container's Sage; repinned 2026-12-09 from `68d7e0e4d056f82449c8daeca7e7c21b0691c8c7`, 10.10.beta8). The inventory counts below were taken at the earlier pin. Complete recursive Git tree retrieved from the upstream GitHub Git Trees API (not truncated). The local submodule was not initialized; these are verified literal source paths, not a claim that their implementations have been reviewed.
 - Current coverage filter yields 2754 source module keys, 121 existing exemptions and **2633 in-scope modules**, of which 2618 have a stub and 15 lack one. File presence is not semantic completion. Every in-scope module and existing non-initializer Sage stub belongs to exactly one feature.
 - Existing exclusions and stub-only/export paths are reviewed, not silently deleted. Package initializers and exempt modules without stubs are audited in the final feature.
 

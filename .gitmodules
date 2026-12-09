@@ -1,4 +1,5 @@
 [submodule "sage-src"]
 	path = sage-src
-	url = https://github.com/sagemath/sage
+	url = https://github.com/dzackgarza/sage
 	shallow = true
+	branch = develop

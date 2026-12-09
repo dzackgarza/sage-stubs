@@ -8,7 +8,7 @@ CI use, and the host launchers.
 ## What this repo is
 
 PEP 561 stub-only package (`sage-stubs`) providing type stubs for the
-SageMath library (10.7). Stubs live under `sage-stubs/` and mirror the
+SageMath library (the pinned develop, currently 11.0.beta5). Stubs live under `sage-stubs/` and mirror the
 layout of the real `sage` package. Each `.pyi` file must be a valid mypy
 stub for the corresponding `sage/**/*.py` source file.
 

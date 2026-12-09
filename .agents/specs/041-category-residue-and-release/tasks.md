@@ -59,4 +59,4 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
 
 ## Phase 2: Feature acceptance
 
-- [ ] T006 Verify complete Sage 10.7 parity, all exemptions, source exports and wheel installation. Run `just coverage` and `just check` with the pinned source initialized; require zero missing in-scope public modules, zero unjustified exclusions and all existing full-tree quality gates and mathematical consumer contracts passing.
+- [ ] T006 Verify complete parity with the pinned Sage develop, all exemptions, source exports and wheel installation. Run `just coverage` and `just check` with the pinned source initialized; require zero missing in-scope public modules, zero unjustified exclusions and all existing full-tree quality gates and mathematical consumer contracts passing.

@@ -79,7 +79,7 @@ Group contracts: `typing_tests/category_kernel/homset.py` (static) and `typing-t
 
 Group contracts: `typing_tests/category_kernel/decorators.py` (static) and `typing-tests/decorators_runtime.sage` (runtime witness).
 
-- [ ] T036 [US1] `cpython/atexit.pyx`
+- [ ] T036 [US1] Remove `sage-stubs/cpython/atexit.pyi`: the pinned source has no `cpython/atexit.pyx` (removed between 10.10.beta8 and 11.0.beta5) and no stub imports it.
 - [ ] T037 [US1] `sage-stubs/cpython/builtin_types.pyi` — historical exemption; validate existing exported stub (`cpython/builtin_types.pyx`)
 - [ ] T038 [US1] `sage-stubs/cpython/cython_metaclass.pyi` — historical exemption; validate existing exported stub (`cpython/cython_metaclass.pyx`)
 - [ ] T039 [US1] `cpython/debug.pyx`
