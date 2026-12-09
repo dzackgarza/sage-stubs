@@ -17,7 +17,6 @@ type IndexedElementStateValue[_Index: Hashable, _Scalar: RingElement] = (
     Mapping[_Index, _Scalar] | bool | int
 )
 
-
 class IndexedFreeModuleElement(
     CombinatorialFreeModule.Element,
     Generic[_Index, _Scalar],
@@ -93,7 +92,6 @@ class IndexedFreeModuleElement(
         sparse: bool = ...,
     ) -> FreeModuleElement[_NewScalar]: ...
     def _magma_init_(self, magma: Expect) -> str: ...
-
 
 def _unpickle_element(
     C: CombinatorialFreeModule,

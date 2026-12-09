@@ -38,9 +38,7 @@ type FiniteDimensionalAlgebraElementInput[_Scalar: FieldElement] = (
     | None
 )
 type FiniteDimensionalIdealGenerator[_Scalar: FieldElement] = (
-    FiniteDimensionalAlgebraElement[_Scalar]
-    | Vector[_Scalar]
-    | Matrix[_Scalar]
+    FiniteDimensionalAlgebraElement[_Scalar] | Vector[_Scalar] | Matrix[_Scalar]
 )
 type FiniteDimensionalIdealInput[_Scalar: FieldElement] = (
     FiniteDimensionalIdealGenerator[_Scalar]

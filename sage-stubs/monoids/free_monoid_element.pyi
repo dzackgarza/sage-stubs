@@ -1,4 +1,3 @@
-
 from collections.abc import Iterator, Sequence
 from typing import Literal, Never, Self, overload
 
@@ -21,7 +20,6 @@ class FreeMonoidElement(MonoidElement):
     def __iter__(self) -> Iterator[tuple[FreeMonoidElement, Integer]]: ...
     def _repr_(self) -> str: ...
     def _latex_(self) -> str: ...
-
     @overload
     def __call__(
         self,
@@ -34,7 +32,6 @@ class FreeMonoidElement(MonoidElement):
         *x: Evaluation,
         **kwds: Evaluation,
     ) -> Evaluation | FreeMonoidElement: ...
-
     @overload
     def subs(
         self,
@@ -47,7 +44,6 @@ class FreeMonoidElement(MonoidElement):
         *x: Evaluation,
         **kwds: Evaluation,
     ) -> Evaluation | FreeMonoidElement: ...
-
     @overload
     def substitute(
         self,
@@ -60,7 +56,6 @@ class FreeMonoidElement(MonoidElement):
         *x: Evaluation,
         **kwds: Evaluation,
     ) -> Evaluation | FreeMonoidElement: ...
-
     def _mul_(self, y: Self) -> Self: ...
     def __mul__(self, y: Self) -> Self: ...
     def __pow__(self, n: int | Integer) -> Self: ...

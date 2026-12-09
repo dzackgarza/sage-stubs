@@ -25,12 +25,7 @@ type ShuffleTensorElement[
     tuple[FiniteWord_class[_Letter], FiniteWord_class[_Letter]],
     _Scalar,
 ]
-type AlphabetInput[_Letter: Hashable] = (
-    str
-    | Iterable[_Letter]
-    | Parent[_Letter]
-)
-
+type AlphabetInput[_Letter: Hashable] = str | Iterable[_Letter] | Parent[_Letter]
 
 class ShuffleAlgebra(
     CombinatorialFreeModule,
@@ -106,14 +101,12 @@ class ShuffleAlgebra(
         w: ShuffleElement[_Letter, _Scalar],
     ) -> DualPBWElement[_Letter, _Scalar]: ...
 
-
 class DualPBWElement(
     IndexedFreeModuleElement[FiniteWord_class[_Letter], _Scalar],
     Generic[_Letter, _Scalar],
 ):
     def parent(self) -> DualPBWBasis[_Letter, _Scalar]: ...
     def expand(self) -> ShuffleElement[_Letter, _Scalar]: ...
-
 
 class DualPBWBasis(
     CombinatorialFreeModule,

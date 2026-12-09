@@ -21,14 +21,11 @@ _FieldScalar = TypeVar(
 type HomologyBasisIndex = tuple[int | Integer, int]
 type HomogeneousCycle = Chains.Element | Cochains.Element
 
-
 class HomologyVectorSpaceWithBasis(
     CombinatorialFreeModule,
     Generic[_FieldScalar],
 ):
-    class Element(
-        IndexedFreeModuleElement[HomologyBasisIndex, _FieldScalar]
-    ):
+    class Element(IndexedFreeModuleElement[HomologyBasisIndex, _FieldScalar]):
         def parent(self) -> HomologyVectorSpaceWithBasis[_FieldScalar]: ...
         def to_cycle(self) -> HomogeneousCycle: ...
         to_cocycle = to_cycle
@@ -68,7 +65,6 @@ class HomologyVectorSpaceWithBasis(
         self,
     ) -> HomologyVectorSpaceWithBasis[_FieldScalar] | CohomologyRing[_FieldScalar]: ...
 
-
 class HomologyVectorSpaceWithBasis_mod2(
     HomologyVectorSpaceWithBasis[_FieldScalar],
     Generic[_FieldScalar],
@@ -88,7 +84,6 @@ class HomologyVectorSpaceWithBasis_mod2(
         cell_complex: GenericCellComplex,
         category: Category | None = ...,
     ) -> None: ...
-
 
 class CohomologyRing(
     HomologyVectorSpaceWithBasis[_FieldScalar],
@@ -116,7 +111,6 @@ class CohomologyRing(
         li: HomologyBasisIndex,
         ri: HomologyBasisIndex,
     ) -> CohomologyRing.Element: ...
-
 
 class CohomologyRing_mod2(
     CohomologyRing[_FieldScalar],
@@ -148,12 +142,9 @@ class CohomologyRing_mod2(
         side: Literal["left", "right"] = ...,
     ) -> Matrix[_FieldScalar]: ...
 
-
 def sum_indices(
     k: int | Integer,
     i_k_plus_one: int | Integer,
     S_k_plus_one: int | Integer,
 ) -> list[list[int]]: ...
-
-
 def is_GF2(R: Parent[FieldElement]) -> bool: ...

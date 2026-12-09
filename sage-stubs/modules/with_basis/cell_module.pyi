@@ -17,8 +17,9 @@ _BasisIndex = TypeVar("_BasisIndex", bound=Hashable, default=Hashable)
 _Scalar = TypeVar("_Scalar", bound=RingElement, default=RingElement)
 _SourceElement = TypeVar("_SourceElement", bound=ModuleElement)
 
-type CellElement[_BasisIndex: Hashable, _Scalar: RingElement] = IndexedFreeModuleElement[_BasisIndex, _Scalar]
-
+type CellElement[_BasisIndex: Hashable, _Scalar: RingElement] = (
+    IndexedFreeModuleElement[_BasisIndex, _Scalar]
+)
 
 class CellModule(
     CombinatorialFreeModule,
@@ -76,7 +77,6 @@ class CellModule(
         ) -> Self | None: ...
         def _lmul_(self, scalar: ElementConstructorInput) -> Self | None: ...
         def _rmul_(self, scalar: ElementConstructorInput) -> Self | None: ...
-
 
 class SimpleModule(
     QuotientModuleWithBasis[_BasisIndex, _Scalar],

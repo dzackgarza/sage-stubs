@@ -23,8 +23,19 @@ from sage.tensor.modules.tensor_free_submodule_basis import TensorFreeSubmoduleB
 type _Scalar = Element | Expression | Integer | int
 type _FormatSpec = int | Integer
 type _TensorType = tuple[int, int]
-type _ComponentRows = Sequence[_Scalar] | Sequence[Sequence[_Scalar]] | Sequence[Sequence[Sequence[_Scalar]]]
-type _ComponentData = _Scalar | _ComponentRows | FreeModuleTensor | FreeModuleAltForm | FreeModuleAutomorphism | FiniteRankFreeModuleMorphism
+type _ComponentRows = (
+    Sequence[_Scalar]
+    | Sequence[Sequence[_Scalar]]
+    | Sequence[Sequence[Sequence[_Scalar]]]
+)
+type _ComponentData = (
+    _Scalar
+    | _ComponentRows
+    | FreeModuleTensor
+    | FreeModuleAltForm
+    | FreeModuleAutomorphism
+    | FiniteRankFreeModuleMorphism
+)
 type _IndexBlock = Iterable[int | Integer]
 type _Symmetry = _IndexBlock | Iterable[_IndexBlock] | None
 type _BasisSymbol = str | Sequence[str]

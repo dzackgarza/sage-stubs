@@ -1,4 +1,3 @@
-
 from collections.abc import Iterable, Iterator
 from typing import Generic, Literal, Protocol, Self, TypeVar, overload
 

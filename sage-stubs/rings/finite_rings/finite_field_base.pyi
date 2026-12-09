@@ -32,9 +32,7 @@ _FiniteElement = TypeVar(
     default=FiniteRingElement,
 )
 
-
 class SageInputBuilder: ...
-
 
 class FiniteField(Field, Generic[_FiniteElement]):
     Element: type[_FiniteElement]
@@ -80,7 +78,6 @@ class FiniteField(Field, Generic[_FiniteElement]):
     def _coerce_map_from_(self, R: Parent) -> Morphism | bool | None: ...
     def _convert_map_from_(self, R: Parent) -> Morphism | None: ...
     def _compatible_family(self) -> list[FiniteField]: ...
-
     @overload
     def _roots_univariate_polynomial(
         self,
@@ -105,7 +102,6 @@ class FiniteField(Field, Generic[_FiniteElement]):
         multiplicities: bool = ...,
         algorithm: str | None = ...,
     ) -> list[_FiniteElement] | list[tuple[_FiniteElement, int]]: ...
-
     def __iter__(self) -> Iterator[_FiniteElement]: ...
     def absolute_degree(self) -> int: ...
     def from_integer(
@@ -136,7 +132,6 @@ class FiniteField(Field, Generic[_FiniteElement]):
         self,
         variable_name: str | None = ...,
     ) -> PolynomialRing_generic: ...
-
     @overload
     def free_module(
         self,
@@ -155,7 +150,6 @@ class FiniteField(Field, Generic[_FiniteElement]):
         FiniteFieldVectorSpaceIsomorphism,
         FiniteFieldVectorSpaceIsomorphism,
     ]: ...
-
     def construction(
         self,
     ) -> tuple[AlgebraicExtensionFunctor, FiniteField] | None: ...
@@ -169,7 +163,6 @@ class FiniteField(Field, Generic[_FiniteElement]):
         *args: str,
         **kwds: str,
     ) -> FiniteField: ...
-
     @overload
     def subfield(
         self,
@@ -184,7 +177,6 @@ class FiniteField(Field, Generic[_FiniteElement]):
         name: str | None,
         map: Literal[True],
     ) -> tuple[FiniteField, RingHomomorphism, RingHomomorphism]: ...
-
     def subfields(
         self,
         degree: int | Integer = ...,
@@ -215,7 +207,6 @@ class FiniteField(Field, Generic[_FiniteElement]):
     def is_perfect(self) -> bool: ...
     def zeta(self, n: int | Integer = ...) -> _FiniteElement: ...
 
-
 def unpickle_FiniteField_ext(
     _type: type,
     order: int | Integer,
@@ -223,8 +214,6 @@ def unpickle_FiniteField_ext(
     modulus: Polynomial,
     kwargs: dict[str, FactoryArgument],
 ) -> FiniteField: ...
-
-
 def unpickle_FiniteField_prm(
     _type: type,
     order: int | Integer,

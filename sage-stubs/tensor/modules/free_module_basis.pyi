@@ -15,7 +15,9 @@ type _Symbol = str | tuple[str, ...] | list[str]
 type _Indices = tuple[str, ...] | list[str] | None
 type _BasisElement = FiniteRankFreeModuleElement | FreeModuleAltForm
 
-class Basis_abstract[BasisKey, BasisValue: Element](UniqueRepresentation, AbstractFamily):
+class Basis_abstract[BasisKey, BasisValue: Element](
+    UniqueRepresentation, AbstractFamily
+):
     def __init__(
         self,
         fmodule: FiniteRankFreeModule_abstract,

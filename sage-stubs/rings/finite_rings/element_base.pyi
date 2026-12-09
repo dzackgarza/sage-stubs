@@ -28,13 +28,11 @@ class FiniteRingElement(RingElement):
         var: str = ...,
     ) -> Polynomial: ...
 
-
 _Coefficient = TypeVar(
     "_Coefficient",
     bound=FiniteRingElement,
     default=FiniteRingElement,
 )
-
 
 class FinitePolyExtElement(
     FiniteRingElement,
@@ -100,9 +98,10 @@ class FinitePolyExtElement(
     def to_integer(self, reverse: bool = ...) -> Integer: ...
     def to_bytes(self, byteorder: str = ...) -> bytes: ...
 
-
 class Cache_base(
     SageObject,
     Generic[_Coefficient],
 ):
-    def fetch_int(self, number: int | Integer) -> FinitePolyExtElement[_Coefficient]: ...
+    def fetch_int(
+        self, number: int | Integer
+    ) -> FinitePolyExtElement[_Coefficient]: ...

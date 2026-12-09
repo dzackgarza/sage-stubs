@@ -37,27 +37,19 @@ _CodomainScalar = TypeVar("_CodomainScalar", bound=RingElement)
 
 type OreModuleNames = str | Sequence[str] | None
 type OreTwist[_Scalar: RingElement] = (
-    OrePolynomialRing
-    | Map[_Scalar, _Scalar]
-    | RingDerivation
+    OrePolynomialRing | Map[_Scalar, _Scalar] | RingDerivation
 )
 type OreModuleElementInput[_Scalar: RingElement] = (
-    OreModuleElement[_Scalar]
-    | Iterable[ElementConstructorInput]
+    OreModuleElement[_Scalar] | Iterable[ElementConstructorInput]
 )
 type OreModuleGenerator[_Scalar: RingElement] = (
-    OreModuleElement[_Scalar]
-    | OreModule[_Scalar]
-    | Iterable[ElementConstructorInput]
+    OreModuleElement[_Scalar] | OreModule[_Scalar] | Iterable[ElementConstructorInput]
 )
 type OreModuleGenerators[_Scalar: RingElement] = (
-    OreModuleGenerator[_Scalar]
-    | Sequence[OreModuleGenerator[_Scalar]]
+    OreModuleGenerator[_Scalar] | Sequence[OreModuleGenerator[_Scalar]]
 )
 type OreSubmoduleData[_Scalar: RingElement] = (
-    SubmoduleHelper[_Scalar]
-    | Matrix[_Scalar]
-    | Sequence[OreModuleElement[_Scalar]]
+    SubmoduleHelper[_Scalar] | Matrix[_Scalar] | Sequence[OreModuleElement[_Scalar]]
 )
 type OreModuleMorphismData[_Scalar: RingElement] = (
     ElementConstructorInput
@@ -67,14 +59,12 @@ type OreModuleMorphismData[_Scalar: RingElement] = (
     | Mapping[OreModuleElement[_Scalar], OreModuleElement[_Scalar]]
 )
 
-
 class ScalarAction(Action):
     def _act_(
         self,
         g: Element,
         x: Element,
     ) -> OreModuleElement[_Scalar]: ...
-
 
 class OreAction(Action):
     def _act_(
@@ -83,12 +73,10 @@ class OreAction(Action):
         x: Element,
     ) -> OreModuleElement[_Scalar]: ...
 
-
 def normalize_names(
     names: OreModuleNames,
     rank: int,
 ) -> tuple[str, ...] | None: ...
-
 
 class OreModule(
     UniqueRepresentation,
@@ -270,7 +258,6 @@ class OreModule(
     def __eq__(self, other: object) -> bool: ...
     def __hash__(self) -> int: ...
 
-
 class OreSubmodule(OreModule[_Scalar], Generic[_Scalar]):
     def __init__(
         self,
@@ -313,7 +300,6 @@ class OreSubmodule(OreModule[_Scalar], Generic[_Scalar]):
         f: OreModuleMorphism[_Scalar],
     ) -> OreModuleMorphism[_Scalar]: ...
 
-
 class OreQuotientModule(OreModule[_Scalar], Generic[_Scalar]):
     def __init__(
         self,
@@ -353,4 +339,3 @@ class OreQuotientModule(OreModule[_Scalar], Generic[_Scalar]):
         self,
         f: OreModuleMorphism[_Scalar],
     ) -> OreModuleMorphism[_Scalar]: ...
-

@@ -55,7 +55,6 @@ type TensorElementInput[
     | ElementConstructorInput
 )
 
-
 class TensorAlgebra(
     CombinatorialFreeModule,
     Generic[_Index, _Scalar],
@@ -122,7 +121,6 @@ class TensorAlgebra(
         m: TensorWord[_Index],
     ) -> TensorSquareElement[_Index, _Scalar]: ...
 
-
 class TensorAlgebraFunctor(
     ConstructionFunctor,
     Generic[_Scalar],
@@ -146,7 +144,6 @@ class TensorAlgebraFunctor(
         TensorWord[_CodomainIndex],
         _Scalar,
     ]: ...
-
 
 class BaseRingLift(
     Morphism[

@@ -33,17 +33,10 @@ from sage.structure.sage_object import SageObject
 
 type LatticePoint = ToricLatticeElement | FreeModuleElement[Integer]
 type LatticeModule = ToricLattice_generic | FreeModule_generic_pid[Integer]
-type LatticePointInput = (
-    LatticePoint
-    | Sequence[ElementConstructorInput]
-)
+type LatticePointInput = LatticePoint | Sequence[ElementConstructorInput]
 type LatticePointInputs = Iterable[LatticePointInput]
 type LatticePolytopeInput = (
-    LatticePointInputs
-    | PointCollection
-    | Matrix[Integer]
-    | str
-    | TextIO
+    LatticePointInputs | PointCollection | Matrix[Integer] | str | TextIO
 )
 type LatticePointCollection = PointCollection[
     FreeModuleElement[Integer],
@@ -53,7 +46,6 @@ type LatticePointCollection = PointCollection[
 type LatticePolytopeFaces = tuple[LatticePolytopeClass, ...]
 type LatticePolytopeFacesByDimension = tuple[LatticePolytopeFaces, ...]
 type NefPartitionParts = tuple[tuple[int, ...], ...]
-
 
 def LatticePolytope(
     data: LatticePolytopeInput,
@@ -91,7 +83,9 @@ def all_points(
 def all_polars(
     polytopes: Sequence[LatticePolytopeClass],
 ) -> None: ...
+
 all_facet_equations = all_polars
+
 def convex_hull(
     points: LatticePointInputs,
 ) -> list[FreeModuleElement[Integer]]: ...
@@ -113,7 +107,6 @@ def read_all_polytopes(
 ) -> list[LatticePolytopeClass]: ...
 def skip_palp_matrix(data: TextIO) -> None: ...
 def read_palp_matrix(data: TextIO) -> Matrix[Integer]: ...
-
 
 class LatticePolytopeClass(
     Element,
@@ -323,7 +316,6 @@ class LatticePolytopeClass(
     def face_fan(self) -> RationalPolyhedralFan: ...
     def sublattice(self) -> ToricLattice_sublattice_with_basis: ...
 
-
 class NefPartition(SageObject, Hashable):
     def __init__(
         self,
@@ -363,7 +355,6 @@ class NefPartition(SageObject, Hashable):
     def nabla_polar(self) -> LatticePolytopeClass: ...
     def dual(self) -> NefPartition: ...
 
-
 class LatticePolytopes(Parent):
     Element: type[LatticePolytopeClass]
 
@@ -371,6 +362,5 @@ class LatticePolytopes(Parent):
     def _repr_(self) -> str: ...
     def one(self) -> LatticePolytopeClass: ...
     def _an_element_(self) -> LatticePolytopeClass: ...
-
 
 SetOfAllLatticePolytopes: LatticePolytopes
