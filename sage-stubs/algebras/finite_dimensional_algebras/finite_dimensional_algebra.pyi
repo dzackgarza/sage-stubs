@@ -15,10 +15,9 @@ from sage.categories.category import Category
 from sage.categories.fields import Fields
 from sage.categories.homset import Homset
 from sage.matrix.matrix0 import Matrix
-from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.infinity import PlusInfinity
 from sage.rings.integer import Integer
-from sage.structure.element import FieldElement, Vector
+from sage.structure.element import Element, FieldElement, Vector
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
 
@@ -139,11 +138,7 @@ class FiniteDimensionalAlgebra(
     def _is_valid_homomorphism_(
         self,
         other: FiniteDimensionalAlgebra[_Scalar],
-        im_gens: Sequence[
-            FiniteDimensionalAlgebraElement[_Scalar]
-            | FreeModuleElement[_Scalar]
-            | Vector[_Scalar]
-        ],
+        im_gens: Sequence[Element],
         base_map: Callable[[_Scalar], _Scalar] | None = None,
     ) -> bool: ...
     def quotient_map(

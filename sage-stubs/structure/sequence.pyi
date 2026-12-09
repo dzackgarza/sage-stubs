@@ -62,6 +62,7 @@ class Sequence_generic(SageObject, list[_SequenceElement]):
     def __copy__(self) -> Sequence_generic: ...
     def sort(
         self,
+        *,
         key: Callable[[_SequenceElement], object] | None = None,
         reverse: bool = False,
     ) -> None: ...

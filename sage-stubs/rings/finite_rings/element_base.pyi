@@ -1,4 +1,4 @@
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from typing import Generic, Self, TypeVar
 
 from cypari2.gen import Gen
@@ -43,7 +43,7 @@ class FinitePolyExtElement(
     def _im_gens_(
         self,
         codomain: Parent,
-        im_gens: tuple[Element, ...],
+        im_gens: Sequence[Element],
         base_map: Map | None = ...,
     ) -> Element: ...
     def minpoly(

@@ -37,7 +37,7 @@ class QuotientModule_free_ambient(
     def gen(self, i: int = ...) -> FreeModuleElement[_Scalar]: ...
     def _coerce_map_from_(
         self,
-        M: Parent[_SourceElement],
+        M: Parent,
     ) -> bool | None: ...
     def ambient_module(self) -> Self: ...
     def cover(
@@ -69,7 +69,7 @@ class FreeModule_ambient_field_quotient(
     ) -> FreeModuleElement[_FieldScalar]: ...
     def _coerce_map_from_(
         self,
-        M: Parent[_SourceElement],
+        M: Parent,
     ) -> Morphism[_SourceElement, FreeModuleElement[_FieldScalar]] | None: ...
     def quotient_map(
         self,

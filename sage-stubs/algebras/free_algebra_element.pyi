@@ -53,7 +53,7 @@ class FreeAlgebraElement(
     def __invert__(self) -> Self: ...
     def _acted_upon_(
         self,
-        scalar: RingElement | int | Integer | Factorization,
+        scalar: Element,
         self_on_left: bool = ...,
     ) -> Self | Factorization | None: ...
     def _im_gens_[CodomainElement: Element](

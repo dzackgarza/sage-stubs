@@ -1,4 +1,4 @@
-from collections.abc import Hashable, Iterable, Sequence
+from collections.abc import Hashable, Iterable
 from typing import Generic, TypeVar
 
 from sage.combinat.free_module import CombinatorialFreeModule
@@ -98,7 +98,7 @@ class ShuffleAlgebra(
     ) -> ShuffleElement[_Letter, _Scalar]: ...
     def _coerce_map_from_(
         self,
-        R: Ring | ShuffleAlgebra | DualPBWBasis,
+        R: Parent,
     ) -> bool: ...
     def dual_pbw_basis(self) -> DualPBWBasis[_Letter, _Scalar]: ...
     def to_dual_pbw_element(
@@ -149,7 +149,7 @@ class DualPBWBasis(
     ) -> DualPBWElement[_Letter, _Scalar]: ...
     def _coerce_map_from_(
         self,
-        R: Ring | ShuffleAlgebra | DualPBWBasis,
+        R: Parent,
     ) -> bool: ...
     def one_basis(self) -> FiniteWord_class[_Letter]: ...
     def one(self) -> DualPBWElement[_Letter, _Scalar]: ...

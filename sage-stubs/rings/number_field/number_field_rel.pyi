@@ -41,7 +41,7 @@ from sage.rings.rational_field import RationalField
 from sage.rings.ring import Field
 from sage.rings.valuation.valuation import DiscretePseudoValuation
 from sage.structure.element import RingElement, Vector
-from sage.structure.parent import ElementConstructorInput
+from sage.structure.parent import ElementConstructorInput, Parent
 from sage.structure.sequence import Sequence_generic
 
 type _ExactScalar = int | Integer | Rational
@@ -107,7 +107,7 @@ class NumberField_relative(NumberField_generic):
     ) -> NumberFieldElement: ...
     def _coerce_map_from_(
         self,
-        R: type[int] | IntegerRing_class | RationalField | NumberField | RelativeOrder,
+        R: Parent,
     ) -> Map | None: ...
     def _element_constructor_(
         self, x: _ElementInput, check: bool = ...

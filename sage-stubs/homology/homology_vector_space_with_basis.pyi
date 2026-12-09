@@ -9,7 +9,7 @@ from sage.matrix.matrix import Matrix
 from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
 from sage.rings.integer import Integer
 from sage.sets.family import AbstractFamily
-from sage.structure.element import FieldElement
+from sage.structure.element import Element, FieldElement
 from sage.structure.parent import Parent
 from sage.topology.cell_complex import GenericCellComplex
 
@@ -77,7 +77,7 @@ class HomologyVectorSpaceWithBasis_mod2(
     class Element(HomologyVectorSpaceWithBasis.Element):
         def _acted_upon_(
             self,
-            a: SteenrodAlgebra_generic.Element | _FieldScalar,
+            a: Element,
             self_on_left: bool,
         ) -> HomologyVectorSpaceWithBasis_mod2.Element: ...
 
@@ -131,7 +131,7 @@ class CohomologyRing_mod2(
         ) -> CohomologyRing_mod2.Element: ...
         def _acted_upon_(
             self,
-            a: SteenrodAlgebra_generic.Element | _FieldScalar,
+            a: Element,
             self_on_left: bool,
         ) -> CohomologyRing_mod2.Element: ...
 

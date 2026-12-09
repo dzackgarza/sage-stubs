@@ -2,6 +2,7 @@ from collections.abc import Sequence
 from typing import NoReturn, SupportsFloat
 
 from cypari2.gen import Gen
+from sage.categories.map import Map
 from sage.categories.morphism import Morphism
 from sage.categories.pushout import CompletionFunctor
 from sage.interfaces.expect import Expect
@@ -76,7 +77,7 @@ class RealDoubleElement(FieldElement):
     def _latex_(self) -> str: ...
     def __hash__(self) -> int: ...
     def _im_gens_(
-        self, codomain: Parent, im_gens: Sequence[Element], base_map: Morphism | None = None
+        self, codomain: Parent, im_gens: Sequence[Element], base_map: Map | None = None
     ) -> RealDoubleElement: ...
     def str(self) -> str: ...
     def __copy__(self) -> RealDoubleElement: ...

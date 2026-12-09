@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Generic, TypeVar, overload
+from typing import Generic, Self, TypeVar, overload
 
 from sage.categories.category import Category
 from sage.categories.map import Map
@@ -8,12 +8,12 @@ from sage.categories.sets_cat import Sets
 from sage.rings.ring import Ring
 from sage.structure.element import Element
 from sage.structure.parent import Parent, Set_generic
+from sage.structure.unique_representation import _PickleReduction
 
 _DomainElement = TypeVar("_DomainElement", default=Element)
 _CodomainElement = TypeVar("_CodomainElement", default=Element)
 _MorphismType = TypeVar(
     "_MorphismType",
-    bound=Element,
     default=Map,
     covariant=True,
 )
@@ -69,7 +69,7 @@ class Homset(
         base: Ring | None = None,
         check: bool = True,
     ) -> None: ...
-    def __reduce__(self) -> tuple[type, tuple[object, ...]]: ...
+    def __reduce__(self) -> _PickleReduction[Self]: ...
     def _repr_(self) -> str: ...
     def __hash__(self) -> int: ...
     def __bool__(self) -> bool: ...

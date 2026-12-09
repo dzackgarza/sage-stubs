@@ -1,4 +1,4 @@
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Sequence
 from typing import Generic, Literal, TypeVar, overload
 
 from sage.categories.category import Category
@@ -59,7 +59,7 @@ class FiniteField(Field, Generic[_FiniteElement]):
     def _is_valid_homomorphism_(
         self,
         codomain: Parent,
-        im_gens: tuple[Element, ...],
+        im_gens: Sequence[Element],
         base_map: Map | None = ...,
     ) -> bool: ...
     def _Hom_(

@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Self
 
 from cypari2.gen import Gen
@@ -36,7 +36,7 @@ class IntegerMod_abstract(FiniteRingElement):
     def _im_gens_(
         self,
         codomain: Parent,
-        im_gens: tuple[Element, ...],
+        im_gens: Sequence[Element],
         base_map: Map | None = ...,
     ) -> Element: ...
     def __mod__(self, modulus: Element | int | Integer) -> Self: ...

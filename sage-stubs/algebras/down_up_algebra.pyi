@@ -7,7 +7,7 @@ from sage.categories.rings import Rings
 from sage.combinat.free_module import CombinatorialFreeModule
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.integer import Integer
-from sage.structure.element import RingElement
+from sage.structure.element import Element, RingElement
 
 type DownUpExponent = int | Integer
 type DownUpExponentVector = tuple[
@@ -187,8 +187,7 @@ class VermaModule(
         ) -> dict[int | Integer, _Coefficient]: ...
         def _acted_upon_(
             self,
-            scalar: DownUpCoefficientInput[_Coefficient]
-            | _DownUpElement[_Coefficient],
+            scalar: Element,
             self_on_left: bool,
         ) -> Self | None: ...
         def is_weight_vector(self) -> bool: ...

@@ -6,8 +6,6 @@ from sage.rings.function_field.ideal import (
     FunctionFieldIdealInfinite,
 )
 from sage.rings.integer import Integer
-from sage.rings.polynomial.multi_polynomial import MPolynomial
-from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.ring import Ring
 from sage.structure.parent import ElementConstructorInput
 
@@ -70,5 +68,5 @@ class FunctionFieldIdealInfinite_polymod(FunctionFieldIdealInfinite):
     def _richcmp_(
         self,
         other: FunctionFieldIdealInfinite_polymod | ElementConstructorInput,
-        op: Polynomial | MPolynomial,
+        op: int,
     ) -> bool: ...

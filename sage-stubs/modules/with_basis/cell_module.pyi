@@ -4,14 +4,13 @@ from typing import Generic, Self, TypeVar
 from sage.categories.morphism import Morphism
 from sage.combinat.free_module import CombinatorialFreeModule
 from sage.matrix.matrix0 import Matrix
-from sage.modules.module import Module
 from sage.modules.with_basis.indexed_element import IndexedFreeModuleElement
 from sage.modules.with_basis.subquotient import (
     QuotientModuleWithBasis,
     SubmoduleWithBasis,
 )
 from sage.structure.element import ModuleElement, RingElement
-from sage.structure.parent import ElementConstructorInput
+from sage.structure.parent import ElementConstructorInput, Parent
 
 _CellIndex = TypeVar("_CellIndex", bound=Hashable, default=Hashable)
 _BasisIndex = TypeVar("_BasisIndex", bound=Hashable, default=Hashable)
@@ -90,7 +89,7 @@ class SimpleModule(
     def _repr_(self) -> str: ...
     def _coerce_map_from_(
         self,
-        M: Module[RingElement, _SourceElement],
+        M: Parent,
     ) -> Morphism[_SourceElement, ModuleElement] | None: ...
 
     class Element(QuotientModuleWithBasis.Element):

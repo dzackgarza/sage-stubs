@@ -13,7 +13,7 @@ class CategoryWithAxiom(Category):
     _axiom: str
     @staticmethod
     def __classget__(
-        cls: type[CategoryWithAxiom],
+        _cls: type[CategoryWithAxiom],
         base_category: Category,
         base_category_class: type[Category],
     ) -> type[Category] | Callable[..., Category]: ...

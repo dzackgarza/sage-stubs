@@ -209,7 +209,7 @@ class ExteriorAlgebra(
     def lifted_bilinear_form(
         self,
         M: Matrix[_Coefficient],
-    ) -> PoorManMap: ...
+    ) -> PoorManMap[Element, Element]: ...
     def _ideal_class_(
         self,
         n: int | Integer = ...,

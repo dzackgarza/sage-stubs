@@ -9,7 +9,7 @@ from sage.matrix.matrix0 import Matrix
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.integer import Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
-from sage.structure.element import AlgebraElement, FieldElement, RingElement, Vector
+from sage.structure.element import AlgebraElement, FieldElement, RingElement
 
 _Scalar = TypeVar(
     "_Scalar",
@@ -53,10 +53,7 @@ class FiniteDimensionalAlgebraElement(
     ]: ...
     def __setstate__(
         self,
-        state: tuple[
-            FiniteDimensionalAlgebra[_Scalar],
-            dict[str, Matrix[_Scalar] | Vector[_Scalar] | None],
-        ],
+        state: dict[str, object] | tuple[object, ...],
     ) -> None: ...
     @property
     def _matrix(self) -> Matrix[_Scalar]: ...

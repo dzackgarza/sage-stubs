@@ -419,7 +419,7 @@ class NumberField_absolute(NumberField_generic):
         structure: ElementConstructorInput | None = ...,
     ) -> None: ...
     def _coerce_map_from_(
-        self, R: Ring
+        self, R: Parent
     ) -> Morphism | EmbeddedNumberFieldMorphism | None: ...
     def __iter__(self) -> Iterator[NumberFieldElement]: ...
 
@@ -459,7 +459,7 @@ class NumberField_cyclotomic(
     def _repr_(self) -> str: ...
     def _latex_(self) -> str: ...
     def _coerce_map_from_(
-        self, K: NumberField_generic | FunctionField | Field
+        self, K: Parent
     ) -> (
         NumberFieldElement
         | CyclotomicFieldEmbedding
@@ -503,7 +503,7 @@ class NumberField_quadratic(
         self, conductor: int | Integer, names: str | tuple[str, ...] | None = ...
     ) -> NumberFieldOrder: ...
     def _coerce_map_from_(
-        self, K: NumberField_generic | FunctionField | Field
+        self, K: Parent
     ) -> (
         NumberFieldElement | Z_to_quadratic_field_element | Q_to_quadratic_field_element
     ): ...

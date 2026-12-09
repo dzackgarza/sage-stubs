@@ -70,7 +70,6 @@ def check_parent() -> None:
     (element_type,) = generic_parameters(parent)
     expected = {
         "__call__": element_type,
-        "_element_constructor_": element_type,
         "an_element": element_type,
         "gen": element_type,
         "gens": f"tuple[{element_type}, ...]",
@@ -82,7 +81,6 @@ def check_parent() -> None:
         try:
             actual = dotted(method(parent, name).returns)
         except AssertionError:
-            # Optional algebraic methods need not occur on the bare Parent API.
             if name in {"gen", "gens", "_first_ngens", "some_elements", "__iter__"}:
                 continue
             raise

@@ -6,7 +6,7 @@ from typing import Literal, Never, Self, overload
 from sage.combinat.words.finite_word import FiniteWord_class
 from sage.monoids.free_monoid import FreeMonoid, FreeMonoidElementInput
 from sage.rings.integer import Integer
-from sage.structure.element import MonoidElement
+from sage.structure.element import Element, MonoidElement
 
 
 class FreeMonoidElement(MonoidElement):
@@ -71,7 +71,7 @@ class FreeMonoidElement(MonoidElement):
     def _richcmp_(self, other: Self, op: int) -> bool: ...
     def _acted_upon_(
         self,
-        x: int | Integer,
+        x: Element,
         self_on_left: bool,
     ) -> Self | None: ...
     def is_one(self) -> bool: ...

@@ -31,7 +31,7 @@ class DiscretePseudoValuationSpace(
     def _get_action_(
         self,
         S: Parent,
-        op: ValuationOperation,
+        op: Callable[..., object],
         self_on_left: bool,
     ) -> ScaleAction | None: ...
     def _an_element_(self) -> DiscretePseudoValuation: ...

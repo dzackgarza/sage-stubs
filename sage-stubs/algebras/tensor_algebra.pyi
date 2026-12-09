@@ -14,7 +14,7 @@ from sage.modules.with_basis.morphism import ModuleMorphism
 from sage.rings.ring import CommutativeRing
 from sage.sets.family import AbstractFamily
 from sage.structure.element import CommutativeRingElement
-from sage.structure.parent import ElementConstructorInput
+from sage.structure.parent import ElementConstructorInput, Parent
 from sage.typeset.ascii_art import AsciiArt
 
 _Index = TypeVar("_Index", bound=Hashable, default=Hashable)
@@ -84,7 +84,7 @@ class TensorAlgebra(
         self,
         elts: Sequence[BaseModuleElement[_Index, _Scalar]],
     ) -> TensorAlgebraElement[_Index, _Scalar]: ...
-    def _coerce_map_from_(self, R: CommutativeRing | TensorAlgebra) -> bool | Morphism: ...
+    def _coerce_map_from_(self, R: Parent) -> bool | Morphism: ...
     def construction(
         self,
     ) -> tuple[TensorAlgebraFunctor[_Scalar], CombinatorialFreeModule]: ...
