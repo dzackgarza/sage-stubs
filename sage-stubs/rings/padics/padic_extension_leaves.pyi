@@ -5,7 +5,6 @@ from sage.rings.padics.padic_generic_element import pAdicGenericElement
 from sage.rings.padics.unramified_extension_generic import UnramifiedExtensionGeneric
 from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
-from sage.rings.ring import Ring
 from sage.structure.parent import Parent
 
 class pAdicCappedAbsoluteRingGeneric: ...

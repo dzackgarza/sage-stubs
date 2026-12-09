@@ -28,7 +28,7 @@ from sage.rings.integer import Integer
 from sage.rings.noncommutative_ideals import Ideal_nc, IdealSide
 from sage.rings.ring import Ring
 from sage.sets.family import Family
-from sage.structure.element import ModuleElement, RingElement
+from sage.structure.element import Element, ModuleElement, RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
 from sage.structure.unique_representation import UniqueRepresentation
 from sage.typeset.ascii_art import AsciiArt

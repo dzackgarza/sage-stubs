@@ -15,23 +15,25 @@ from sage.modules.free_module import (
     PseudoMorphismData,
     PseudoTwist,
 )
+from sage.modules.free_module_homspace import FreeModuleHomspace
+from sage.modules.free_module_morphism import FreeModuleMorphism
 from sage.modules.free_module_pseudomorphism import FreeModulePseudoMorphism
-from sage.modules.module import Module
 from sage.modules.ore_module_element import OreModuleElement
+from sage.modules.ore_module_homspace import OreModule_homspace
+from sage.modules.ore_module_morphism import OreModuleMorphism
 from sage.modules.submodule_helper import SubmoduleHelper
 from sage.rings.derivation import RingDerivation
 from sage.rings.infinity import PlusInfinity
 from sage.rings.integer import Integer
 from sage.rings.polynomial.ore_polynomial_element import OrePolynomial
 from sage.rings.polynomial.ore_polynomial_ring import OrePolynomialRing
-from sage.structure.element import Element, ModuleElement, RingElement
+from sage.structure.element import Element, RingElement
 from sage.structure.factorization import Factorization
 from sage.structure.parent import ElementConstructorInput, Parent
 from sage.structure.unique_representation import UniqueRepresentation
 
 _Scalar = TypeVar("_Scalar", bound=RingElement, default=RingElement)
 _CodomainScalar = TypeVar("_CodomainScalar", bound=RingElement)
-_SourceElement = TypeVar("_SourceElement", bound=ModuleElement)
 
 type OreModuleNames = str | Sequence[str] | None
 type OreTwist[_Scalar: RingElement] = (
@@ -352,8 +354,3 @@ class OreQuotientModule(OreModule[_Scalar], Generic[_Scalar]):
         f: OreModuleMorphism[_Scalar],
     ) -> OreModuleMorphism[_Scalar]: ...
 
-
-from sage.modules.free_module_homspace import FreeModuleHomspace
-from sage.modules.free_module_morphism import FreeModuleMorphism
-from sage.modules.ore_module_homspace import OreModule_homspace
-from sage.modules.ore_module_morphism import OreModuleMorphism

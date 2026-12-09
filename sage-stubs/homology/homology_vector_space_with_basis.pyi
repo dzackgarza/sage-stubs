@@ -1,6 +1,5 @@
 from typing import Generic, Literal, TypeVar
 
-from sage.algebras.steenrod.steenrod_algebra import SteenrodAlgebra_generic
 from sage.categories.category import Category
 from sage.combinat.free_module import CombinatorialFreeModule
 from sage.homology.chain_homotopy import ChainContraction

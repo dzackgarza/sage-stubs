@@ -21,8 +21,8 @@ from sage.rings.qqbar import AlgebraicField
 from sage.rings.rational import Rational
 from sage.rings.ring import Field
 from sage.rings.valuation.valuation import DiscreteValuation
-from sage.structure.factorization import Factorization
 from sage.structure.element import Element
+from sage.structure.factorization import Factorization
 from sage.structure.parent import MembershipInput, Parent
 from sage.structure.sequence import Sequence_generic
 

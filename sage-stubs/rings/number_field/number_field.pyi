@@ -11,7 +11,6 @@ from sage.misc.fast_methods import WithEqualityById
 from sage.misc.functional import base_ring
 from sage.rings.abc import UniversalCyclotomicField
 from sage.rings.complex_mpfr import ComplexNumber
-from sage.rings.function_field.function_field import FunctionField
 from sage.rings.infinity import PlusInfinity
 from sage.rings.integer import Integer
 from sage.rings.integer_ring import ZZ
@@ -31,7 +30,6 @@ from sage.rings.polynomial.multi_polynomial import MPolynomial
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
 from sage.rings.rational_field import RationalField
-from sage.rings.ring import Ring
 from sage.structure.category_object import normalize_names
 from sage.structure.element import Element, RingElement, parent
 from sage.structure.factory import UniqueFactory

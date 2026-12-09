@@ -8,7 +8,9 @@ from sage.categories.morphism import Morphism
 from sage.categories.pushout import AlgebraicExtensionFunctor
 from sage.interfaces.expect import Expect
 from sage.modules.free_module import FreeModule_generic
-from sage.rings.algebraic_closure_finite_field import AlgebraicClosureFiniteField_generic
+from sage.rings.algebraic_closure_finite_field import (
+    AlgebraicClosureFiniteField_generic,
+)
 from sage.rings.finite_rings.element_base import FiniteRingElement
 from sage.rings.finite_rings.galois_group import GaloisGroup_GF
 from sage.rings.finite_rings.hom_finite_field import FrobeniusEndomorphism_finite_field

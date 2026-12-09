@@ -1,10 +1,10 @@
+from sage.categories.morphism import Morphism
 from sage.combinat.free_module import CombinatorialFreeModule
+from sage.combinat.root_system.cartan_type import CartanType_abstract
 from sage.combinat.root_system.root_system import RootSystem
+from sage.rings.integer import Integer
 from sage.rings.ring import Ring
 from sage.rings.ring_element import RingElement
-from sage.rings.integer import Integer
-from sage.combinat.root_system.cartan_type import CartanType_abstract
-from sage.categories.morphism import Morphism
 
 class AmbientSpace(CombinatorialFreeModule):
     def __init__(self, root_system: RootSystem, base_ring: Ring, index_set: tuple[Integer, ...] | None = ...) -> None: ...

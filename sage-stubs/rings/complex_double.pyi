@@ -10,7 +10,6 @@ from sage.rings.complex_mpfr import ComplexField_class, ComplexNumber
 from sage.rings.integer import Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.real_double import RealDoubleElement, RealDoubleField_class
-from sage.rings.real_mpfr import RealField_class
 from sage.structure.element import FieldElement
 from sage.structure.factorization import Factorization
 from sage.structure.parent import Parent

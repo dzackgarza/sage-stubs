@@ -1,15 +1,14 @@
 from collections.abc import Iterator, Sequence
-from typing import TypeAlias
 
 from sage.rings.integer import Integer
 from sage.tensor.modules.free_module_basis import Basis_abstract
 from sage.tensor.modules.free_module_tensor import FreeModuleTensor
 from sage.tensor.modules.tensor_free_module import TensorFreeModule
 
-_Index: TypeAlias = int | Integer
-_IndexTuple: TypeAlias = tuple[_Index, ...]
-_Symbol: TypeAlias = str | Sequence[str]
-_Indices: TypeAlias = Sequence[str] | None
+type _Index = int | Integer
+type _IndexTuple = tuple[_Index, ...]
+type _Symbol = str | Sequence[str]
+type _Indices = Sequence[str] | None
 
 class TensorFreeSubmoduleBasis_sym(Basis_abstract[_IndexTuple, FreeModuleTensor]):
     def __init__(

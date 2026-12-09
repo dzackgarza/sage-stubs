@@ -8,15 +8,15 @@ from sage.rings.infinity import MinusInfinity
 from sage.rings.integer import Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.power_series_ring_element import PowerSeries
-from sage.structure.element import Element, Expression as Expression_abc, RingElement
+from sage.structure.element import Element, RingElement
+from sage.structure.element import Expression as Expression_abc
 from sage.structure.parent import ElementConstructorInput, Parent
 from sage.symbolic.getitem_impl import OperandsWrapper
 from sage.symbolic.maxima_wrapper import MaximaWrapper
 
-
 type SymbolicInput = ElementConstructorInput
 type SymbolicVariable = Expression | str
-type SymbolicDomain = Literal["complex", "real", "positive", "integer"] | str
+type SymbolicDomain = str
 type SymbolicSubstitution = Mapping[Expression | str, SymbolicInput]
 type SymbolicSolution = Expression | dict[Expression, Expression]
 type SymbolicRoot = Expression | RingElement
@@ -497,7 +497,7 @@ class ExpressionIterator(Iterator[Expression]):
 
 class hold_class:
     def __call__(self, ex: SymbolicInput) -> Expression: ...
-    def __enter__(self) -> hold_class: ...
+    def __enter__(self) -> Self: ...
     def __exit__(self, *args: object) -> None: ...
     def start(self) -> None: ...
     def stop(self) -> None: ...

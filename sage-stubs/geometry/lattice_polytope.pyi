@@ -1,11 +1,12 @@
 from collections.abc import Container, Hashable, Iterable, Iterator, Sequence
-from typing import Literal, Self, TextIO, overload
+from typing import Literal, TextIO, overload
 
 from sage.combinat.posets.posets import FinitePoset
 from sage.geometry.convex_set import ConvexSet_compact
 from sage.geometry.fan import RationalPolyhedralFan
 from sage.geometry.point_collection import PointCollection
 from sage.geometry.polyhedron.base import Polyhedron_base
+from sage.geometry.polyhedron.ppl_lattice_polytope import C_Polyhedron
 from sage.geometry.toric_lattice import (
     ToricLattice_generic,
     ToricLattice_sublattice_with_basis,
@@ -14,24 +15,21 @@ from sage.geometry.toric_lattice_element import ToricLatticeElement
 from sage.graphs.graph import Graph
 from sage.groups.perm_gps.permgroup import PermutationGroup_generic
 from sage.groups.perm_gps.permgroup_element import PermutationGroupElement
-from sage.geometry.polyhedron.ppl_lattice_polytope import C_Polyhedron
 from sage.interfaces.expect import Expect
-from sage.misc.sage_input import SageInputBuilder, SageInputExpression
 from sage.matrix.matrix0 import Matrix
+from sage.misc.sage_input import SageInputBuilder, SageInputExpression
 from sage.modules.free_module import (
     FreeModule_generic_field,
     FreeModule_generic_pid,
 )
 from sage.modules.free_module_element import FreeModuleElement
 from sage.plot.plot3d.base import Graphics3d
-from sage.rings.infinity import PlusInfinity
 from sage.rings.integer import Integer
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.rational import Rational
 from sage.structure.element import Element, FieldElement, RingElement
 from sage.structure.parent import ElementConstructorInput, Parent
 from sage.structure.sage_object import SageObject
-
 
 type LatticePoint = ToricLatticeElement | FreeModuleElement[Integer]
 type LatticeModule = ToricLattice_generic | FreeModule_generic_pid[Integer]

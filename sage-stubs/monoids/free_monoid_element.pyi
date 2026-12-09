@@ -1,4 +1,3 @@
-from __future__ import annotations
 
 from collections.abc import Iterator, Sequence
 from typing import Literal, Never, Self, overload
@@ -7,7 +6,6 @@ from sage.combinat.words.finite_word import FiniteWord_class
 from sage.monoids.free_monoid import FreeMonoid, FreeMonoidElementInput
 from sage.rings.integer import Integer
 from sage.structure.element import Element, MonoidElement
-
 
 class FreeMonoidElement(MonoidElement):
     _element_list: list[tuple[Integer, Integer]]
@@ -31,11 +29,11 @@ class FreeMonoidElement(MonoidElement):
         **kwds: FreeMonoidElement,
     ) -> FreeMonoidElement: ...
     @overload
-    def __call__[_Evaluation](
+    def __call__[Evaluation](
         self,
-        *x: _Evaluation,
-        **kwds: _Evaluation,
-    ) -> _Evaluation | FreeMonoidElement: ...
+        *x: Evaluation,
+        **kwds: Evaluation,
+    ) -> Evaluation | FreeMonoidElement: ...
 
     @overload
     def subs(
@@ -44,11 +42,11 @@ class FreeMonoidElement(MonoidElement):
         **kwds: FreeMonoidElement,
     ) -> FreeMonoidElement: ...
     @overload
-    def subs[_Evaluation](
+    def subs[Evaluation](
         self,
-        *x: _Evaluation,
-        **kwds: _Evaluation,
-    ) -> _Evaluation | FreeMonoidElement: ...
+        *x: Evaluation,
+        **kwds: Evaluation,
+    ) -> Evaluation | FreeMonoidElement: ...
 
     @overload
     def substitute(
@@ -57,11 +55,11 @@ class FreeMonoidElement(MonoidElement):
         **kwds: FreeMonoidElement,
     ) -> FreeMonoidElement: ...
     @overload
-    def substitute[_Evaluation](
+    def substitute[Evaluation](
         self,
-        *x: _Evaluation,
-        **kwds: _Evaluation,
-    ) -> _Evaluation | FreeMonoidElement: ...
+        *x: Evaluation,
+        **kwds: Evaluation,
+    ) -> Evaluation | FreeMonoidElement: ...
 
     def _mul_(self, y: Self) -> Self: ...
     def __mul__(self, y: Self) -> Self: ...

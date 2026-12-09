@@ -15,7 +15,6 @@ from sage.rings.function_field.ideal import FunctionFieldIdeal
 from sage.rings.function_field.place import FunctionFieldPlace
 from sage.rings.infinity import PlusInfinity
 from sage.rings.integer import Integer
-from sage.rings.integer_ring import IntegerRing_class
 from sage.rings.morphism import RingHomomorphism
 from sage.rings.number_field.homset import RelativeNumberFieldHomset
 from sage.rings.number_field.maps import (
