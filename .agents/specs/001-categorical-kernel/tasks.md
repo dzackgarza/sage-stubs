@@ -13,6 +13,7 @@ Every module task:
 1. The stub declares every class, function, method, alias and constant that the pinned source defines directly and that Python code can reach (not `cdef` members, doctest bodies or local functions), and nothing else. The commit message lists the enumerated names and the source lines of any non-obvious signature.
 2. Every type comes from the source's behaviour. A parameter is `object` only where the source accepts any Python object. No member is removed or widened because a checker reports a conflict; a conflict is resolved at its owner.
 3. `just check-file` passes on the stub, and the commit and push hooks pass.
+4. The group's static contract file passes `just test-file` and `just test-ci contracts-pyright`, and the group's runtime witness passes `SAGE_BIN=~/.local/bin/sage just test-file WITNESS`, as far as the group's contracts exist when the task lands.
 
 Every group acceptance task:
 
@@ -22,7 +23,7 @@ Every group acceptance task:
 
 ## Tooling
 
-- [ ] T000 [US1] `scripts/stub_coverage.py`: `load_exempt` reads only the exemption sections of `.agents/phases/phase-01-exempt.md`, not the bullets under "In-scope missing (not exempt)"; `just coverage -- --missing` then lists `categories/poor_man_map` as in scope until its stub task lands.
+- [ ] T000 [US1] `scripts/stub_coverage.py`: `load_exempt` reads only the exemption sections of `.agents/phases/phase-01-exempt.md`, not the bullets under "In-scope missing (not exempt)"; `just coverage` then counts `categories/poor_man_map` as an in-scope module with a stub (covered), not as exempt.
 
 ## Group: Object and owner graph
 
@@ -116,8 +117,8 @@ Group contracts: `typing_tests/category_kernel/structure_primitives.py` (static)
 - [ ] T066 [US1] `sage-stubs/structure/list_clone_timings_cy.pyi` — historical exemption; validate existing exported stub (`structure/list_clone_timings_cy.pyx`)
 - [ ] T067 [US1] `structure/mutability.pyx`
 - [ ] T068 [US1] `structure/nonexact.py`
-- [ ] T069 [US1] Remove `sage-stubs/structure/parent_base.pyi`: the pinned source has no such module and no runtime export of it (`grep -rn` over `sage-src/src/sage` at the gitlink finds no definition); move every importer to the module the source defines the name in.
-- [ ] T070 [US1] Remove `sage-stubs/structure/parent_old.pyi`: the pinned source has no such module and no runtime export of it (`grep -rn` over `sage-src/src/sage` at the gitlink finds no definition); move every importer to the module the source defines the name in.
+- [ ] T069 [US1] `sage-stubs/structure/parent_base.pyi` is absent (removed in 57ee8e0): the pinned source defines no such module and no runtime export, and no stub imports it. Module-task items 1-3 do not apply; item 4 does.
+- [ ] T070 [US1] `sage-stubs/structure/parent_old.pyi` is absent (removed in 57ee8e0): the pinned source defines no such module and no runtime export, and no stub imports it. Module-task items 1-3 do not apply; item 4 does.
 - [ ] T071 [US1] `sage-stubs/structure/proof/proof.pyi` — historical exemption; validate existing exported stub (`structure/proof/proof.py`)
 - [ ] T072 [US1] `structure/richcmp.pyx`
 - [ ] T073 [US1] `structure/sequence.py`
@@ -128,4 +129,4 @@ Group contracts: `typing_tests/category_kernel/structure_primitives.py` (static)
 
 ## Feature acceptance
 
-- [ ] T078 Verify the complete feature: the scenarios of spec.md pass in both analyzers and at runtime; `scripts/check_category_kernel.py` passes; the full-tree comparison shows no new error; the coverage report lists every module of this feature as covered.
+- [ ] T078 Verify the complete feature: the scenarios of spec.md pass in both analyzers and at runtime; `scripts/check_category_kernel.py` passes; the full-tree comparison shows no new error; the coverage report lists every in-scope module of this feature as covered and each historical exemption of this feature as exempt.

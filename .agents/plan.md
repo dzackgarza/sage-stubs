@@ -19,7 +19,7 @@ The sequence represents **contract** dependencies, not an acyclic claim about Sa
 
 | ID | Feature | Requires completed features | In-scope modules | Other existing stubs |
 |---|---|---|---:|---:|
-| 001 | [Categorical kernel: parents, elements, maps and coercion](specs/001-categorical-kernel/spec.md) | — | 53 | 19 |
+| 001 | [Categorical kernel: parents, elements, maps and coercion](specs/001-categorical-kernel/spec.md) | — | 54 | 18 |
 | 002 | [Sets, enumeration and elementary algebraic categories](specs/002-sets-and-algebraic-categories/spec.md) | 001 | 61 | 12 |
 | 003 | [Ring, field, ideal and scalar kernel](specs/003-ring-kernel/spec.md) | 001, 002 | 67 | 3 |
 | 004 | [Core native library boundaries](specs/004-native-boundaries/spec.md) | 001 | 61 | 1 |
