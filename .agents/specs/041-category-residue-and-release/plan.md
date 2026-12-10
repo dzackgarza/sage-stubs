@@ -1,6 +1,6 @@
 # Implementation Plan: Residual category surface, re-exports and release parity
 
-**Spec**: [spec.md](spec.md) | **Tasks**: [tasks.md](tasks.md) | **Source**: Sage gitlink 6152ff51090be37e6bf503cc062bc9d7e1ca0f6c (see `.agents/plan.md`)
+**Spec**: [spec.md](spec.md) | **Tasks**: [tasks.md](tasks.md) | **Source**: Sage gitlink 9860d3b46694f9a9cda1ea750fb36b9f9bcde89e (see `.agents/plan.md`)
 
 ## Summary
 

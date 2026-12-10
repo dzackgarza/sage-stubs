@@ -1,7 +1,7 @@
 # sage-stubs Constitution
 
 ## I. Source is the specification
-The source authority is the Sage of the research container `ghcr.io/dzackgarza/sage:develop` (Sage 11.0.beta5, dzackgarza/sage commit 6152ff51090be37e6bf503cc062bc9d7e1ca0f6c), pinned as the `sage-src` gitlink; the pin tracks the newest develop of that image. Read .py/.pyx implementations, docstrings and relevant .pxd declarations before writing. Enumerate directly defined public APIs and aliases, preserve native inheritance and runtime category-provider edges, and justify every signature at source. Do not fabricate APIs or mistake file presence for parity.
+The source authority is the Sage of the research container `ghcr.io/dzackgarza/sage:develop` (Sage 11.0.rc0, dzackgarza/sage commit 9860d3b46694f9a9cda1ea750fb36b9f9bcde89e), pinned as the `sage-src` gitlink; the pin tracks the newest develop of that image. Read .py/.pyx implementations, docstrings and relevant .pxd declarations before writing. Enumerate directly defined public APIs and aliases, preserve native inheritance and runtime category-provider edges, and justify every signature at source. Do not fabricate APIs or mistake file presence for parity.
 
 ## II. Mathematical ownership and precision
 Use CATEGORY_TYPES.md and AGENTS.md: distinguish categories, objects, parents, elements, scalar/coefficient types, maps and morphisms. Category guarantees come from inherited method providers, not representative implementation classes. Preserve parameter relationships, overload dispatch and genuine result-domain changes; no universal Element, object or Any as a substitute for a known domain. No suppressions, casts, or invented nominal ancestry.

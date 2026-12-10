@@ -1,6 +1,6 @@
 # sage-stubs
 
-PEP 561 stub-only package for the newest Sage develop (currently 11.0.beta5).
+PEP 561 stub-only package for the newest Sage develop (currently 11.0.rc0).
 
 Provides `.pyi` type stubs for the Sage category infrastructure surface
 (Category, CategoryWithAxiom, Parent, Element, Morphism, Homset, cached_method,
@@ -25,7 +25,7 @@ This package is versioned to the Sage release it covers:
 
 | sage-stubs version | Sage version |
 |--------------------|--------------|
-| 11.0.0b5          | 11.0.beta5   |
+| 11.0.0rc0         | 11.0.rc0     |
 
 ## Scope
 

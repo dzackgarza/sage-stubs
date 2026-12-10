@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sage-stubs"
-version = "11.0.0b5"
+version = "11.0.0rc0"
 description = "PEP 561 stub-only package for Sage develop category/structure interfaces"
 requires-python = ">=3.12"
 readme = "README.md"
