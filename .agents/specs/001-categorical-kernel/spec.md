@@ -16,7 +16,7 @@ As a Sage user, I can consume this entire mathematical interface with strict sta
 
 **Independent test**: Check Parent[E](input) → E, E.parent() with the correct owner, Hom(A,B) and Map[A,B] composition/call/domain/codomain, category axioms and dynamic classes, distinct domain/codomain examples, and native coercion/factory dispatch. Reuse typing_tests/category_kernel/homset.py, scripts/check_category_kernel.py, typing-tests/element_ownership.py and typing-tests/unique_representation_types.py.
 
-**Relationships the scenarios check** (source at the gitlink). The concrete inputs are `ZZ` (`IntegerRing`, elements `Integer`) and `QQ` (`RationalField`, elements `Rational`); `A`, `B`, `C` range over them:
+**Relationships the scenarios check** (source at the gitlink). The inputs are annotated parents `A: Parent[Integer]`, `B: Parent[Rational]` (`C` either of them) and `ZZ` (`IntegerRing`, elements `Integer`); the `QQ` cases are 003's:
 
 | Relationship | Expected type | Source |
 |---|---|---|
@@ -38,8 +38,9 @@ As a Sage user, I can consume this entire mathematical interface with strict sta
 | `x / 2` for `x: R`, a ring element | `Element` | `structure/element.pyx:2753` |
 | `y / 2` for `y: F`, a field element | `F` | `FieldElement` |
 | `u + v` for elements of two unrelated parents | `Element` | coercion model, `structure/element.pyx:1163` |
+| `ZZ(3) / ZZ(4)` | `Element` (`Rational` once 003 adds `Integer`'s overload) | `structure/element.pyx:2753` |
 
-The group contract files named in [tasks.md](tasks.md) hold these as `assert_type` cases on `ZZ` and `QQ`. Their negative cases, as lines that must fail: a composition `g * f` whose domain and codomain do not match, including `m * m` for `m: Morphism[Integer, Rational]`; `ZZ(3).no_such_method` and `ZZ.no_such_method` (`attr-defined`); `x.parent().zero()` for `x: Integer` (`attr-defined` until 003 narrows `Integer.parent()`); `x + 0.5` for a generic ring element; a construction from an unsupported input type; use of the result of `coerce_map_from` as a `Map` without a `None` check.
+The group contract files named in [tasks.md](tasks.md) hold these as `assert_type` cases on annotated parents (`A: Parent[Integer]`, `B: Parent[Rational]`, `f: Map[Integer, Rational]`) and on `ZZ`; the `QQ` cases belong to 003. Their negative cases, as lines that must fail: a composition `g * f` whose domain and codomain do not match, including `m * m` for `m: Morphism[Integer, Rational]`; `ZZ(3).no_such_method` and `ZZ.no_such_method` (`attr-defined`); `x.parent().zero()` for `x: Integer` (`attr-defined` until 003 narrows `Integer.parent()`); `x + 0.5` for a generic ring element; a construction from an unsupported input type; use of the result of `coerce_map_from` as a `Map` without a `None` check.
 
 **Acceptance scenarios**
 
