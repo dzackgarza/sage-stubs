@@ -1,0 +1,40 @@
+sage.categories.category_cy_helper.__pyx_capi__  # attribute installed by Cython, not part of the Python API
+sage.categories.category.Category._all_super_categories  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.Category._all_super_categories_proper  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.Category._label  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.Category._set_of_super_categories  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.Category._super_categories  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.Category._super_categories_for_classes  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.Category.element_class  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.Category.morphism_class  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.Category.parent_class  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.Category.subcategory_class  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.Category.super_categories  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.CategoryWithParameters._make_named_class_key  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category.category_sample  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.category_with_axiom.axiom_of_nested_class  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.covariant_functorial_construction.FunctorialConstructionCategory._base_category_class  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.homset.Homset.element_class  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.homset.Homset.element_class_set_morphism  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.categories.map.Map.codomain  # cdef public attribute: the runtime exposes a data attribute; the stub keeps the method signature callers use
+sage.categories.map.Map.domain  # cdef public attribute: the runtime exposes a data attribute; the stub keeps the method signature callers use
+sage.categories.morphism.Morphism.codomain  # cdef public attribute: the runtime exposes a data attribute; the stub keeps the method signature callers use
+sage.categories.morphism.Morphism.domain  # cdef public attribute: the runtime exposes a data attribute; the stub keeps the method signature callers use
+sage.cpython.dict_del_by_value.__pyx_capi__  # attribute installed by Cython, not part of the Python API
+sage.cpython.getattr.__pyx_capi__  # attribute installed by Cython, not part of the Python API
+sage.cpython.type.__pyx_capi__  # attribute installed by Cython, not part of the Python API
+sage.misc.cachefunc.__pyx_capi__  # attribute installed by Cython, not part of the Python API
+sage.structure.category_object.__pyx_capi__  # attribute installed by Cython, not part of the Python API
+sage.structure.coerce_maps.__pyx_capi__  # attribute installed by Cython, not part of the Python API
+sage.structure.coerce.__pyx_capi__  # attribute installed by Cython, not part of the Python API
+sage.structure.debug_options.__pyx_capi__  # attribute installed by Cython, not part of the Python API
+sage.structure.dynamic_class.dynamic_class_internal  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.structure.element.Element.__hash__  # runtime sets __hash__ = None; the stub form ClassVar[None] needs a banned type: ignore and breaks subclasses that define __hash__
+sage.structure.element.__pyx_capi__  # attribute installed by Cython, not part of the Python API
+sage.structure.element_wrapper.ElementWrapperCheckWrappedClass.wrapped_class  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.structure.parent.Parent.element_class  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.structure.richcmp.__pyx_capi__  # attribute installed by Cython, not part of the Python API
+sage.structure.set_factories.ParentWithSetFactory.check_element  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.structure.set_factories.SetFactory.__call__  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.structure.set_factories.SetFactory.add_constraints  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use
+sage.structure.set_factories.SetFactoryPolicy.element_constructor_attributes  # runtime object is the descriptor that cached_method/lazy_attribute/abstract_method returns; the stub keeps the method signature callers use

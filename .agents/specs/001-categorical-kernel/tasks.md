@@ -4,7 +4,7 @@
 
 **Prerequisites**: — complete.
 
-Source entries are literal paths relative to `sage-src/src/sage/`; replace the extension with .pyi under `sage-stubs/` for the corresponding target. Existing stub-only/excluded entries are explicitly marked. Each task is one commit. A module task is complete when its stub meets the Acceptance section below for that module; a group acceptance task is complete when the group's contracts and witness pass and the full-tree comparison shows no new error. Tasks are ordered as listed. `structure/element.pyx` and `structure/parent.pyx` are mutually recursive: their two tasks land in one commit.
+Source entries are literal paths relative to `sage-src/src/sage/`; replace the extension with .pyi under `sage-stubs/` for the corresponding target. Existing stub-only/excluded entries are explicitly marked. Each task is one commit. A module task is complete when its stub meets the Acceptance section below for that module; a group acceptance task is complete when the group's contracts pass and the full-tree comparison shows no new error. The scaffolding tasks T000b-T000d land before every other task. Tasks are ordered as listed. `structure/element.pyx` and `structure/parent.pyx` are mutually recursive: their two tasks land in one commit.
 
 ## Acceptance
 
@@ -12,14 +12,22 @@ Every module task:
 
 1. The stub declares every class, function, method, alias and constant that the pinned source defines directly and that Python code can reach (not `cdef` members, doctest bodies or local functions), and nothing else. The commit message lists the enumerated names and the source lines of any non-obvious signature.
 2. Every type comes from the source's behaviour. A parameter is `object` only where the source accepts any Python object. No member is removed or widened because a checker reports a conflict; a conflict is resolved at its owner.
-3. `just check-file` passes on the stub, and the commit and push hooks pass.
-4. The group's static contract file passes `just test-file` and `just test-ci contracts-pyright`, and the group's runtime witness passes `SAGE_BIN=~/.local/bin/sage just test-file WITNESS`, as far as the group's contracts exist when the task lands.
+3. `just check-file` passes on the stub, and the commit and push hooks pass: each stub the commit touches passes ruff and `check_stubs.py` and has no more strict mypy errors than at 8e19151 (justfile `_outgoing-contracts`).
+4. The group's static contract file passes `just test-file` (mypy and basedpyright) as far as it exists when the task lands.
+
+Repair tasks: every file of the task's literal list passes the commit and push hooks as in module item 3, and its conflict is resolved from that module's source (spec FR-008).
 
 Every group acceptance task:
 
-1. The group's static contract file passes `just test-file` and `just test-ci contracts-pyright`. It holds the positive cases with `assert_type`, and the negative cases as lines that must fail, marked `# type: ignore[CODE]  # pyright: ignore[RULE]`; both analyzers report an unused ignore when such a line stops failing (the convention of typeshed's `test_cases`).
-2. The group's runtime witness passes `SAGE_BIN=~/.local/bin/sage just test-file WITNESS`.
-3. Full-tree comparison, run once per group attempt: `just test-ci mypy` and `just test-ci basedpyright` report no more errors than at the baseline revision 8e19151 (mypy 2046 errors, 1249 of them `[override]`; basedpyright 8059). Each error count of a file the group did not touch is no higher than at the baseline.
+1. The group's static contract file passes `just test-file` (mypy and basedpyright). It holds the cases of spec.md's relationship table and negative list that the task names, the positive cases with `assert_type`, and the negative cases as lines that must fail, marked `# type: ignore[CODE]  # pyright: ignore[RULE]`; both analyzers report an unused ignore when such a line stops failing (the convention of typeshed's `test_cases`).
+2. Full-tree comparison, run once per group attempt by the commit hook (`just _group-acceptance`): no file's mypy error count is above its count at 8e19151 (`design/mypy-baseline-8e19151.json`; totals then: mypy 2046, 1249 of them `[override]`), and basedpyright reports no error beyond its baseline file `design/basedpyright-baseline-8e19151.json` (`--baselinefile`; 8059 errors). A file that exceeds its count gets a planner-written repair task in this group before the group task is retried.
+
+## Scaffolding (planner, before implementation)
+
+- [ ] T000b Write `design/mypy-baseline-8e19151.json` (per-file strict mypy error counts of the tree at 8e19151, by `just test-ci mypy`'s command) and `design/basedpyright-baseline-8e19151.json` (basedpyright `--writebaseline` on that tree, by `just test-ci basedpyright`'s command). Acceptance: their totals are mypy 2046 and basedpyright 8059.
+- [ ] T000c `just test-file` checks a static contract file with basedpyright as well as mypy, and a private recipe `_group-acceptance` runs the comparison of group item 2 against the two baselines; `test-commit` runs it when the staged `.agents/specs/001-categorical-kernel/tasks.md` change checks a group acceptance task (T007, T019, T035, T056, T077, T078). Acceptance: `just test-file typing_tests/category_kernel/homset.py` reports both analyzers; `_group-acceptance` passes on the tree at this task and fails when a stub gains an error.
+- [ ] T000e The push hook `_outgoing-contracts` rejects a touched stub only when the hook's strict mypy command reports more errors for it than the same command reports for that file in the tree at 8e19151 (a file absent there: zero) (owner decision 2026-12-10). Acceptance: a commit touching a stub at its baseline count pushes; one that adds an error is rejected.
+- [ ] T000d A CI workflow `sage-reconciliation.yml` runs, in `ghcr.io/dzackgarza/sage:develop`, `mypy.stubtest` over the 001 modules with `design/stubtest-allowlist-001.txt` and every `typing-tests/*_runtime.sage` witness, on each push to main and on each published image. It never gates a task. Acceptance: one run on main completes and uploads its report.
 
 ## Tooling
 
@@ -27,7 +35,7 @@ Every group acceptance task:
 
 ## Group: Object and owner graph
 
-Group contracts: `typing_tests/category_kernel/parent_element.py` (static) and `typing-tests/parent_element_runtime.sage` (runtime witness).
+Group contracts: `typing_tests/category_kernel/parent_element.py`.
 
 - [ ] T001 [US1] `structure/category_object.pyx`
 - [ ] T002 [US1] `structure/element.pyx`
@@ -35,11 +43,11 @@ Group contracts: `typing_tests/category_kernel/parent_element.py` (static) and `
 - [ ] T004 [US1] `structure/element_wrapper.pyx`
 - [ ] T005 [US1] `structure/parent_gens.pyx`
 - [ ] T006 [US1] `structure/sage_object.pyx`
-- [ ] T007 [US1] Group acceptance for Object and owner graph: add the group's positive and negative cases to `typing_tests/category_kernel/parent_element.py` and its witness `typing-tests/parent_element_runtime.sage`; both pass, and the full-tree comparison of the Acceptance section shows no new error.
+- [ ] T007 [US1] Group acceptance for Object and owner graph: add the cases of spec.md for `isinstance(x, Element)`, the element arithmetic rows, `ZZ(3).no_such_method`, `ZZ.no_such_method`, `x.parent().zero()`, `x + 0.5`, `P(x)`, `e.parent()` and `P.coerce_map_from(S)` to `typing_tests/category_kernel/parent_element.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
 
 ## Group: Category and dynamic method providers
 
-Group contracts: `typing_tests/category_kernel/categories.py` (static) and `typing-tests/categories_runtime.sage` (runtime witness).
+Group contracts: `typing_tests/category_kernel/categories.py`.
 
 - [ ] T008 [US1] `sage-stubs/categories/basic.pyi` — historical exemption; validate existing exported stub (`categories/basic.py`)
 - [ ] T009 [US1] `categories/category.py`
@@ -52,11 +60,11 @@ Group contracts: `typing_tests/category_kernel/categories.py` (static) and `typi
 - [ ] T016 [US1] `structure/dynamic_class.py`
 - [ ] T017 [US1] `structure/factory.pyx`
 - [ ] T018 [US1] `structure/unique_representation.py`
-- [ ] T019 [US1] Group acceptance for Category and dynamic method providers: add the group's positive and negative cases to `typing_tests/category_kernel/categories.py` and its witness `typing-tests/categories_runtime.sage`; both pass, and the full-tree comparison of the Acceptance section shows no new error.
+- [ ] T019 [US1] Group acceptance for Category and dynamic method providers: add the cases of spec.md for `C.parent_class`, `C.element_class` and `dynamic_class` to `typing_tests/category_kernel/categories.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
 
 ## Group: Maps, homsets, functors and coercion
 
-Group contracts: `typing_tests/category_kernel/homset.py` (static) and `typing-tests/maps_runtime.sage` (runtime witness).
+Group contracts: `typing_tests/category_kernel/homset.py`.
 
 - [ ] T020 [US1] `categories/action.pyx`
 - [ ] T021 [US1] `sage-stubs/categories/coercion_methods.pyi` — historical exemption; validate existing exported stub (`categories/coercion_methods.pyx`)
@@ -73,11 +81,11 @@ Group contracts: `typing_tests/category_kernel/homset.py` (static) and `typing-t
 - [ ] T032 [US1] `structure/coerce_dict.pyx`
 - [ ] T033 [US1] `structure/coerce_exceptions.py`
 - [ ] T034 [US1] `structure/coerce_maps.pyx`
-- [ ] T035 [US1] Group acceptance for Maps, homsets, functors and coercion: add the group's positive and negative cases to `typing_tests/category_kernel/homset.py` and its witness `typing-tests/maps_runtime.sage`; both pass, and the full-tree comparison of the Acceptance section shows no new error.
+- [ ] T035 [US1] Group acceptance for Maps, homsets, functors and coercion: add the cases of spec.md for `Hom(A, B)`, `f(a)`, `g * f`, `n * m`, `m * m`, `f.post_compose(g)` and the unchecked `coerce_map_from` result to `typing_tests/category_kernel/homset.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
 
 ## Group: Kernel decorators and Cython support
 
-Group contracts: `typing_tests/category_kernel/decorators.py` (static) and `typing-tests/decorators_runtime.sage` (runtime witness).
+Group contracts: `typing_tests/category_kernel/decorators.py`.
 
 - [ ] T036 [US1] Remove `sage-stubs/cpython/atexit.pyi`: the pinned source has no `cpython/atexit.pyx` (removed between 10.10.beta8 and 11.0.beta5) and no stub imports it.
 - [ ] T037 [US1] `sage-stubs/cpython/builtin_types.pyi` — historical exemption; validate existing exported stub (`cpython/builtin_types.pyx`)
@@ -99,11 +107,11 @@ Group contracts: `typing_tests/category_kernel/decorators.py` (static) and `typi
 - [ ] T053 [US1] `misc/lazy_import.pyx`
 - [ ] T054 [US1] `sage-stubs/misc/lazy_import_cache.pyi` — historical exemption; validate existing exported stub (`misc/lazy_import_cache.py`)
 - [ ] T055 [US1] `sage-stubs/misc/method_decorator.pyi` — historical exemption; validate existing exported stub (`misc/method_decorator.py`)
-- [ ] T056 [US1] Group acceptance for Kernel decorators and Cython support: add the group's positive and negative cases to `typing_tests/category_kernel/decorators.py` and its witness `typing-tests/decorators_runtime.sage`; both pass, and the full-tree comparison of the Acceptance section shows no new error.
+- [ ] T056 [US1] Group acceptance for Kernel decorators and Cython support: add the cases of spec.md for `@cached_method` (`C().m()` is `int` under strict mode) to `typing_tests/category_kernel/decorators.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
 
 ## Group: Other structure primitives
 
-Group contracts: `typing_tests/category_kernel/structure_primitives.py` (static) and `typing-tests/structure_primitives_runtime.sage` (runtime witness).
+Group contracts: `typing_tests/category_kernel/structure_primitives.py`.
 
 - [ ] T057 [US1] `sage-stubs/structure/debug_options.pyi` — historical exemption; validate existing exported stub (`structure/debug_options.pyx`)
 - [ ] T058 [US1] `structure/factorization.py`
@@ -125,8 +133,8 @@ Group contracts: `typing_tests/category_kernel/structure_primitives.py` (static)
 - [ ] T074 [US1] `structure/set_factories.py`
 - [ ] T075 [US1] `sage-stubs/structure/set_factories_example.pyi` — historical exemption; validate existing exported stub (`structure/set_factories_example.py`)
 - [ ] T076 [US1] `structure/support_view.py`
-- [ ] T077 [US1] Group acceptance for Other structure primitives: add the group's positive and negative cases to `typing_tests/category_kernel/structure_primitives.py` and its witness `typing-tests/structure_primitives_runtime.sage`; both pass, and the full-tree comparison of the Acceptance section shows no new error.
+- [ ] T077 [US1] Group acceptance for Other structure primitives: add the cases of spec.md for `UniqueFactory` (`F(*args)`) and the construction from an unsupported input type to `typing_tests/category_kernel/structure_primitives.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
 
 ## Feature acceptance
 
-- [ ] T078 Verify the complete feature: the scenarios of spec.md pass in both analyzers and at runtime; `scripts/check_category_kernel.py` passes; the full-tree comparison shows no new error; the coverage report lists every in-scope module of this feature as covered and each historical exemption of this feature as exempt.
+- [ ] T078 Verify the complete feature: the scenarios of spec.md pass in both analyzers; `scripts/check_category_kernel.py` passes; the full-tree comparison shows no new error; the coverage report lists every in-scope module of this feature as covered and each historical exemption of this feature as exempt.

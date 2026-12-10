@@ -1,0 +1,524 @@
+name	disposition	finding
+sage.categories.action.Action	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.categories.action.Action._act_	fix:signature	is inconsistent, stub parameter "g" should be positional or keyword (remove "/")
+sage.categories.action.Action._act_	fix:signature	is inconsistent, stub parameter "x" should be positional or keyword (remove "/")
+sage.categories.action.Action._act_convert	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.action.Action.underlying_set	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.action.ActionEndomorphism	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.categories.action.ActionEndomorphism.__mul__	fix:signature	is inconsistent, stub parameter "right" should be positional-only (add "/", e.g. "object, /")
+sage.categories.action.ActionEndomorphism._extra_slots	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.action.ActionEndomorphism._update_slots	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.action.InverseAction	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.categories.action.InverseAction._act_	fix:signature	is inconsistent, stub parameter "g" should be positional or keyword (remove "/")
+sage.categories.action.InverseAction._act_	fix:signature	is inconsistent, stub parameter "x" should be positional or keyword (remove "/")
+sage.categories.action.PrecomposedAction	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.categories.action.PrecomposedAction._act_	fix:signature	is inconsistent, stub parameter "g" should be positional or keyword (remove "/")
+sage.categories.action.PrecomposedAction._act_	fix:signature	is inconsistent, stub parameter "x" should be positional or keyword (remove "/")
+sage.categories.category_cy_helper.__pyx_capi__	allow:cython-capi	is not present in stub
+sage.categories.category_cy_helper.is_supercategory_of_done	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category.Category.AutCategory	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category.EndCategory	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category.Facade	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category.Finite	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category.Hom	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category.HomCategory	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category.Homsets	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category.Infinite	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category.Of	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category.Realizations	fix:add	is not present in stub
+sage.categories.category.Category.WithRealizations	fix:add	is not present in stub
+sage.categories.category.Category._all_super_categories	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_attribute[Any, Any]
+sage.categories.category.Category._all_super_categories_proper	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_attribute[Any, Any]
+sage.categories.category.Category._label	allow:decorator-descriptor	is not a function
+sage.categories.category.Category._set_classcall	fix:signature	is inconsistent, stub is a classmethod but runtime is not
+sage.categories.category.Category._set_classcall	fix:signature	is inconsistent, stub parameter "value" differs from runtime parameter "function"
+sage.categories.category.Category._set_of_super_categories	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_attribute[Any, Any]
+sage.categories.category.Category._super_categories	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_attribute[Any, Any]
+sage.categories.category.Category._super_categories_for_classes	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_attribute[Any, Any]
+sage.categories.category.Category.base_category	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category.element_class	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_attribute[Any, Any]
+sage.categories.category.Category.example	fix:add	is not present in stub
+sage.categories.category.Category.extra_super_categories	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.category.Category.is_subcategory	fix:signature	is inconsistent, stub parameter "other" differs from runtime parameter "c"
+sage.categories.category.Category.morphism_class	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_attribute[Any, Any]
+sage.categories.category.Category.parent_class	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_attribute[Any, Any]
+sage.categories.category.Category.subcategory_class	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_attribute[Any, Any]
+sage.categories.category.Category.super_categories	allow:decorator-descriptor	is not a function
+sage.categories.category.CategoryWithParameters	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category.CategoryWithParameters._make_named_class	fix:signature	is inconsistent, runtime does not have parameter "picklable". Maybe you forgot to make it keyword-only in the stub?
+sage.categories.category.CategoryWithParameters._make_named_class_key	allow:decorator-descriptor	is not a function
+sage.categories.category.HALL_OF_FAME	fix:add	is not present in stub
+sage.categories.category.JoinCategory	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category.JoinCategory.is_subcategory	fix:signature	is inconsistent, stub parameter "other" differs from runtime parameter "C"
+sage.categories.category.category_sample	allow:decorator-descriptor	is not a function
+sage.categories.category_singleton.Category_contains_method_by_parent_class	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.categories.category_singleton.Category_singleton	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_types.AbelianCategory	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_types.Category_ideal	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_types.Category_ideal.__call__	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "v"
+sage.categories.category_types.Category_ideal.__call__	fix:signature	is inconsistent, runtime does not have *args parameter "args"
+sage.categories.category_types.Category_ideal.__call__	fix:signature	is inconsistent, runtime does not have **kwargs parameter "opts"
+sage.categories.category_types.Category_in_ambient	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_types.Category_module	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_types.Category_over_base	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_types.Category_over_base_ring	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_types.Elements	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_with_axiom.Bars	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_with_axiom.Blahs	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_with_axiom.Blahs.Commutative	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.Connected	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.FiniteDimensional	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.Flying	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.SubcategoryMethods	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.Unital	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.Commutative	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.Connected	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.FiniteDimensional	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.Flying	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.SubcategoryMethods	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.Unital	fix:add	is not present in stub
+sage.categories.category_with_axiom.Blahs.Unital.Blue	fix:add	is not present in stub
+sage.categories.category_with_axiom.CategoryWithAxiom	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_with_axiom.CategoryWithAxiom_over_base_ring	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_with_axiom.CategoryWithAxiom_singleton	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_with_axiom.CategoryWithAxiom_singleton.__init__	fix:signature	is inconsistent, stub parameter "base_category" has a default value but runtime parameter does not
+sage.categories.category_with_axiom.Commutative.Facade	fix:add	is not present in stub
+sage.categories.category_with_axiom.Commutative.Finite	fix:add	is not present in stub
+sage.categories.category_with_axiom.Commutative.FiniteDimensional	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.Commutative	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.FiniteDimensional	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.Unital	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.Commutative	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.Commutative.Facade	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.Commutative.Finite	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.Commutative.FiniteDimensional	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.FiniteDimensional	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.FiniteDimensional.Finite	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.FiniteDimensional.Unital	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.FiniteDimensional.Unital.Commutative	fix:add	is not present in stub
+sage.categories.category_with_axiom.DummyObjectsOverBaseRing.Unital	fix:add	is not present in stub
+sage.categories.category_with_axiom.FiniteDimensional.Finite	fix:add	is not present in stub
+sage.categories.category_with_axiom.FiniteDimensional.Unital	fix:add	is not present in stub
+sage.categories.category_with_axiom.FiniteDimensional.Unital.Commutative	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.category_with_axiom.TestObjects.Commutative	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects.FiniteDimensional	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects.Unital	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects.Commutative	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects.Commutative.Facade	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects.Commutative.Finite	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects.Commutative.FiniteDimensional	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects.FiniteDimensional	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects.FiniteDimensional.Finite	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects.FiniteDimensional.Unital	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects.FiniteDimensional.Unital.Commutative	fix:add	is not present in stub
+sage.categories.category_with_axiom.TestObjects.Unital	fix:add	is not present in stub
+sage.categories.category_with_axiom.Unital.Blue	fix:add	is not present in stub
+sage.categories.category_with_axiom.Unital.Commutative	fix:add	is not present in stub
+sage.categories.category_with_axiom.axiom_of_nested_class	allow:decorator-descriptor	is not a function
+sage.categories.covariant_functorial_construction.CovariantConstructionCategory	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.covariant_functorial_construction.CovariantFunctorialConstruction	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.covariant_functorial_construction.FunctorialConstructionCategory	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.covariant_functorial_construction.FunctorialConstructionCategory.__classget__	fix:add	is not present in stub
+sage.categories.covariant_functorial_construction.FunctorialConstructionCategory._base_category_class	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_class_attribute[Any, Any]
+sage.categories.covariant_functorial_construction.RegressiveCovariantConstructionCategory	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.functor.Functor	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.categories.homset.Homset.__type_params__	fix:add	is not present in stub
+sage.categories.homset.Homset._abstract_element_class	fix:signature	is inconsistent, cannot reconcile @property on stub with runtime object
+sage.categories.homset.Homset.element_class	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_attribute[Any, Any]
+sage.categories.homset.Homset.element_class_set_morphism	allow:decorator-descriptor	is not a function
+sage.categories.homsets.Endset.ParentMethods	fix:add	is not present in stub
+sage.categories.homsets.Homsets	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.homsets.Homsets.Endset	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.homsets.Homsets.Endset	fix:add	is not present in stub
+sage.categories.homsets.Homsets.Endset.ParentMethods	fix:add	is not present in stub
+sage.categories.homsets.Homsets.ParentMethods	fix:add	is not present in stub
+sage.categories.homsets.Homsets.SubcategoryMethods	fix:add	is not present in stub
+sage.categories.homsets.HomsetsCategory	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.homsets.HomsetsOf	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.map.FormalCompositeMap	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.categories.map.FormalCompositeMap.__eq__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.categories.map.FormalCompositeMap.__ne__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.categories.map.Map	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.categories.map.Map.__mul__	fix:signature	is inconsistent, stub parameter "right" should be positional-only (add "/", e.g. "object, /")
+sage.categories.map.Map.codomain	allow:cdef-public-attribute	is not a function
+sage.categories.map.Map.domain	allow:cdef-public-attribute	is not a function
+sage.categories.map.Section	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.categories.morphism.IdentityMorphism.__mul__	fix:signature	is inconsistent, stub parameter "right" should be positional-only (add "/", e.g. "object, /")
+sage.categories.morphism.Morphism.__mul__	fix:signature	is inconsistent, stub parameter "right" should be positional-only (add "/", e.g. "object, /")
+sage.categories.morphism.Morphism.codomain	allow:cdef-public-attribute	is not a function
+sage.categories.morphism.Morphism.domain	allow:cdef-public-attribute	is not a function
+sage.categories.morphism.MorphismCallInput	fix:remove-or-lazy-import	is not present at runtime
+sage.categories.morphism.SetIsomorphism	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.categories.morphism.SetMorphism	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.categories.morphism.SetMorphism.__eq__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.categories.morphism.SetMorphism.__ne__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.categories.objects.Objects	fix:metaclass	is inconsistent, metaclass differs
+sage.categories.objects.Objects.ParentMethods	fix:add	is not present in stub
+sage.categories.objects.Objects.SubcategoryMethods	fix:add	is not present in stub
+sage.categories.pushout.AlgebraicClosureFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.AlgebraicClosureFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.AlgebraicExtensionFunctor.__init__	fix:signature	is inconsistent, stub parameter "poly" differs from runtime parameter "polys"
+sage.categories.pushout.AlgebraicExtensionFunctor.__init__	fix:signature	is inconsistent, stub parameter "name" differs from runtime parameter "names"
+sage.categories.pushout.AlgebraicExtensionFunctor.__init__	fix:signature	is inconsistent, stub parameter "embedding" differs from runtime parameter "embeddings"
+sage.categories.pushout.AlgebraicExtensionFunctor.__init__	fix:signature	is inconsistent, runtime parameter "embeddings" has a default value of type None, which is incompatible with stub parameter type sage.rings.morphism.RingHomomorphism
+sage.categories.pushout.AlgebraicExtensionFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "structures"
+sage.categories.pushout.AlgebraicExtensionFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "cyclotomic"
+sage.categories.pushout.AlgebraicExtensionFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "precs"
+sage.categories.pushout.AlgebraicExtensionFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "implementations"
+sage.categories.pushout.AlgebraicExtensionFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "latex_names"
+sage.categories.pushout.AlgebraicExtensionFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "residue"
+sage.categories.pushout.AlgebraicExtensionFunctor.__init__	fix:signature	is inconsistent, stub does not have **kwargs parameter "kwds"
+sage.categories.pushout.AlgebraicExtensionFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.AlgebraicExtensionFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.BlackBoxConstructionFunctor.__init__	fix:signature	is inconsistent, stub parameter "func" differs from runtime parameter "box"
+sage.categories.pushout.BlackBoxConstructionFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.BlackBoxConstructionFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.CompletionFunctor.__init__	fix:signature	is inconsistent, runtime parameter "extras" has a default value of type None, which is incompatible with stub parameter type dict[str, sage.structure.sage_object.SageObject | int | str | bool | bytes | tuple[..., ...] | dict[str, ...] | None]
+sage.categories.pushout.CompletionFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.CompletionFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.CompositeConstructionFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.ConstructionFunctor.coercion_reversed	fix:add	is not present in stub
+sage.categories.pushout.EquivariantSubobjectConstructionFunctor.__init__	fix:signature	is inconsistent, stub parameter "group" differs from runtime parameter "S"
+sage.categories.pushout.EquivariantSubobjectConstructionFunctor.__init__	fix:signature	is inconsistent, stub parameter "semi" differs from runtime parameter "action"
+sage.categories.pushout.EquivariantSubobjectConstructionFunctor.__init__	fix:signature	is inconsistent, runtime parameter "action" has a default value but stub parameter does not
+sage.categories.pushout.EquivariantSubobjectConstructionFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "side"
+sage.categories.pushout.EquivariantSubobjectConstructionFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "other_action"
+sage.categories.pushout.EquivariantSubobjectConstructionFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "other_side"
+sage.categories.pushout.EquivariantSubobjectConstructionFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "X"
+sage.categories.pushout.FractionField._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.FractionField.rank	fix:add	is not present in stub
+sage.categories.pushout.IdentityConstructionFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.InfinitePolynomialFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "implementation"
+sage.categories.pushout.InfinitePolynomialFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.InfinitePolynomialFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.LaurentPolynomialFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.LaurentPolynomialFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.MatrixFunctor.__init__	fix:signature	is inconsistent, stub parameter "sparse" differs from runtime parameter "is_sparse"
+sage.categories.pushout.MatrixFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.MatrixFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.MultiPolynomialFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.MultiPolynomialFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.PermutationGroupFunctor.__init__	fix:signature	is inconsistent, stub parameter "domain" has a default value but runtime parameter does not
+sage.categories.pushout.PermutationGroupFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.PolynomialFunctor.__init__	fix:signature	is inconsistent, runtime parameter "implementation" has a default value of type None, which is incompatible with stub parameter type str
+sage.categories.pushout.PolynomialFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.PolynomialFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.QuotientFunctor.__init__	fix:signature	is inconsistent, runtime parameter "names" has a default value of type None, which is incompatible with stub parameter type str | tuple[str, ...]
+sage.categories.pushout.QuotientFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "as_field"
+sage.categories.pushout.QuotientFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "domain"
+sage.categories.pushout.QuotientFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "codomain"
+sage.categories.pushout.QuotientFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.QuotientFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.SubspaceFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "ambient"
+sage.categories.pushout.SubspaceFunctor.coercion_reversed	fix:add	is not present in stub
+sage.categories.pushout.SubspaceFunctor.rank	fix:add	is not present in stub
+sage.categories.pushout.VectorFunctor.__init__	fix:signature	is inconsistent, runtime parameter "n" has a default value but stub parameter does not
+sage.categories.pushout.VectorFunctor.__init__	fix:signature	is inconsistent, stub parameter "is_ambient" differs from runtime parameter "is_sparse"
+sage.categories.pushout.VectorFunctor.__init__	fix:signature	is inconsistent, stub parameter "sparse" differs from runtime parameter "inner_product_matrix"
+sage.categories.pushout.VectorFunctor.__init__	fix:signature	is inconsistent, runtime parameter "inner_product_matrix" has a default value of type None, which is incompatible with stub parameter type bool
+sage.categories.pushout.VectorFunctor.__init__	fix:signature	is inconsistent, runtime does not have parameter "inner_product_matrix"
+sage.categories.pushout.VectorFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "basis_keys"
+sage.categories.pushout.VectorFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "latex_name_mapping"
+sage.categories.pushout.VectorFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "name_mapping"
+sage.categories.pushout.VectorFunctor.__init__	fix:signature	is inconsistent, stub does not have parameter "with_basis"
+sage.categories.pushout.VectorFunctor._apply_functor	fix:signature	is inconsistent, stub parameter "x" differs from runtime parameter "R"
+sage.categories.pushout.VectorFunctor.rank	fix:add	is not present in stub
+sage.cpython.debug.AttributeValue	fix:remove-or-lazy-import	is not present at runtime
+sage.cpython.dict_del_by_value.__pyx_capi__	allow:cython-capi	is not present in stub
+sage.cpython.getattr.AttributeErrorMessage	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.cpython.getattr.AttributeErrorMessage.cls	fix:add	is not present in stub
+sage.cpython.getattr.AttributeErrorMessage.name	fix:add	is not present in stub
+sage.cpython.getattr.AttributeValue	fix:remove-or-lazy-import	is not present at runtime
+sage.cpython.getattr.__pyx_capi__	allow:cython-capi	is not present in stub
+sage.cpython.type.__pyx_capi__	allow:cython-capi	is not present in stub
+sage.misc.abstract_method.AbstractMethod.__call__	fix:remove-or-lazy-import	is not present at runtime
+sage.misc.abstract_method.abstract_method	fix:signature	is inconsistent, stub parameter "func" differs from runtime parameter "f"
+sage.misc.abstract_method.abstract_method	fix:signature	is inconsistent, stub parameter "func" should be positional or keyword (remove "/")
+sage.misc.abstract_method.abstract_method	fix:signature	is inconsistent, runtime parameter "optional" is not keyword-only
+sage.misc.bindable_class.Outer.Inner	fix:add	is not present in stub
+sage.misc.cachefunc.CachedFunction	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.misc.cachefunc.CachedFunction.__cached_module__	fix:add	is not present in stub
+sage.misc.cachefunc.CachedFunction.__name__	fix:add	is not present in stub
+sage.misc.cachefunc.CachedFunction.cache	fix:add	is not present in stub
+sage.misc.cachefunc.CachedFunction.f	fix:add	is not present in stub
+sage.misc.cachefunc.CachedMethod	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.misc.cachefunc.CachedMethod.__cached_module__	fix:add	is not present in stub
+sage.misc.cachefunc.CachedMethod.__name__	fix:add	is not present in stub
+sage.misc.cachefunc.CachedMethodCaller	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.misc.cachefunc.CachedMethodCaller.cached	fix:add	is not present in stub
+sage.misc.cachefunc.CachedMethodCaller.precompute	fix:add	is not present in stub
+sage.misc.cachefunc.CachedMethodCallerNoArgs	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.misc.cachefunc.GloballyCachedMethodCaller.get_key_args_kwds	fix:remove-or-lazy-import	is not present at runtime
+sage.misc.cachefunc.__pyx_capi__	allow:cython-capi	is not present in stub
+sage.misc.cachefunc.cached_in_parent_method	fix:add	is not present in stub
+sage.misc.cachefunc.cached_method	fix:signature	is inconsistent, stub parameter "func" differs from runtime parameter "f"
+sage.misc.cachefunc.cached_method	fix:signature	is inconsistent, stub parameter "func" has a default value but runtime parameter does not
+sage.misc.cachefunc.cached_method	fix:signature	is inconsistent, runtime parameter "name" is not keyword-only
+sage.misc.cachefunc.cached_method	fix:signature	is inconsistent, runtime parameter "key" is not keyword-only
+sage.misc.cachefunc.cached_method	fix:signature	is inconsistent, runtime parameter "do_pickle" is not keyword-only
+sage.misc.classcall_metaclass.__all__	fix:add	is not present in stub
+sage.misc.classcall_metaclass.C2C.__classcall__	fix:signature	is inconsistent, stub is a classmethod but runtime is not
+sage.misc.classcall_metaclass.C2C.__classcall__	fix:signature	is inconsistent, runtime is a staticmethod but stub is not
+sage.misc.classcall_metaclass.C2C.__classcall__	fix:signature	is inconsistent, stub does not have parameter "i"
+sage.misc.classcall_metaclass.ClasscallMetaclass	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.misc.classcall_metaclass.ClasscallMetaclass.__cinit__	fix:remove-or-lazy-import	is not present at runtime
+sage.misc.fast_methods.FastHashable_class	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.misc.fast_methods.Singleton	fix:metaclass	is inconsistent, metaclass differs
+sage.misc.fast_methods.WithEqualityById.__richcmp__	fix:remove-or-lazy-import	is not present at runtime
+sage.misc.lazy_attribute._lazy_attribute	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.misc.lazy_attribute.lazy_class_attribute.__get__	fix:signature	is inconsistent, stub parameter "owner" has a default value but runtime parameter does not
+sage.misc.lazy_import.LazyImport	fix:final	cannot be subclassed at runtime, but isn't marked with @final in the stub
+sage.misc.lazy_import.LazyImport	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.misc.lazy_import.LazyImport.__add__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.LazyImport.__and__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.LazyImport.__floordiv__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.LazyImport.__getattr__	fix:remove-or-lazy-import	is not present at runtime
+sage.misc.lazy_import.LazyImport.__lshift__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.LazyImport.__matmul__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.LazyImport.__mod__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.LazyImport.__mul__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.LazyImport.__or__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.LazyImport.__rshift__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.LazyImport.__sub__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.LazyImport.__truediv__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.LazyImport.__xor__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.misc.lazy_import.star_imports	fix:add	is not present in stub
+sage.structure.category_object.CategoryObject	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.category_object.CategoryObject.Hom	fix:signature	is inconsistent, stub parameter "codomain" should be positional or keyword (remove "/")
+sage.structure.category_object.CategoryObject.Hom	fix:signature	is inconsistent, stub parameter "cat" should be positional or keyword (remove "/")
+sage.structure.category_object.CategoryObject.__getattr__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.category_object.NameSpec	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.category_object.__pyx_capi__	allow:cython-capi	is not present in stub
+sage.structure.coerce_actions.GenericAction	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce_actions.ModuleAction	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce_actions.PyScalarAction	fix:add	is not present in stub
+sage.structure.coerce_dict.MonoDict	fix:final	cannot be subclassed at runtime, but isn't marked with @final in the stub
+sage.structure.coerce_dict.MonoDict	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce_dict.MonoDictEraser	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce_dict.ObjectWrapper	fix:add	is not present in stub
+sage.structure.coerce_dict.TripleDict	fix:final	cannot be subclassed at runtime, but isn't marked with @final in the stub
+sage.structure.coerce_dict.TripleDict	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce_dict.TripleDictEraser	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce_maps.CCallableConvertMap_class	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce_maps.CallableConvertMap	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce_maps.DefaultConvertMap	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.coerce_maps.ListMorphism	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce_maps.NamedConvertMap	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce_maps.NamedConvertMap.method_name	fix:add	is not present in stub
+sage.structure.coerce_maps.TryMap	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce_maps.__pyx_capi__	allow:cython-capi	is not present in stub
+sage.structure.coerce.CoercionModel	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.coerce.__pyx_capi__	allow:cython-capi	is not present in stub
+sage.structure.debug_options.DebugOptions_class	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.debug_options.__pyx_capi__	allow:cython-capi	is not present in stub
+sage.structure.dynamic_class.M	fix:add	is not present in stub
+sage.structure.dynamic_class.TestClass	fix:add	is not present in stub
+sage.structure.dynamic_class.dynamic_class_internal	allow:decorator-descriptor	is not a function
+sage.structure.element.CommutativeRingElement.divides	fix:add	is not present in stub
+sage.structure.element.CommutativeRingElement.inverse_mod	fix:add	is not present in stub
+sage.structure.element.CommutativeRingElement.mod	fix:add	is not present in stub
+sage.structure.element.Element	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.element.Element.__add__	fix:add	is not present in stub
+sage.structure.element.Element.__eq__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element.Element.__floordiv__	fix:add	is not present in stub
+sage.structure.element.Element.__getattr__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.element.Element.__hash__	allow:hash-none	is not a function
+sage.structure.element.Element.__matmul__	fix:add	is not present in stub
+sage.structure.element.Element.__mod__	fix:add	is not present in stub
+sage.structure.element.Element.__ne__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element.Element.__sub__	fix:add	is not present in stub
+sage.structure.element.Element.__xor__	fix:signature	is inconsistent, stub parameter "right" should be positional-only (add "/", e.g. "object, /")
+sage.structure.element.Element._act_on_	fix:signature	is inconsistent, stub parameter "x" should be positional or keyword (remove "/")
+sage.structure.element.Element._act_on_	fix:signature	is inconsistent, stub parameter "self_on_left" should be positional or keyword (remove "/")
+sage.structure.element.Element._acted_upon_	fix:signature	is inconsistent, stub parameter "x" should be positional or keyword (remove "/")
+sage.structure.element.Element._acted_upon_	fix:signature	is inconsistent, stub parameter "self_on_left" should be positional or keyword (remove "/")
+sage.structure.element.Element._richcmp_	fix:signature	is inconsistent, stub parameter "self" differs from runtime parameter "left"
+sage.structure.element.Element._richcmp_	fix:signature	is inconsistent, stub parameter "right" should be positional or keyword (remove "/")
+sage.structure.element.Element._richcmp_	fix:signature	is inconsistent, stub parameter "op" should be positional or keyword (remove "/")
+sage.structure.element.Element.parent	fix:signature	is inconsistent, stub does not have parameter "x"
+sage.structure.element.ElementWithCachedMethod	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.element.EuclideanDomainElement._floordiv_	fix:signature	is inconsistent, stub parameter "right" should be positional or keyword (remove "/")
+sage.structure.element.EuclideanDomainElement._mod_	fix:signature	is inconsistent, stub parameter "other" should be positional or keyword (remove "/")
+sage.structure.element.Matrix	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.element.Matrix.__mul__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.structure.element.Matrix.__rmul__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element.Matrix.__rtruediv__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element.Matrix.__truediv__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.structure.element.ModuleElement._add_	fix:signature	is inconsistent, stub parameter "other" should be positional or keyword (remove "/")
+sage.structure.element.ModuleElement._sub_	fix:signature	is inconsistent, stub parameter "other" should be positional or keyword (remove "/")
+sage.structure.element.ModuleElementWithMutability	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.element.MonoidElement.multiplicative_order	fix:add	is not present in stub
+sage.structure.element.MonoidElement.order	fix:add	is not present in stub
+sage.structure.element.MultiplicativeGroupElement._div_	fix:signature	is inconsistent, stub parameter "right" should be positional or keyword (remove "/")
+sage.structure.element.MultiplicativeGroupElement.order	fix:add	is not present in stub
+sage.structure.element.PrincipalIdealDomainElement.gcd	fix:add	is not present in stub
+sage.structure.element.PrincipalIdealDomainElement.lcm	fix:add	is not present in stub
+sage.structure.element.RingElement.__abs__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.element.RingElement.__divmod__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.structure.element.RingElement.__ge__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element.RingElement.__gt__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element.RingElement.__le__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element.RingElement.__lt__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element.RingElement.__mul__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.structure.element.RingElement.__rmul__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element.RingElement._div_	fix:signature	is inconsistent, stub parameter "other" should be positional or keyword (remove "/")
+sage.structure.element.RingElement._mul_	fix:signature	is inconsistent, stub parameter "other" should be positional or keyword (remove "/")
+sage.structure.element.RingElement.is_unit	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.element.RingElement.multiplicative_order	fix:add	is not present in stub
+sage.structure.element.Vector	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.element.Vector.__add__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.structure.element.Vector.__getitem__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.element.Vector.__iter__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.element.Vector.__len__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.element.Vector.__mul__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.structure.element.Vector.__rmul__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element.Vector.__setitem__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.element.Vector.__sub__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "object, /")
+sage.structure.element.Vector.__truediv__	fix:signature	is inconsistent, stub parameter "right" should be positional-only (add "/", e.g. "object, /")
+sage.structure.element.Vector.denominator	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.element.Vector.list	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.element.__pyx_capi__	allow:cython-capi	is not present in stub
+sage.structure.element.have_same_parent	fix:add	is not present in stub
+sage.structure.element_wrapper.DummyParent	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.element_wrapper.ElementWrapper	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.element_wrapper.ElementWrapper.__eq__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element_wrapper.ElementWrapper.__ne__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element_wrapper.ElementWrapper.__richcmp__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.element_wrapper.ElementWrapperCheckWrappedClass.__eq__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element_wrapper.ElementWrapperCheckWrappedClass.__ne__	fix:signature	is inconsistent, stub parameter "other" should be positional-only (add "/", e.g. "value, /")
+sage.structure.element_wrapper.ElementWrapperCheckWrappedClass.__richcmp__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.element_wrapper.ElementWrapperCheckWrappedClass.wrapped_class	allow:decorator-descriptor	variable differs from runtime type def () -> object
+sage.structure.factory.FactoryArgument	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.factory.FactoryCacheKey	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.factory.FactoryCacheKeyComponent	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.factory.FactoryExtraArgs	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.factory.FactoryPickleState	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.factory.FactoryVersion	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.factory.UniqueFactory	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.factory.factory_unpickles	fix:add	is not present in stub
+sage.structure.factory.i	fix:add	is not present in stub
+sage.structure.formal_sum.FormalSums	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.formal_sum.FormalSums.__classcall__	fix:signature	is inconsistent, stub is a classmethod but runtime is not
+sage.structure.formal_sum.FormalSums.__classcall__	fix:signature	is inconsistent, runtime is a staticmethod but stub is not
+sage.structure.formal_sum.FormalSums.__classcall__	fix:signature	is inconsistent, stub parameter "base_ring" has a default value but runtime parameter does not
+sage.structure.formal_sum.FormalSums.__classcall__	fix:signature	is inconsistent, stub does not have parameter "base_ring"
+sage.structure.global_options.GlobalOptions.__call__	fix:add	is not present in stub
+sage.structure.global_options.GlobalOptions.__name__	fix:add	is not present in stub
+sage.structure.global_options.OptionValue	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.list_clone_demo.IncreasingArray	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.list_clone_demo.IncreasingArrays	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.list_clone_demo.IncreasingArrays.Element	fix:add	is not present in stub
+sage.structure.list_clone_demo.IncreasingIntArray	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.list_clone_demo.IncreasingIntArrays	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.list_clone_demo.IncreasingIntArrays.Element	fix:add	is not present in stub
+sage.structure.list_clone_demo.IncreasingList	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.list_clone_demo.IncreasingLists	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.list_clone_demo.IncreasingLists.Element	fix:add	is not present in stub
+sage.structure.list_clone_demo.SortedList	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.list_clone_demo.SortedLists	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.list_clone_demo.SortedLists.Element	fix:add	is not present in stub
+sage.structure.list_clone.ClonableArray	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.list_clone.ClonableArray._richcmp_	fix:signature	is inconsistent, stub parameter "self" differs from runtime parameter "left"
+sage.structure.list_clone.ClonableArray._richcmp_	fix:signature	is inconsistent, stub parameter "other" differs from runtime parameter "right"
+sage.structure.list_clone.ClonableArray.count	fix:add	is not present in stub
+sage.structure.list_clone.ClonableArray.index	fix:add	is not present in stub
+sage.structure.list_clone.ClonableElement	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.list_clone.ClonableElement.__cinit__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.list_clone.ClonableElement.clone	fix:add	is not present in stub
+sage.structure.list_clone.ClonableElement.is_immutable	fix:add	is not present in stub
+sage.structure.list_clone.ClonableElement.is_mutable	fix:add	is not present in stub
+sage.structure.list_clone.ClonableIntArray	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.list_clone.ClonableIntArray.__cinit__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.list_clone.ClonableIntArray.__dealloc__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.list_clone.ClonableIntArray._richcmp_	fix:signature	is inconsistent, stub parameter "self" differs from runtime parameter "left"
+sage.structure.list_clone.ClonableIntArray._richcmp_	fix:signature	is inconsistent, stub parameter "other" differs from runtime parameter "right"
+sage.structure.list_clone.ClonableIntArray.index	fix:add	is not present in stub
+sage.structure.list_clone.ClonableIntArray.list	fix:add	is not present in stub
+sage.structure.list_clone._make_array_clone	fix:signature	is inconsistent, stub parameter "lst" differs from runtime parameter "list"
+sage.structure.list_clone_timings.IncreasingArraysPy	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.list_clone_timings.IncreasingArraysPy.Element	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.list_clone_timings.IncreasingArraysPy.Element	fix:add	is not present in stub
+sage.structure.mutability.Mutability	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.mutability.MutabilityState	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.parent_gens.localvars	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.parent.AlgebraPrintOption	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.parent.ElementConstructorInput	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.parent.EltPair	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.parent.EltPair.__richcmp__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.parent.MembershipInput	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.parent.Parent	fix:disjoint_base	is a disjoint base at runtime, but isn't marked with @disjoint_base in the stub
+sage.structure.parent.Parent.__mul__	fix:signature	is inconsistent, stub parameter "x" should be positional-only (add "/", e.g. "object, /")
+sage.structure.parent.Parent._abstract_element_class	fix:signature	is inconsistent, cannot reconcile @property on stub with runtime object
+sage.structure.parent.Parent._coerce_map_from_	fix:signature	is inconsistent, stub parameter "S" should be positional or keyword (remove "/")
+sage.structure.parent.Parent._convert_map_from_	fix:signature	is inconsistent, stub parameter "S" should be positional or keyword (remove "/")
+sage.structure.parent.Parent._convert_method_map	fix:signature	is inconsistent, stub parameter "source" differs from runtime parameter "S"
+sage.structure.parent.Parent._generic_coerce_map	fix:signature	is inconsistent, stub parameter "source" differs from runtime parameter "S"
+sage.structure.parent.Parent._generic_convert_map	fix:signature	is inconsistent, stub parameter "source" differs from runtime parameter "S"
+sage.structure.parent.Parent._get_action_	fix:signature	is inconsistent, stub parameter "S" should be positional or keyword (remove "/")
+sage.structure.parent.Parent._get_action_	fix:signature	is inconsistent, stub parameter "op" should be positional or keyword (remove "/")
+sage.structure.parent.Parent._get_action_	fix:signature	is inconsistent, stub parameter "self_on_left" should be positional or keyword (remove "/")
+sage.structure.parent.Parent.coerce_map_from	fix:signature	is inconsistent, stub parameter "source" differs from runtime parameter "S"
+sage.structure.parent.Parent.convert_map_from	fix:signature	is inconsistent, stub parameter "source" differs from runtime parameter "S"
+sage.structure.parent.Parent.element_class	allow:decorator-descriptor	variable differs from runtime type sage.misc.lazy_attribute.lazy_attribute[Any, Any]
+sage.structure.parent.Parent.has_coerce_map_from	fix:signature	is inconsistent, stub parameter "source" differs from runtime parameter "S"
+sage.structure.parent.Parent.register_coercion	fix:signature	is inconsistent, stub parameter "morphism" differs from runtime parameter "mor"
+sage.structure.parent.Parent.register_conversion	fix:signature	is inconsistent, stub parameter "morphism" differs from runtime parameter "mor"
+sage.structure.parent.ParentCallAtom	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.parent.ParentCallInput	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.parent.SetObjectInput	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.richcmp.__pyx_capi__	allow:cython-capi	is not present in stub
+sage.structure.richcmp.revop	fix:add	is not present in stub
+sage.structure.richcmp.rich_to_bool	fix:add	is not present in stub
+sage.structure.richcmp.rich_to_bool_sgn	fix:add	is not present in stub
+sage.structure.richcmp.richcmp_not_equal	fix:add	is not present in stub
+sage.structure.sage_object.__all__	fix:add	is not present in stub
+sage.structure.sage_object.SageCoercionAtom	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.sage_object.SageObject._latex_	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.sage_object.SageObject._repr_	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.sage_object.dumps	fix:signature	is inconsistent, runtime does not have **kwargs parameter "kwargs"
+sage.structure.sage_object.load	fix:signature	is inconsistent, stub parameter "compress" is not keyword-only
+sage.structure.sage_object.load	fix:signature	is inconsistent, stub does not have parameter "verbose"
+sage.structure.sage_object.save	fix:signature	is inconsistent, stub parameter "filename" has a default value but runtime parameter does not
+sage.structure.sage_object.unpickle_all	fix:signature	is inconsistent, stub parameter "d" differs from runtime parameter "target"
+sage.structure.sage_object.unpickle_all	fix:signature	is inconsistent, stub parameter "compress" differs from runtime parameter "debug"
+sage.structure.sage_object.unpickle_all	fix:signature	is inconsistent, runtime parameter "debug" has a default value of False, which is different from stub parameter default True
+sage.structure.sage_object.unpickle_all	fix:signature	is inconsistent, stub does not have parameter "run_test_suite"
+sage.structure.sequence.Sequence_generic.__getslice__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.sequence.Sequence_generic.__setslice__	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.sequence.Sequence_generic.sort	fix:signature	is inconsistent, runtime parameter "key" is not keyword-only
+sage.structure.sequence.Sequence_generic.sort	fix:signature	is inconsistent, runtime parameter "reverse" is not keyword-only
+sage.structure.set_factories_example.AllPairs	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.set_factories_example.PairsX_	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.set_factories_example.Pairs_Y	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.set_factories_example.SingletonPair	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.set_factories_example.XYPairsFactory	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.set_factories_example.XYPairsFactory.__call__	fix:signature	is inconsistent, stub does not have parameter "x"
+sage.structure.set_factories_example.XYPairsFactory.__call__	fix:signature	is inconsistent, stub does not have parameter "y"
+sage.structure.set_factories_example.XYPairsFactory.__call__	fix:signature	is inconsistent, stub does not have parameter "policy"
+sage.structure.set_factories_example.XYPairsFactory.__call__	fix:signature	is inconsistent, runtime does not have *args parameter "constraints"
+sage.structure.set_factories_example.XYPairsFactory.__call__	fix:signature	is inconsistent, runtime does not have **kwargs parameter "consdict"
+sage.structure.set_factories_example.XYPairsFactory._default_policy	fix:signature	is inconsistent, cannot reconcile @property on stub with runtime object
+sage.structure.set_factories_example.XYPairsFactory.add_constraints	fix:signature	is inconsistent, stub does not have parameter "args_opts"
+sage.structure.set_factories_example.XYPairsFactory.add_constraints	fix:signature	is inconsistent, runtime does not have *args parameter "args"
+sage.structure.set_factories_example.XYPairsFactory.add_constraints	fix:signature	is inconsistent, runtime does not have **kwargs parameter "opts"
+sage.structure.set_factories.BareFunctionPolicy	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.set_factories.ElementConstructorAttributes	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.set_factories.FacadeParentPolicy	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.set_factories.ParentWithSetFactory.check_element	allow:decorator-descriptor	is not a function
+sage.structure.set_factories.SelfParentPolicy	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.set_factories.SelfParentPolicy.__init__	fix:signature	is inconsistent, stub parameter "element_class" differs from runtime parameter "Element"
+sage.structure.set_factories.SetFactory	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.set_factories.SetFactory.__call__	allow:decorator-descriptor	is not a function
+sage.structure.set_factories.SetFactory.add_constraints	allow:decorator-descriptor	is not a function
+sage.structure.set_factories.SetFactoryConstraints	fix:remove-or-lazy-import	is not present at runtime
+sage.structure.set_factories.SetFactoryPolicy	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.set_factories.SetFactoryPolicy.element_constructor_attributes	allow:decorator-descriptor	is not a function
+sage.structure.set_factories.SetFactoryPolicy.self_element_constructor_attributes	fix:signature	is inconsistent, stub parameter "element_class" differs from runtime parameter "Element"
+sage.structure.set_factories.TopMostParentPolicy	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.set_factories.TopMostParentPolicy.__init__	fix:signature	is inconsistent, stub parameter "element_class" differs from runtime parameter "Element"
+sage.structure.unique_representation.CachedRepresentation	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.unique_representation.UniqueRepresentation	fix:metaclass	is inconsistent, metaclass differs
+sage.structure.unique_representation.WithPicklingByInitArgs	fix:metaclass	is inconsistent, metaclass differs
