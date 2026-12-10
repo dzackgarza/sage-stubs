@@ -15,7 +15,7 @@ PEP 561 .pyi sidecar for the pinned Sage develop; source root `sage-src/src/sage
 - Prerequisites: None. Finish those contracts before dependent work. Inspect both source and actual consumers; do not order a feature solely by import edges in existing stubs.
 - Ownership: literal module paths in tasks.md are exclusive. If a prerequisite signature creates a genuine mutual type dependency, reconcile both owners before completion; no temporary generic fallback or unrelated edits.
 - Source-grounded method ownership: CATEGORY_TYPES.md and AGENTS.md apply to every module. Source coverage and direct public API parity include existing files.
-- Checks: each task meets the Acceptance section of tasks.md. During editing use `just check-file FILE` and `just test-file FILE`; reconciliation with the running Sage runs in the independent CI job, outside the task loop (constitution IV 1.1.0); basedpyright contracts run through `just test-ci contracts-pyright`. The full-tree comparison runs once per group attempt, never after single edits. Existing unrelated errors must not be hidden or treated as passing.
+- Checks: each task meets the Acceptance section of tasks.md. During editing use `just check-file FILE` and `just test-file FILE`; reconciliation with the running Sage runs in the independent CI job, outside the task loop (constitution IV 1.1.0); `just test-file` runs both mypy and basedpyright on a contract file (T000c). The full-tree comparison runs once per group attempt, never after single edits. Existing unrelated errors must not be hidden or treated as passing.
 
 ## Project Structure
 

@@ -77,7 +77,7 @@ No ledger, no rebased baseline, no waiver. One rule, "no new error", evaluated p
 
 ## Module acceptance (static)
 
-Constitution IV, as amended on 2026-12-10 (1.1.0, commit 1c337a6) by owner decision, takes reconciliation with the running Sage out of the task loop. A module task is accepted by reading the pinned source and by type checking: `just check-file` on the stub, the commit and push hooks (each touched stub passes ruff and `check_stubs.py`, and has no more strict mypy errors than at 8e19151), and the group's contract files in mypy and basedpyright (`just test-file`). The planner's `design/stubtest-dispositions.tsv` (measured at 11.0.beta5) is input that tells the implementer where source and stub are already known to disagree; it is not an acceptance gate. Group acceptance is the full-tree comparison plus the group's static contract files.
+Constitution IV, as amended on 2026-12-10 (1.1.0, commit 1c337a6) by owner decision, takes reconciliation with the running Sage out of the task loop. A module task is accepted by reading the pinned source, `just check-file` on the stub (syntax and undefined names), the commit and push hooks (each touched stub passes ruff and `check_stubs.py`, and has no more strict mypy errors than at 8e19151), and the group's contract files in mypy and basedpyright (`just test-file`). The planner's `design/stubtest-dispositions.tsv` (measured at 11.0.beta5) is input that tells the implementer where source and stub are already known to disagree; it is not an acceptance gate. Group acceptance is the full-tree comparison plus the group's static contract files.
 
 ## Reconciliation with the running Sage (independent of the task loop)
 
