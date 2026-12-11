@@ -1,0 +1,4633 @@
+{
+  "_stage": "computed",
+  "projectId": "dzackgarza-sage-stubs",
+  "project": {
+    "id": "dzackgarza-sage-stubs",
+    "title": "Sage type-sidecar implementation architecture",
+    "metadata": {
+      "description": "Current source-derived architecture. Responsibilities, evidence, entrypoints, state, and source coverage are documented in ../../ARCHITECTURE.md."
+    }
+  },
+  "specification": {
+    "tags": {
+      "build": {
+        "color": "tomato"
+      },
+      "external": {
+        "color": "grass"
+      },
+      "generated": {
+        "color": "blue"
+      },
+      "owned": {
+        "color": "ruby"
+      },
+      "test": {
+        "color": "orange"
+      },
+      "upstream": {
+        "color": "indigo"
+      }
+    },
+    "elements": {
+      "repository": {
+        "style": {}
+      },
+      "library": {
+        "style": {}
+      },
+      "subsystem": {
+        "style": {}
+      }
+    },
+    "relationships": {},
+    "deployments": {},
+    "metadataKeys": [
+      "evidence",
+      "sourcePaths",
+      "sourceRevision"
+    ],
+    "customColors": {}
+  },
+  "elements": {
+    "project": {
+      "metadata": {
+        "sourceRevision": "824503f67031d041a369400f5035b6127c27b608"
+      },
+      "style": {},
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Sage and cypari2 type sidecars with source extraction, refinement and contract validation tooling."
+      },
+      "title": "sage-stubs",
+      "kind": "repository",
+      "id": "project"
+    },
+    "source": {
+      "metadata": {
+        "sourceRevision": "9860d3b46694f9a9cda1ea750fb36b9f9bcde89e"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage/tree/9860d3b46694f9a9cda1ea750fb36b9f9bcde89e"
+        }
+      ],
+      "tags": [
+        "external",
+        "upstream"
+      ],
+      "description": {
+        "txt": "Source input at sage-src commit 9860d3b46694f9a9cda1ea750fb36b9f9bcde89e; not vendored files in this tree."
+      },
+      "title": "Pinned Sage source gitlink",
+      "kind": "library",
+      "id": "source"
+    },
+    "checkers": {
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "description": {
+        "txt": "Mypy, basedpyright, Ruff and Semgrep consume declaration sources and contract snippets."
+      },
+      "title": "Static analyzers",
+      "kind": "library",
+      "id": "checkers"
+    },
+    "runtime": {
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "description": {
+        "txt": "Executes explicit Sage witnesses and supplies runtime objects; stubs provide types only."
+      },
+      "title": "Prepared Sage and cypari2 runtime",
+      "kind": "library",
+      "id": "runtime"
+    },
+    "project.exports": {
+      "metadata": {
+        "sourcePaths": [
+          "sage-stubs/all.pyi",
+          "sage-stubs/all_cmdline.pyi",
+          "sage-stubs/env.pyi",
+          "sage-stubs/version.pyi",
+          "sage-stubs/py.typed"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/all.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Root all/all_cmdline/env/version declarations and PEP 561 package markers."
+      },
+      "title": "Public exports and package markers",
+      "kind": "subsystem",
+      "id": "project.exports"
+    },
+    "project.declarations": {
+      "style": {},
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Static interfaces partitioned by semantic domain; no mathematical runtime implementation."
+      },
+      "title": "Sage declaration ecosystem",
+      "kind": "library",
+      "id": "project.declarations"
+    },
+    "project.pari": {
+      "metadata": {
+        "sourcePaths": "cypari2-stubs/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/cypari2-stubs/gen.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Gen, Pari, conversion protocols and PariError declarations."
+      },
+      "title": "cypari2 type sidecar",
+      "kind": "library",
+      "id": "project.pari"
+    },
+    "project.generation": {
+      "metadata": {
+        "sourcePaths": [
+          "scripts/populate_all_stubs.py",
+          "scripts/stubgen_python.py",
+          "scripts/stubgen_cython.py",
+          "scripts/stubgen_common.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/scripts/populate_all_stubs.py"
+        }
+      ],
+      "tags": [
+        "owned",
+        "build"
+      ],
+      "description": {
+        "txt": "Read pinned Python/Cython source, render missing stub surfaces and initialize packages."
+      },
+      "title": "Source extraction and population",
+      "kind": "subsystem",
+      "id": "project.generation"
+    },
+    "project.refinement": {
+      "metadata": {
+        "sourcePaths": [
+          "scripts/refine_*.py",
+          "scripts/repair_*.py",
+          "scripts/verify_residual_semantics.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/scripts/refine_category_kernel.py"
+        }
+      ],
+      "tags": [
+        "owned",
+        "build"
+      ],
+      "description": {
+        "txt": "Explicit AST transformations for category, ring and free-module kernels; retain empty repair placeholders."
+      },
+      "title": "Typed-kernel refinement tools",
+      "kind": "subsystem",
+      "id": "project.refinement"
+    },
+    "project.guards": {
+      "metadata": {
+        "sourcePaths": [
+          "scripts/check_*.py",
+          "scripts/audit_stub_quality.py",
+          ".semgrep/",
+          "tests/"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/scripts/check_stubs.py"
+        }
+      ],
+      "tags": [
+        "owned",
+        "test"
+      ],
+      "description": {
+        "txt": "AST quality/shape checks, Git/config guardrails, negative libgap probe and JSON/SARIF production."
+      },
+      "title": "Stub and repository contract checks",
+      "kind": "subsystem",
+      "id": "project.guards"
+    },
+    "project.coverage": {
+      "metadata": {
+        "sourcePaths": "scripts/stub_coverage.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/scripts/stub_coverage.py"
+        }
+      ],
+      "tags": [
+        "owned",
+        "test"
+      ],
+      "description": {
+        "txt": "Compare source module keys with sidecars, apply configured exemptions and report missing/orphan counts."
+      },
+      "title": "Pinned-source coverage checker",
+      "kind": "subsystem",
+      "id": "project.coverage"
+    },
+    "project.contracts": {
+      "metadata": {
+        "sourcePaths": [
+          "typing-tests/",
+          "typing_tests/"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/typing-tests/element_ownership.py"
+        }
+      ],
+      "tags": [
+        "owned",
+        "test"
+      ],
+      "description": {
+        "txt": "Consumer snippets and Sage witnesses for category/ring/module/matrix/ownership and libgap behavior."
+      },
+      "title": "Static and runtime typing contracts",
+      "kind": "subsystem",
+      "id": "project.contracts"
+    },
+    "project.automation": {
+      "metadata": {
+        "sourcePaths": [
+          ".github/",
+          ".githooks/",
+          ".gitmodules",
+          ".phase-trigger",
+          ".phase-trigger-2"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/.github/workflows/stub-quality.yml"
+        }
+      ],
+      "tags": [
+        "owned",
+        "build"
+      ],
+      "description": {
+        "txt": "Staged/outgoing-tree checks, whole-tree gates, extraction/refinement jobs and explicit branch landing/export jobs."
+      },
+      "title": "Git hooks and CI workflows",
+      "kind": "subsystem",
+      "id": "project.automation"
+    },
+    "project.packaging": {
+      "metadata": {
+        "sourcePaths": [
+          "pyproject.toml",
+          "pyrightconfig.json",
+          "uv.lock",
+          "justfile",
+          ".gitignore"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/pyproject.toml"
+        }
+      ],
+      "tags": [
+        "owned",
+        "build"
+      ],
+      "description": {
+        "txt": "Setuptools sidecar package selection, mypy/Pyright/Ruff options and just recipes."
+      },
+      "title": "Distribution and checker configuration",
+      "kind": "subsystem",
+      "id": "project.packaging"
+    },
+    "project.workflow": {
+      "metadata": {
+        "sourcePaths": [
+          ".specify/",
+          "scripts/stub_queue.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/scripts/stub_queue.py"
+        }
+      ],
+      "tags": [
+        "owned",
+        "build"
+      ],
+      "description": {
+        "txt": "SpecKit path/template/section helpers and source task-queue reader; records are not implementation evidence."
+      },
+      "title": "Development workflow helpers",
+      "kind": "subsystem",
+      "id": "project.workflow"
+    },
+    "project.declarations.foundation": {
+      "style": {},
+      "description": {
+        "txt": "Object and category foundations declaration families."
+      },
+      "title": "Object and category foundations",
+      "kind": "subsystem",
+      "id": "project.declarations.foundation"
+    },
+    "project.declarations.algebra": {
+      "style": {},
+      "description": {
+        "txt": "Algebra and linear structures declaration families."
+      },
+      "title": "Algebra and linear structures",
+      "kind": "subsystem",
+      "id": "project.declarations.algebra"
+    },
+    "project.declarations.geometry": {
+      "style": {},
+      "description": {
+        "txt": "Geometry and topology declaration families."
+      },
+      "title": "Geometry and topology",
+      "kind": "subsystem",
+      "id": "project.declarations.geometry"
+    },
+    "project.declarations.discrete": {
+      "style": {},
+      "description": {
+        "txt": "Discrete mathematics declaration families."
+      },
+      "title": "Discrete mathematics",
+      "kind": "subsystem",
+      "id": "project.declarations.discrete"
+    },
+    "project.declarations.analysis": {
+      "style": {},
+      "description": {
+        "txt": "Analysis, dynamics and arithmetic declaration families."
+      },
+      "title": "Analysis, dynamics and arithmetic",
+      "kind": "subsystem",
+      "id": "project.declarations.analysis"
+    },
+    "project.declarations.integration": {
+      "style": {},
+      "description": {
+        "txt": "Runtime and external integration declaration families."
+      },
+      "title": "Runtime and external integration",
+      "kind": "subsystem",
+      "id": "project.declarations.integration"
+    },
+    "project.declarations.foundation.structure": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/structure/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/structure/parent.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "SageObject, Parent/Element ownership, coercion, unique representation, conversion and factorization."
+      },
+      "title": "Object, parent and element contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.foundation.structure"
+    },
+    "project.declarations.foundation.categories": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/categories/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/categories/category.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Categories, axioms, functors, actions, homsets/maps/morphisms and provider method containers."
+      },
+      "title": "Category and morphism contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.foundation.categories"
+    },
+    "project.declarations.foundation.sets": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/sets/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/sets/set.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Set parents, subsets, families, enumerated/disjoint/image/condition sets."
+      },
+      "title": "Set and enumeration contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.foundation.sets"
+    },
+    "project.declarations.foundation.arith": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/arith/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/arith/all.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Integer/rational arithmetic functions, ranges and arithmetic support."
+      },
+      "title": "Arithmetic function contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.foundation.arith"
+    },
+    "project.declarations.foundation.misc": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/misc/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/misc/abstract_method.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Caching, lazy import, decorators, serialization, inspection and utility APIs."
+      },
+      "title": "Common runtime contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.foundation.misc"
+    },
+    "project.declarations.foundation.data_structures": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/data_structures/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/data_structures/binary_search.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Graphs of dependencies, bitsets, heaps, mutable data and combinatorial containers."
+      },
+      "title": "Data structure contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.foundation.data_structures"
+    },
+    "project.declarations.algebra.rings": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/rings/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/rings/ring.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Integer/rational/real/complex scalars, polynomial/series, finite/local/number/function fields, ideals and ring morphisms."
+      },
+      "title": "Ring and field contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.algebra.rings"
+    },
+    "project.declarations.algebra.modules": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/modules/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/modules/free_module.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Free modules, vector elements, modules with basis and subquotient/morphism APIs."
+      },
+      "title": "Module and vector contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.algebra.modules"
+    },
+    "project.declarations.algebra.matrix": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/matrix/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/matrix/matrix_space.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Constructor dispatch, scalar-aware matrix parents, dense/sparse/specialized matrices and algorithms."
+      },
+      "title": "Matrix and matrix-space contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.algebra.matrix"
+    },
+    "project.declarations.algebra.algebras": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/algebras/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/algebras/affine_nil_temperley_lieb.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Associative, Lie, enveloping, Clifford, Hopf and related algebra element/parent interfaces."
+      },
+      "title": "Algebra contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.algebra.algebras"
+    },
+    "project.declarations.algebra.groups": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/groups/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/groups/abelian_gps/abelian_aut.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Permutation/matrix/abelian/free/braid and finitely presented groups and morphisms."
+      },
+      "title": "Group contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.algebra.groups"
+    },
+    "project.declarations.algebra.monoids": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/monoids/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/monoids/automatic_semigroup.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Free, string and indexed monoid parents/elements."
+      },
+      "title": "Monoid contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.algebra.monoids"
+    },
+    "project.declarations.algebra.quivers": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/quivers/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/quivers/algebra.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Path algebras, quiver representations and morphisms."
+      },
+      "title": "Quiver and representation contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.algebra.quivers"
+    },
+    "project.declarations.algebra.tensor": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/tensor/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/tensor/modules/alternating_contr_tensor.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Tensor modules, free-module tensors, alternating forms and basis/component APIs."
+      },
+      "title": "Tensor-module contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.algebra.tensor"
+    },
+    "project.declarations.geometry.schemes": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/schemes/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/schemes/affine/affine_homset.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Generic schemes/maps, affine/projective/toric varieties and elliptic/hyperelliptic/plane curves."
+      },
+      "title": "Scheme and curve contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.geometry.schemes"
+    },
+    "project.declarations.geometry.geometry": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/geometry/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/geometry/polyhedron/parent.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Polyhedra/cones/fans, triangulations, lattice polytopes, hyperplane arrangements and backend interfaces."
+      },
+      "title": "Geometric and polyhedral contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.geometry.geometry"
+    },
+    "project.declarations.geometry.manifolds": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/manifolds/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/manifolds/calculus_method.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Topological/differentiable manifolds, charts/maps, vector/tensor fields, metrics and submanifolds."
+      },
+      "title": "Manifold contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.geometry.manifolds"
+    },
+    "project.declarations.geometry.topology": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/topology/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/topology/cell_complex.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Simplicial/cubical/delta complexes and related topological constructions."
+      },
+      "title": "Topological-space contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.geometry.topology"
+    },
+    "project.declarations.geometry.homology": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/homology/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/homology/algebraic_topological_model.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Chain complexes/maps, homology groups and algebraic topological models."
+      },
+      "title": "Homological algebra contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.geometry.homology"
+    },
+    "project.declarations.geometry.knots": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/knots/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/knots/free_knotinfo_monoid.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Knots, links and diagram/table interfaces."
+      },
+      "title": "Knot and link contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.geometry.knots"
+    },
+    "project.declarations.discrete.combinat": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/combinat/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/combinat/SJT.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Partitions/tableaux, words, crystals, root systems, posets, designs, species and combinatorial algebras."
+      },
+      "title": "Combinatorial object contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.discrete.combinat"
+    },
+    "project.declarations.discrete.graphs": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/graphs/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/graphs/graph.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Graph/digraph objects, generators, graph algorithms and backend adapters."
+      },
+      "title": "Graph contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.discrete.graphs"
+    },
+    "project.declarations.discrete.matroids": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/matroids/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/matroids/basis_exchange_matroid.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Abstract, linear, graphic, circuit and specialized matroids with construction APIs."
+      },
+      "title": "Matroid contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.discrete.matroids"
+    },
+    "project.declarations.discrete.sandpiles": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/sandpiles/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/sandpiles/examples.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Sandpile graph, configuration and divisor interfaces."
+      },
+      "title": "Sandpile contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.discrete.sandpiles"
+    },
+    "project.declarations.discrete.game_theory": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/game_theory/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/game_theory/catalog.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Normal-form/cooperative games and related solver interfaces."
+      },
+      "title": "Game-theory contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.discrete.game_theory"
+    },
+    "project.declarations.discrete.games": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/games/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/games/hexad.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Named game/puzzle data structures and operations."
+      },
+      "title": "Game model contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.discrete.games"
+    },
+    "project.declarations.discrete.logic": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/logic/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/logic/booleval.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Boolean formulas, symbolic logic and truth-table interfaces."
+      },
+      "title": "Logical formula contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.discrete.logic"
+    },
+    "project.declarations.discrete.coding": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/coding/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/coding/abstract_code.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Code/encoder/decoder families, channels and algebraic/combinatorial coding APIs."
+      },
+      "title": "Coding-theory contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.discrete.coding"
+    },
+    "project.declarations.discrete.crypto": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/crypto/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/crypto/block_cipher/des.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Classical/public-key/stream/block cryptosystem and supporting algebra interfaces."
+      },
+      "title": "Cryptographic object contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.discrete.crypto"
+    },
+    "project.declarations.discrete.sat": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/sat/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/sat/boolean_polynomials.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Boolean polynomial conversion and solver backend APIs."
+      },
+      "title": "SAT solver contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.discrete.sat"
+    },
+    "project.declarations.analysis.symbolic": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/symbolic/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/symbolic/expression.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Symbolic ring, expressions, assumptions, functions and callable symbolic values."
+      },
+      "title": "Symbolic expression contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.analysis.symbolic"
+    },
+    "project.declarations.analysis.functions": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/functions/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/functions/airy.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Elementary, special, orthogonal-polynomial and distributional function interfaces."
+      },
+      "title": "Special-function contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.analysis.functions"
+    },
+    "project.declarations.analysis.calculus": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/calculus/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/calculus/calculus.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Symbolic variables, differentiation/integration, transforms and functional calculus helpers."
+      },
+      "title": "Calculus contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.analysis.calculus"
+    },
+    "project.declarations.analysis.numerical": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/numerical/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/numerical/backends/cvxopt_backend.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Optimization, linear/mixed-integer programming, ODEs and numerical backend interfaces."
+      },
+      "title": "Numerical computation contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.analysis.numerical"
+    },
+    "project.declarations.analysis.stats": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/stats/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/stats/basic_stats.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Statistical functions, distributions and time-series interfaces."
+      },
+      "title": "Statistics contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.analysis.stats"
+    },
+    "project.declarations.analysis.probability": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/probability/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/probability/probability_distribution.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Probability spaces and random-variable interfaces."
+      },
+      "title": "Probability-space contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.analysis.probability"
+    },
+    "project.declarations.analysis.dynamics": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/dynamics/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/dynamics/arithmetic_dynamics/affine_ds.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Arithmetic, symbolic, complex, cellular and interval dynamical systems."
+      },
+      "title": "Dynamical-system contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.analysis.dynamics"
+    },
+    "project.declarations.analysis.modular": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/modular/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/modular/abvar/abvar.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Modular forms/symbols/abelian varieties, congruence subgroups, modular and Dirichlet data."
+      },
+      "title": "Modular arithmetic geometry contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.analysis.modular"
+    },
+    "project.declarations.analysis.quadratic_forms": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/quadratic_forms/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/quadratic_forms/binary_qf.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Quadratic/binary forms, genera, lattices and related arithmetic operations."
+      },
+      "title": "Quadratic-form contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.analysis.quadratic_forms"
+    },
+    "project.declarations.analysis.lfunctions": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/lfunctions/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/lfunctions/dokchitser.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "L-series constructors and PARI/Dokchitser/Sympow-style backend facades."
+      },
+      "title": "L-function contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.analysis.lfunctions"
+    },
+    "project.declarations.integration.libs": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/libs/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/libs/gap/libgap.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Typed surfaces for GAP/PARI/FLINT/GMP/NTL/Singular and other native libraries."
+      },
+      "title": "Native library contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.libs"
+    },
+    "project.declarations.integration.interfaces": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/interfaces/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/interfaces/axiom.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Expect/process-backed CAS interfaces and object wrappers."
+      },
+      "title": "External system contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.interfaces"
+    },
+    "project.declarations.integration.features": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/features/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/features/bitness.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Executable/library/package feature checks and optional dependency declarations."
+      },
+      "title": "Feature availability contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.features"
+    },
+    "project.declarations.integration.cpython": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/cpython/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/cpython/atexit.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Python interpreter/runtime interoperability helpers."
+      },
+      "title": "CPython support contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.cpython"
+    },
+    "project.declarations.integration.ext": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/ext/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/ext/fast_callable.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Low-level Sage extension, memory and fast-evaluation APIs."
+      },
+      "title": "Extension support contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.ext"
+    },
+    "project.declarations.integration.databases": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/databases/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/databases/conway.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Mathematical table/database readers and resource interfaces."
+      },
+      "title": "Database access contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.databases"
+    },
+    "project.declarations.integration.ext_data": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/ext_data/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/ext_data/nbconvert/postprocess.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Declaration/package support alongside external mathematical resources."
+      },
+      "title": "Packaged external-data contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.ext_data"
+    },
+    "project.declarations.integration.parallel": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/parallel/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/parallel/decorate.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Fork/decorator/map-style parallel execution interfaces."
+      },
+      "title": "Parallel execution contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.parallel"
+    },
+    "project.declarations.integration.repl": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/repl/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/repl/preparse.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Preparser, load/attach, interpreter, rich output and notebook integration."
+      },
+      "title": "Interactive frontend contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.repl"
+    },
+    "project.declarations.integration.cli": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/cli/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/cli/__main__.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Command-line application/configuration interfaces."
+      },
+      "title": "Command frontend contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.cli"
+    },
+    "project.declarations.integration.doctest": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/doctest/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/doctest/__main__.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Sage test source/parser/runner/control/reporting interfaces."
+      },
+      "title": "Doctest infrastructure contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.doctest"
+    },
+    "project.declarations.integration.tests": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/tests/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/tests/article_heuberger_krenn_kropf_fsm-in-sage.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Declarations mirroring Sage test support modules, not this repository contract runners."
+      },
+      "title": "Sage test-module declarations",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.tests"
+    },
+    "project.declarations.integration.plot": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/plot/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/plot/animate.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "2D/3D graphics, primitives, plotting functions and output interfaces."
+      },
+      "title": "Plotting contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.plot"
+    },
+    "project.declarations.integration.interacts": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/interacts/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/interacts/algebra.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Interactive demonstrations and widget-oriented function interfaces."
+      },
+      "title": "Interactive widget contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.interacts"
+    },
+    "project.declarations.integration.typeset": {
+      "metadata": {
+        "sourcePaths": "sage-stubs/typeset/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/typeset/ascii_art.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "ASCII/unicode art, character art and symbol interfaces."
+      },
+      "title": "Typesetting contracts",
+      "kind": "subsystem",
+      "id": "project.declarations.integration.typeset"
+    }
+  },
+  "relations": {
+    "govo6e": {
+      "metadata": {
+        "evidence": "sage-stubs/all.pyi"
+      },
+      "source": {
+        "model": "project.exports"
+      },
+      "target": {
+        "model": "project.declarations.foundation.structure"
+      },
+      "id": "govo6e",
+      "title": "Re-export object/parent APIs"
+    },
+    "191pr5q": {
+      "metadata": {
+        "evidence": "structure/parent.pyi"
+      },
+      "source": {
+        "model": "project.declarations.foundation.structure"
+      },
+      "target": {
+        "model": "project.declarations.foundation.categories"
+      },
+      "id": "191pr5q",
+      "title": "Refer to Category, Homset, Map and Morphism"
+    },
+    "p8as7x": {
+      "metadata": {
+        "evidence": "categories/category.pyi; categories/homset.pyi"
+      },
+      "source": {
+        "model": "project.declarations.foundation.categories"
+      },
+      "target": {
+        "model": "project.declarations.foundation.structure"
+      },
+      "id": "p8as7x",
+      "title": "Refer to Parent, Element and SageObject contracts"
+    },
+    "1ua5gf2": {
+      "metadata": {
+        "evidence": "rings/ring.pyi; rings/integer.pyi"
+      },
+      "source": {
+        "model": "project.declarations.algebra.rings"
+      },
+      "target": {
+        "model": "project.declarations.foundation.structure"
+      },
+      "id": "1ua5gf2",
+      "title": "Declare ring/element ownership and coercion"
+    },
+    "nutm3c": {
+      "metadata": {
+        "evidence": "modules/free_module.pyi; modules/free_module_element.pyi"
+      },
+      "source": {
+        "model": "project.declarations.algebra.modules"
+      },
+      "target": {
+        "model": "project.declarations.algebra.rings"
+      },
+      "id": "nutm3c",
+      "title": "Parameterize scalar rings and elements"
+    },
+    "le16bn": {
+      "metadata": {
+        "evidence": "matrix/args.pyi"
+      },
+      "source": {
+        "model": "project.declarations.algebra.matrix"
+      },
+      "target": {
+        "model": "project.declarations.algebra.modules"
+      },
+      "id": "le16bn",
+      "title": "Refer to vector/module contracts"
+    },
+    "egcz77": {
+      "metadata": {
+        "evidence": "matrix/matrix_space.pyi; matrix/args.pyi"
+      },
+      "source": {
+        "model": "project.declarations.algebra.matrix"
+      },
+      "target": {
+        "model": "project.declarations.algebra.rings"
+      },
+      "id": "egcz77",
+      "title": "Parameterize matrix entry and ring types"
+    },
+    "l9csjf": {
+      "metadata": {
+        "evidence": "sage-stubs/libs/pari.pyi"
+      },
+      "source": {
+        "model": "project.declarations.integration.libs"
+      },
+      "target": {
+        "model": "project.pari"
+      },
+      "id": "l9csjf",
+      "title": "Refer to PARI Gen and instance interfaces"
+    },
+    "fdmvd7": {
+      "metadata": {
+        "evidence": "populate_all_stubs.py:SOURCE_ROOT; stubgen_common.py:in_scope"
+      },
+      "source": {
+        "model": "project.generation"
+      },
+      "target": {
+        "model": "source"
+      },
+      "id": "fdmvd7",
+      "title": "Read in-scope .py and .pyx module source"
+    },
+    "5kzfen": {
+      "metadata": {
+        "evidence": "populate_all_stubs.py:main/ensure_package"
+      },
+      "source": {
+        "model": "project.generation"
+      },
+      "target": {
+        "model": "project.declarations"
+      },
+      "id": "5kzfen",
+      "title": "Write missing .pyi files and package initializers"
+    },
+    "mder2i": {
+      "metadata": {
+        "evidence": "refine_category_kernel.py:source_class_bases; refine_free_module_kernel.py:pinned_source"
+      },
+      "source": {
+        "model": "project.refinement"
+      },
+      "target": {
+        "model": "source"
+      },
+      "id": "mder2i",
+      "title": "Check pinned source bases before selected refinements"
+    },
+    "1k1nuxn": {
+      "metadata": {
+        "evidence": "refine_category_kernel.py; refine_category_kernel_v2.py; refine_category_variance.py"
+      },
+      "source": {
+        "model": "project.refinement"
+      },
+      "target": {
+        "model": "project.declarations.foundation"
+      },
+      "id": "1k1nuxn",
+      "title": "Rewrite category/parent/morphism typed kernels"
+    },
+    "1b7brd9": {
+      "metadata": {
+        "evidence": "refine_ring_kernel.py; refine_free_module_kernel.py"
+      },
+      "source": {
+        "model": "project.refinement"
+      },
+      "target": {
+        "model": "project.declarations.algebra"
+      },
+      "id": "1b7brd9",
+      "title": "Rewrite ring and free-module typed kernels"
+    },
+    "1kseebq": {
+      "metadata": {
+        "evidence": "stub_coverage.py:enumerate_sources"
+      },
+      "source": {
+        "model": "project.coverage"
+      },
+      "target": {
+        "model": "source"
+      },
+      "id": "1kseebq",
+      "title": "Enumerate scoped source module keys"
+    },
+    "rxnjcs": {
+      "metadata": {
+        "evidence": "stub_coverage.py:enumerate_stubs/summarise"
+      },
+      "source": {
+        "model": "project.coverage"
+      },
+      "target": {
+        "model": "project.declarations"
+      },
+      "id": "rxnjcs",
+      "title": "Compare sidecar keys and identify missing/orphans"
+    },
+    "ja5dlx": {
+      "metadata": {
+        "evidence": "check_stubs.py; check_category_kernel.py; audit_stub_quality.py"
+      },
+      "source": {
+        "model": "project.guards"
+      },
+      "target": {
+        "model": "project.declarations"
+      },
+      "id": "ja5dlx",
+      "title": "Inspect AST declarations and kernel signatures"
+    },
+    "18wkyhe": {
+      "metadata": {
+        "evidence": "justfile:test-ci contracts-mypy/contracts-pyright"
+      },
+      "source": {
+        "model": "project.contracts"
+      },
+      "target": {
+        "model": "checkers"
+      },
+      "id": "18wkyhe",
+      "title": "Assert consumer typing behavior"
+    },
+    "19641u5": {
+      "metadata": {
+        "evidence": "justfile:test-file"
+      },
+      "source": {
+        "model": "project.contracts"
+      },
+      "target": {
+        "model": "runtime"
+      },
+      "id": "19641u5",
+      "title": "Execute explicit .sage witnesses"
+    },
+    "6zcapt": {
+      "metadata": {
+        "evidence": ".githooks/pre-commit; justfile:_staged-stubs/_outgoing-contracts"
+      },
+      "source": {
+        "model": "project.automation"
+      },
+      "target": {
+        "model": "project.guards"
+      },
+      "id": "6zcapt",
+      "title": "Run staged/outgoing and CI checks"
+    },
+    "1x8bgr4": {
+      "metadata": {
+        "evidence": ".github/workflows/populate-stubs.yml"
+      },
+      "source": {
+        "model": "project.automation"
+      },
+      "target": {
+        "model": "project.generation"
+      },
+      "id": "1x8bgr4",
+      "title": "Populate missing stubs in configured workflow"
+    },
+    "rbmoc0": {
+      "metadata": {
+        "evidence": ".github/workflows/apply-category-kernel.yml; apply-ring-kernel.yml"
+      },
+      "source": {
+        "model": "project.automation"
+      },
+      "target": {
+        "model": "project.refinement"
+      },
+      "id": "rbmoc0",
+      "title": "Apply selected typed-kernel transforms"
+    },
+    "1idfll5": {
+      "metadata": {
+        "evidence": "pyproject.toml; pyrightconfig.json; justfile:test-ci"
+      },
+      "source": {
+        "model": "project.packaging"
+      },
+      "target": {
+        "model": "checkers"
+      },
+      "id": "1idfll5",
+      "title": "Configure strict analysis and import staging"
+    }
+  },
+  "globals": {
+    "predicates": {},
+    "dynamicPredicates": {},
+    "styles": {}
+  },
+  "views": {
+    "index": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Declaration sidecars and production tools",
+      "id": "index",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1loizya",
+          "parent": null,
+          "source": "project",
+          "target": "source",
+          "label": "[...]",
+          "relations": [
+            "fdmvd7",
+            "mder2i",
+            "1kseebq"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "15mdggt",
+          "parent": null,
+          "source": "project",
+          "target": "checkers",
+          "label": "[...]",
+          "relations": [
+            "18wkyhe",
+            "1idfll5"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1d5ejj7",
+          "parent": null,
+          "source": "project",
+          "target": "runtime",
+          "label": "Execute explicit .sage witnesses",
+          "relations": [
+            "19641u5"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1loizya",
+            "15mdggt",
+            "1d5ejj7"
+          ],
+          "title": "sage-stubs",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Sage and cypari2 type sidecars with source extraction, refinement and contract validation tooling."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourceRevision": "824503f67031d041a369400f5035b6127c27b608"
+          },
+          "kind": "repository"
+        },
+        {
+          "id": "source",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1loizya"
+          ],
+          "outEdges": [],
+          "title": "Pinned Sage source gitlink",
+          "modelRef": "source",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Source input at sage-src commit 9860d3b46694f9a9cda1ea750fb36b9f9bcde89e; not vendored files in this tree."
+          },
+          "tags": [
+            "external",
+            "upstream"
+          ],
+          "metadata": {
+            "sourceRevision": "9860d3b46694f9a9cda1ea750fb36b9f9bcde89e"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage/tree/9860d3b46694f9a9cda1ea750fb36b9f9bcde89e"
+            }
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "checkers",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "15mdggt"
+          ],
+          "outEdges": [],
+          "title": "Static analyzers",
+          "modelRef": "checkers",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Mypy, basedpyright, Ruff and Semgrep consume declaration sources and contract snippets."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "runtime",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1d5ejj7"
+          ],
+          "outEdges": [],
+          "title": "Prepared Sage and cypari2 runtime",
+          "modelRef": "runtime",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Executes explicit Sage witnesses and supplies runtime objects; stubs provide types only."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        }
+      ],
+      "hash": "GPVld8fWn2riFe8XwtabOjXJOPgiZqoFwt-xM87ZVME"
+    },
+    "foundations": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Type ownership foundations and linear algebra",
+      "id": "foundations",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1qrdefd",
+          "parent": "project.declarations.foundation",
+          "source": "project.declarations.foundation.structure",
+          "target": "project.declarations.foundation.categories",
+          "label": "Refer to Category, Homset, Map and Morphism",
+          "relations": [
+            "191pr5q"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "htul6x",
+          "parent": "project.declarations.foundation",
+          "source": "project.declarations.foundation.categories",
+          "target": "project.declarations.foundation.structure",
+          "label": "Refer to Parent, Element and SageObject contracts",
+          "relations": [
+            "p8as7x"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1dsx9wr",
+          "parent": "project.declarations",
+          "source": "project.declarations.algebra.rings",
+          "target": "project.declarations.foundation.structure",
+          "label": "Declare ring/element ownership and coercion",
+          "relations": [
+            "1ua5gf2"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1yft8ua",
+          "parent": "project.declarations.algebra",
+          "source": "project.declarations.algebra.modules",
+          "target": "project.declarations.algebra.rings",
+          "label": "Parameterize scalar rings and elements",
+          "relations": [
+            "nutm3c"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "k9urtc",
+          "parent": "project.declarations.algebra",
+          "source": "project.declarations.algebra.matrix",
+          "target": "project.declarations.algebra.rings",
+          "label": "Parameterize matrix entry and ring types",
+          "relations": [
+            "egcz77"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1vcg3zs",
+          "parent": "project.declarations.algebra",
+          "source": "project.declarations.algebra.matrix",
+          "target": "project.declarations.algebra.modules",
+          "label": "Refer to vector/module contracts",
+          "relations": [
+            "le16bn"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "57lkfk",
+          "parent": null,
+          "source": "project.exports",
+          "target": "project.declarations.foundation.structure",
+          "label": "Re-export object/parent APIs",
+          "relations": [
+            "govo6e"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.declarations",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.declarations.foundation",
+            "project.declarations.algebra"
+          ],
+          "inEdges": [
+            "57lkfk"
+          ],
+          "outEdges": [],
+          "title": "Sage declaration ecosystem",
+          "modelRef": "project.declarations",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Static interfaces partitioned by semantic domain; no mathematical runtime implementation."
+          },
+          "tags": [
+            "owned"
+          ],
+          "kind": "library",
+          "depth": 2
+        },
+        {
+          "id": "project.declarations.foundation",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [
+            "project.declarations.foundation.sets",
+            "project.declarations.foundation.arith",
+            "project.declarations.foundation.misc",
+            "project.declarations.foundation.data_structures",
+            "project.declarations.foundation.structure",
+            "project.declarations.foundation.categories"
+          ],
+          "inEdges": [
+            "1dsx9wr",
+            "57lkfk"
+          ],
+          "outEdges": [],
+          "title": "Object and category foundations",
+          "modelRef": "project.declarations.foundation",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Object and category foundations declaration families."
+          },
+          "tags": [],
+          "kind": "subsystem",
+          "depth": 1
+        },
+        {
+          "id": "project.declarations.foundation.sets",
+          "parent": "project.declarations.foundation",
+          "level": 2,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Set and enumeration contracts",
+          "modelRef": "project.declarations.foundation.sets",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Set parents, subsets, families, enumerated/disjoint/image/condition sets."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/sets/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/sets/set.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.foundation.arith",
+          "parent": "project.declarations.foundation",
+          "level": 2,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Arithmetic function contracts",
+          "modelRef": "project.declarations.foundation.arith",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Integer/rational arithmetic functions, ranges and arithmetic support."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/arith/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/arith/all.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.foundation.misc",
+          "parent": "project.declarations.foundation",
+          "level": 2,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Common runtime contracts",
+          "modelRef": "project.declarations.foundation.misc",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Caching, lazy import, decorators, serialization, inspection and utility APIs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/misc/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/misc/abstract_method.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.foundation.data_structures",
+          "parent": "project.declarations.foundation",
+          "level": 2,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Data structure contracts",
+          "modelRef": "project.declarations.foundation.data_structures",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Graphs of dependencies, bitsets, heaps, mutable data and combinatorial containers."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/data_structures/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/data_structures/binary_search.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.algebra",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [
+            "project.declarations.algebra.algebras",
+            "project.declarations.algebra.groups",
+            "project.declarations.algebra.monoids",
+            "project.declarations.algebra.quivers",
+            "project.declarations.algebra.tensor",
+            "project.declarations.algebra.matrix",
+            "project.declarations.algebra.modules",
+            "project.declarations.algebra.rings"
+          ],
+          "inEdges": [],
+          "outEdges": [
+            "1dsx9wr"
+          ],
+          "title": "Algebra and linear structures",
+          "modelRef": "project.declarations.algebra",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Algebra and linear structures declaration families."
+          },
+          "tags": [],
+          "kind": "subsystem",
+          "depth": 1
+        },
+        {
+          "id": "project.declarations.algebra.algebras",
+          "parent": "project.declarations.algebra",
+          "level": 2,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Algebra contracts",
+          "modelRef": "project.declarations.algebra.algebras",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Associative, Lie, enveloping, Clifford, Hopf and related algebra element/parent interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/algebras/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/algebras/affine_nil_temperley_lieb.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.algebra.groups",
+          "parent": "project.declarations.algebra",
+          "level": 2,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Group contracts",
+          "modelRef": "project.declarations.algebra.groups",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Permutation/matrix/abelian/free/braid and finitely presented groups and morphisms."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/groups/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/groups/abelian_gps/abelian_aut.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.algebra.monoids",
+          "parent": "project.declarations.algebra",
+          "level": 2,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Monoid contracts",
+          "modelRef": "project.declarations.algebra.monoids",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Free, string and indexed monoid parents/elements."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/monoids/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/monoids/automatic_semigroup.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.algebra.quivers",
+          "parent": "project.declarations.algebra",
+          "level": 2,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Quiver and representation contracts",
+          "modelRef": "project.declarations.algebra.quivers",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Path algebras, quiver representations and morphisms."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/quivers/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/quivers/algebra.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.algebra.tensor",
+          "parent": "project.declarations.algebra",
+          "level": 2,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Tensor-module contracts",
+          "modelRef": "project.declarations.algebra.tensor",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Tensor modules, free-module tensors, alternating forms and basis/component APIs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/tensor/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/tensor/modules/alternating_contr_tensor.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.exports",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "57lkfk"
+          ],
+          "title": "Public exports and package markers",
+          "modelRef": "project.exports",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Root all/all_cmdline/env/version declarations and PEP 561 package markers."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "sage-stubs/all.pyi",
+              "sage-stubs/all_cmdline.pyi",
+              "sage-stubs/env.pyi",
+              "sage-stubs/version.pyi",
+              "sage-stubs/py.typed"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/all.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.algebra.matrix",
+          "parent": "project.declarations.algebra",
+          "level": 2,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "k9urtc",
+            "1vcg3zs"
+          ],
+          "title": "Matrix and matrix-space contracts",
+          "modelRef": "project.declarations.algebra.matrix",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Constructor dispatch, scalar-aware matrix parents, dense/sparse/specialized matrices and algorithms."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/matrix/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/matrix/matrix_space.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.algebra.modules",
+          "parent": "project.declarations.algebra",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "1vcg3zs"
+          ],
+          "outEdges": [
+            "1yft8ua"
+          ],
+          "title": "Module and vector contracts",
+          "modelRef": "project.declarations.algebra.modules",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Free modules, vector elements, modules with basis and subquotient/morphism APIs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/modules/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/modules/free_module.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.algebra.rings",
+          "parent": "project.declarations.algebra",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "1yft8ua",
+            "k9urtc"
+          ],
+          "outEdges": [
+            "1dsx9wr"
+          ],
+          "title": "Ring and field contracts",
+          "modelRef": "project.declarations.algebra.rings",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Integer/rational/real/complex scalars, polynomial/series, finite/local/number/function fields, ideals and ring morphisms."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/rings/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/rings/ring.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.foundation.structure",
+          "parent": "project.declarations.foundation",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "htul6x",
+            "1dsx9wr",
+            "57lkfk"
+          ],
+          "outEdges": [
+            "1qrdefd"
+          ],
+          "title": "Object, parent and element contracts",
+          "modelRef": "project.declarations.foundation.structure",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "SageObject, Parent/Element ownership, coercion, unique representation, conversion and factorization."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/structure/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/structure/parent.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.foundation.categories",
+          "parent": "project.declarations.foundation",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "1qrdefd"
+          ],
+          "outEdges": [
+            "htul6x"
+          ],
+          "title": "Category and morphism contracts",
+          "modelRef": "project.declarations.foundation.categories",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Categories, axioms, functors, actions, homsets/maps/morphisms and provider method containers."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/categories/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/categories/category.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        }
+      ],
+      "hash": "FMcxQj8wZ0p6nfsQU23L0eyIExwkLtpixZSgny8_LaA"
+    },
+    "mathematical_domains": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Remaining mathematical declaration domains",
+      "id": "mathematical_domains",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [],
+      "nodes": [
+        {
+          "id": "project.declarations.geometry.schemes",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Scheme and curve contracts",
+          "modelRef": "project.declarations.geometry.schemes",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Generic schemes/maps, affine/projective/toric varieties and elliptic/hyperelliptic/plane curves."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/schemes/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/schemes/affine/affine_homset.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.geometry.geometry",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Geometric and polyhedral contracts",
+          "modelRef": "project.declarations.geometry.geometry",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Polyhedra/cones/fans, triangulations, lattice polytopes, hyperplane arrangements and backend interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/geometry/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/geometry/polyhedron/parent.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.geometry.manifolds",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Manifold contracts",
+          "modelRef": "project.declarations.geometry.manifolds",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Topological/differentiable manifolds, charts/maps, vector/tensor fields, metrics and submanifolds."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/manifolds/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/manifolds/calculus_method.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.geometry.topology",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Topological-space contracts",
+          "modelRef": "project.declarations.geometry.topology",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Simplicial/cubical/delta complexes and related topological constructions."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/topology/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/topology/cell_complex.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.geometry.homology",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Homological algebra contracts",
+          "modelRef": "project.declarations.geometry.homology",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Chain complexes/maps, homology groups and algebraic topological models."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/homology/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/homology/algebraic_topological_model.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.geometry.knots",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Knot and link contracts",
+          "modelRef": "project.declarations.geometry.knots",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Knots, links and diagram/table interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/knots/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/knots/free_knotinfo_monoid.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.discrete.combinat",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Combinatorial object contracts",
+          "modelRef": "project.declarations.discrete.combinat",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Partitions/tableaux, words, crystals, root systems, posets, designs, species and combinatorial algebras."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/combinat/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/combinat/SJT.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.discrete.graphs",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Graph contracts",
+          "modelRef": "project.declarations.discrete.graphs",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Graph/digraph objects, generators, graph algorithms and backend adapters."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/graphs/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/graphs/graph.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.discrete.matroids",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Matroid contracts",
+          "modelRef": "project.declarations.discrete.matroids",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Abstract, linear, graphic, circuit and specialized matroids with construction APIs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/matroids/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/matroids/basis_exchange_matroid.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.discrete.sandpiles",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Sandpile contracts",
+          "modelRef": "project.declarations.discrete.sandpiles",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Sandpile graph, configuration and divisor interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/sandpiles/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/sandpiles/examples.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.discrete.game_theory",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Game-theory contracts",
+          "modelRef": "project.declarations.discrete.game_theory",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Normal-form/cooperative games and related solver interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/game_theory/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/game_theory/catalog.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.discrete.games",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Game model contracts",
+          "modelRef": "project.declarations.discrete.games",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Named game/puzzle data structures and operations."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/games/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/games/hexad.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.discrete.logic",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Logical formula contracts",
+          "modelRef": "project.declarations.discrete.logic",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Boolean formulas, symbolic logic and truth-table interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/logic/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/logic/booleval.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.discrete.coding",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Coding-theory contracts",
+          "modelRef": "project.declarations.discrete.coding",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Code/encoder/decoder families, channels and algebraic/combinatorial coding APIs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/coding/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/coding/abstract_code.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.discrete.crypto",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Cryptographic object contracts",
+          "modelRef": "project.declarations.discrete.crypto",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Classical/public-key/stream/block cryptosystem and supporting algebra interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/crypto/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/crypto/block_cipher/des.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.discrete.sat",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "SAT solver contracts",
+          "modelRef": "project.declarations.discrete.sat",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Boolean polynomial conversion and solver backend APIs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/sat/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/sat/boolean_polynomials.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.analysis.symbolic",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Symbolic expression contracts",
+          "modelRef": "project.declarations.analysis.symbolic",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Symbolic ring, expressions, assumptions, functions and callable symbolic values."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/symbolic/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/symbolic/expression.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.analysis.functions",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Special-function contracts",
+          "modelRef": "project.declarations.analysis.functions",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Elementary, special, orthogonal-polynomial and distributional function interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/functions/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/functions/airy.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.analysis.calculus",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Calculus contracts",
+          "modelRef": "project.declarations.analysis.calculus",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Symbolic variables, differentiation/integration, transforms and functional calculus helpers."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/calculus/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/calculus/calculus.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.analysis.numerical",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Numerical computation contracts",
+          "modelRef": "project.declarations.analysis.numerical",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Optimization, linear/mixed-integer programming, ODEs and numerical backend interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/numerical/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/numerical/backends/cvxopt_backend.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.analysis.stats",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Statistics contracts",
+          "modelRef": "project.declarations.analysis.stats",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Statistical functions, distributions and time-series interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/stats/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/stats/basic_stats.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.analysis.probability",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Probability-space contracts",
+          "modelRef": "project.declarations.analysis.probability",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Probability spaces and random-variable interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/probability/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/probability/probability_distribution.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.analysis.dynamics",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Dynamical-system contracts",
+          "modelRef": "project.declarations.analysis.dynamics",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Arithmetic, symbolic, complex, cellular and interval dynamical systems."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/dynamics/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/dynamics/arithmetic_dynamics/affine_ds.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.analysis.modular",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Modular arithmetic geometry contracts",
+          "modelRef": "project.declarations.analysis.modular",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Modular forms/symbols/abelian varieties, congruence subgroups, modular and Dirichlet data."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/modular/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/modular/abvar/abvar.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.analysis.quadratic_forms",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Quadratic-form contracts",
+          "modelRef": "project.declarations.analysis.quadratic_forms",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Quadratic/binary forms, genera, lattices and related arithmetic operations."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/quadratic_forms/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/quadratic_forms/binary_qf.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.analysis.lfunctions",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "L-function contracts",
+          "modelRef": "project.declarations.analysis.lfunctions",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "L-series constructors and PARI/Dokchitser/Sympow-style backend facades."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/lfunctions/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/lfunctions/dokchitser.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        }
+      ],
+      "hash": "FukyUB2lkRhOLQLdwXrv0c6GY161tv205s6XBCEuZWY"
+    },
+    "integration": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Runtime integration declaration domains",
+      "id": "integration",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1b8qqih",
+          "parent": null,
+          "source": "project.declarations.integration.libs",
+          "target": "project.pari",
+          "label": "Refer to PARI Gen and instance interfaces",
+          "relations": [
+            "l9csjf"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.declarations",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.declarations.integration.libs",
+            "project.declarations.integration.interfaces",
+            "project.declarations.integration.features",
+            "project.declarations.integration.cpython",
+            "project.declarations.integration.ext",
+            "project.declarations.integration.databases",
+            "project.declarations.integration.ext_data",
+            "project.declarations.integration.parallel",
+            "project.declarations.integration.repl",
+            "project.declarations.integration.cli",
+            "project.declarations.integration.doctest",
+            "project.declarations.integration.tests",
+            "project.declarations.integration.plot",
+            "project.declarations.integration.interacts",
+            "project.declarations.integration.typeset"
+          ],
+          "inEdges": [],
+          "outEdges": [
+            "1b8qqih"
+          ],
+          "title": "Sage declaration ecosystem",
+          "modelRef": "project.declarations",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Static interfaces partitioned by semantic domain; no mathematical runtime implementation."
+          },
+          "tags": [
+            "owned"
+          ],
+          "kind": "library",
+          "depth": 1
+        },
+        {
+          "id": "project.declarations.integration.libs",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1b8qqih"
+          ],
+          "title": "Native library contracts",
+          "modelRef": "project.declarations.integration.libs",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Typed surfaces for GAP/PARI/FLINT/GMP/NTL/Singular and other native libraries."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/libs/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/libs/gap/libgap.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.interfaces",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "External system contracts",
+          "modelRef": "project.declarations.integration.interfaces",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Expect/process-backed CAS interfaces and object wrappers."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/interfaces/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/interfaces/axiom.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.features",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Feature availability contracts",
+          "modelRef": "project.declarations.integration.features",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Executable/library/package feature checks and optional dependency declarations."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/features/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/features/bitness.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.cpython",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "CPython support contracts",
+          "modelRef": "project.declarations.integration.cpython",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Python interpreter/runtime interoperability helpers."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/cpython/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/cpython/atexit.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.ext",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Extension support contracts",
+          "modelRef": "project.declarations.integration.ext",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Low-level Sage extension, memory and fast-evaluation APIs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/ext/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/ext/fast_callable.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.databases",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Database access contracts",
+          "modelRef": "project.declarations.integration.databases",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Mathematical table/database readers and resource interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/databases/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/databases/conway.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.ext_data",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Packaged external-data contracts",
+          "modelRef": "project.declarations.integration.ext_data",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Declaration/package support alongside external mathematical resources."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/ext_data/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/ext_data/nbconvert/postprocess.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.parallel",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Parallel execution contracts",
+          "modelRef": "project.declarations.integration.parallel",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Fork/decorator/map-style parallel execution interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/parallel/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/parallel/decorate.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.repl",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Interactive frontend contracts",
+          "modelRef": "project.declarations.integration.repl",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Preparser, load/attach, interpreter, rich output and notebook integration."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/repl/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/repl/preparse.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.cli",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Command frontend contracts",
+          "modelRef": "project.declarations.integration.cli",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Command-line application/configuration interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/cli/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/cli/__main__.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.doctest",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Doctest infrastructure contracts",
+          "modelRef": "project.declarations.integration.doctest",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Sage test source/parser/runner/control/reporting interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/doctest/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/doctest/__main__.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.tests",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Sage test-module declarations",
+          "modelRef": "project.declarations.integration.tests",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Declarations mirroring Sage test support modules, not this repository contract runners."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/tests/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/tests/article_heuberger_krenn_kropf_fsm-in-sage.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.plot",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Plotting contracts",
+          "modelRef": "project.declarations.integration.plot",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "2D/3D graphics, primitives, plotting functions and output interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/plot/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/plot/animate.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.interacts",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Interactive widget contracts",
+          "modelRef": "project.declarations.integration.interacts",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Interactive demonstrations and widget-oriented function interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/interacts/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/interacts/algebra.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.declarations.integration.typeset",
+          "parent": "project.declarations",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Typesetting contracts",
+          "modelRef": "project.declarations.integration.typeset",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "ASCII/unicode art, character art and symbol interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "sage-stubs/typeset/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/sage-stubs/typeset/ascii_art.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.pari",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1b8qqih"
+          ],
+          "outEdges": [],
+          "title": "cypari2 type sidecar",
+          "modelRef": "project.pari",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Gen, Pari, conversion protocols and PariError declarations."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "cypari2-stubs/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/cypari2-stubs/gen.pyi"
+            }
+          ],
+          "kind": "library"
+        }
+      ],
+      "hash": "2RFsFWQ_iFgvtSl-SErsIJwleo9v_XrcgWXlon7ov04"
+    },
+    "authoring": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Source extraction, refinement and validation",
+      "id": "authoring",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "a0uzn7",
+          "parent": "project",
+          "source": "project.automation",
+          "target": "project.generation",
+          "label": "Populate missing stubs in configured workflow",
+          "relations": [
+            "1x8bgr4"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1fbpk2c",
+          "parent": "project",
+          "source": "project.automation",
+          "target": "project.refinement",
+          "label": "Apply selected typed-kernel transforms",
+          "relations": [
+            "rbmoc0"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1gy2tb7",
+          "parent": "project",
+          "source": "project.automation",
+          "target": "project.guards",
+          "label": "Run staged/outgoing and CI checks",
+          "relations": [
+            "6zcapt"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1lsupmy",
+          "parent": null,
+          "source": "project.generation",
+          "target": "source",
+          "label": "Read in-scope .py and .pyx module source",
+          "relations": [
+            "fdmvd7"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1t611n1",
+          "parent": null,
+          "source": "project.refinement",
+          "target": "source",
+          "label": "Check pinned source bases before selected refinements",
+          "relations": [
+            "mder2i"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "bmkow2",
+          "parent": null,
+          "source": "project.coverage",
+          "target": "source",
+          "label": "Enumerate scoped source module keys",
+          "relations": [
+            "1kseebq"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1n7sbn6",
+          "parent": null,
+          "source": "project.contracts",
+          "target": "checkers",
+          "label": "Assert consumer typing behavior",
+          "relations": [
+            "18wkyhe"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1kegkp8",
+          "parent": null,
+          "source": "project.packaging",
+          "target": "checkers",
+          "label": "Configure strict analysis and import staging",
+          "relations": [
+            "1idfll5"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1h3ip7w",
+          "parent": null,
+          "source": "project.contracts",
+          "target": "runtime",
+          "label": "Execute explicit .sage witnesses",
+          "relations": [
+            "19641u5"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.automation",
+            "project.coverage",
+            "project.contracts",
+            "project.packaging",
+            "project.generation",
+            "project.refinement",
+            "project.guards"
+          ],
+          "inEdges": [],
+          "outEdges": [
+            "1lsupmy",
+            "1t611n1",
+            "bmkow2",
+            "1n7sbn6",
+            "1kegkp8",
+            "1h3ip7w"
+          ],
+          "title": "sage-stubs",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Sage and cypari2 type sidecars with source extraction, refinement and contract validation tooling."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourceRevision": "824503f67031d041a369400f5035b6127c27b608"
+          },
+          "kind": "repository",
+          "depth": 1
+        },
+        {
+          "id": "project.automation",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "a0uzn7",
+            "1fbpk2c",
+            "1gy2tb7"
+          ],
+          "title": "Git hooks and CI workflows",
+          "modelRef": "project.automation",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Staged/outgoing-tree checks, whole-tree gates, extraction/refinement jobs and explicit branch landing/export jobs."
+          },
+          "tags": [
+            "owned",
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              ".github/",
+              ".githooks/",
+              ".gitmodules",
+              ".phase-trigger",
+              ".phase-trigger-2"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/.github/workflows/stub-quality.yml"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.coverage",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "bmkow2"
+          ],
+          "title": "Pinned-source coverage checker",
+          "modelRef": "project.coverage",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Compare source module keys with sidecars, apply configured exemptions and report missing/orphan counts."
+          },
+          "tags": [
+            "owned",
+            "test"
+          ],
+          "metadata": {
+            "sourcePaths": "scripts/stub_coverage.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/scripts/stub_coverage.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.contracts",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1n7sbn6",
+            "1h3ip7w"
+          ],
+          "title": "Static and runtime typing contracts",
+          "modelRef": "project.contracts",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Consumer snippets and Sage witnesses for category/ring/module/matrix/ownership and libgap behavior."
+          },
+          "tags": [
+            "owned",
+            "test"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "typing-tests/",
+              "typing_tests/"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/typing-tests/element_ownership.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.packaging",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1kegkp8"
+          ],
+          "title": "Distribution and checker configuration",
+          "modelRef": "project.packaging",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Setuptools sidecar package selection, mypy/Pyright/Ruff options and just recipes."
+          },
+          "tags": [
+            "owned",
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pyproject.toml",
+              "pyrightconfig.json",
+              "uv.lock",
+              "justfile",
+              ".gitignore"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/pyproject.toml"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.generation",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "a0uzn7"
+          ],
+          "outEdges": [
+            "1lsupmy"
+          ],
+          "title": "Source extraction and population",
+          "modelRef": "project.generation",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Read pinned Python/Cython source, render missing stub surfaces and initialize packages."
+          },
+          "tags": [
+            "owned",
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "scripts/populate_all_stubs.py",
+              "scripts/stubgen_python.py",
+              "scripts/stubgen_cython.py",
+              "scripts/stubgen_common.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/scripts/populate_all_stubs.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.refinement",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "1fbpk2c"
+          ],
+          "outEdges": [
+            "1t611n1"
+          ],
+          "title": "Typed-kernel refinement tools",
+          "modelRef": "project.refinement",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Explicit AST transformations for category, ring and free-module kernels; retain empty repair placeholders."
+          },
+          "tags": [
+            "owned",
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "scripts/refine_*.py",
+              "scripts/repair_*.py",
+              "scripts/verify_residual_semantics.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/scripts/refine_category_kernel.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.guards",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "1gy2tb7"
+          ],
+          "outEdges": [],
+          "title": "Stub and repository contract checks",
+          "modelRef": "project.guards",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "AST quality/shape checks, Git/config guardrails, negative libgap probe and JSON/SARIF production."
+          },
+          "tags": [
+            "owned",
+            "test"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "scripts/check_*.py",
+              "scripts/audit_stub_quality.py",
+              ".semgrep/",
+              "tests/"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage-stubs/blob/824503f67031d041a369400f5035b6127c27b608/scripts/check_stubs.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "runtime",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1h3ip7w"
+          ],
+          "outEdges": [],
+          "title": "Prepared Sage and cypari2 runtime",
+          "modelRef": "runtime",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Executes explicit Sage witnesses and supplies runtime objects; stubs provide types only."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "checkers",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1n7sbn6",
+            "1kegkp8"
+          ],
+          "outEdges": [],
+          "title": "Static analyzers",
+          "modelRef": "checkers",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Mypy, basedpyright, Ruff and Semgrep consume declaration sources and contract snippets."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "source",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1lsupmy",
+            "1t611n1",
+            "bmkow2"
+          ],
+          "outEdges": [],
+          "title": "Pinned Sage source gitlink",
+          "modelRef": "source",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Source input at sage-src commit 9860d3b46694f9a9cda1ea750fb36b9f9bcde89e; not vendored files in this tree."
+          },
+          "tags": [
+            "external",
+            "upstream"
+          ],
+          "metadata": {
+            "sourceRevision": "9860d3b46694f9a9cda1ea750fb36b9f9bcde89e"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/sage/tree/9860d3b46694f9a9cda1ea750fb36b9f9bcde89e"
+            }
+          ],
+          "kind": "library"
+        }
+      ],
+      "hash": "xx8UldJSmHG9jBGGEhFW3uPQD8SKIWZla2gb4umW9xA"
+    }
+  },
+  "deployments": {
+    "elements": {},
+    "relations": {}
+  },
+  "imports": {},
+  "manualLayouts": {}
+}
