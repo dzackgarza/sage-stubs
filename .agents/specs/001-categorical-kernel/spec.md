@@ -74,3 +74,4 @@ Reuse a complete report only when the checked trees, configurations, recipe and 
 - **SC-002**: Every static consumer contract passes both analyzers and FR-008 holds across the repository.
 
 - **SC-003**: Feature-wide closure verifies its complete owned interface and prerequisites; final release requires the unchanged full-tree quality pipeline and package parity.
+- **SC-004**: For the same representative stub change under comparable conditions, the commit hook must return the same diagnostics sooner than the previous recipe. Compare full reports and elapsed hook times. A submission with identical analysis inputs must reuse the report and enforce the current acceptance rules.
