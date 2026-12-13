@@ -77,6 +77,98 @@ Paths: sage-stubs/structure/parent_gens.pyi
 Paths: sage-stubs/structure/sage_object.pyi
 
 - [ ] T006 [US1] `structure/sage_object.pyx`
+### Unit 12a: T006a
+Paths: sage-stubs/categories/category.pyi, sage-stubs/categories/homset.pyi, sage-stubs/categories/map.pyi, sage-stubs/misc/bindable_class.pyi, sage-stubs/structure/element.pyi
+- [ ] T006a Repair the conflicts above the 8e19151 baseline in 001-categorical-kernel for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12b: T006b
+Paths: sage-stubs/categories/enumerated_sets.pyi, sage-stubs/monoids/free_monoid_element.pyi, sage-stubs/sets/disjoint_union_enumerated_sets.pyi
+- [ ] T006b Repair the conflicts above the 8e19151 baseline in 002-sets-and-algebraic-categories for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12c: T006c
+Paths: sage-stubs/rings/fraction_field_element.pyi, sage-stubs/rings/integer.pyi, sage-stubs/rings/noncommutative_ideals.pyi, sage-stubs/rings/rational.pyi, sage-stubs/rings/ring.pyi, sage-stubs/rings/ring_extension.pyi
+- [ ] T006c Repair the conflicts above the 8e19151 baseline in 003-ring-kernel for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12d: T006d
+Paths: sage-stubs/libs/gap/libgap.pyi
+- [ ] T006d Repair the conflicts above the 8e19151 baseline in 004-native-boundaries for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12e: T006e
+Paths: sage-stubs/rings/polynomial/laurent_polynomial_ideal.pyi, sage-stubs/rings/polynomial/laurent_polynomial_mpair.pyi, sage-stubs/rings/polynomial/multi_polynomial_element.pyi, sage-stubs/rings/polynomial/polynomial_element.pyi, sage-stubs/rings/polynomial/polynomial_element_generic.pyi
+- [ ] T006e Repair the conflicts above the 8e19151 baseline in 005-polynomial-kernel for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12f: T006f
+Paths: sage-stubs/categories/filtered_modules.pyi, sage-stubs/categories/modules_with_several_realizations.pyi, sage-stubs/matrix/matrix1.pyi, sage-stubs/matrix/matrix2.pyi, sage-stubs/matrix/matrix_space.pyi, sage-stubs/modules/free_module.pyi, sage-stubs/modules/free_module_element.pyi
+- [ ] T006f Repair the conflicts above the 8e19151 baseline in 006-module-matrix-kernel for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12g: T006g
+Paths: sage-stubs/rings/complex_double.pyi, sage-stubs/rings/finite_rings/integer_mod_ring.pyi, sage-stubs/rings/finite_rings/residue_field.pyi
+- [ ] T006g Repair the conflicts above the 8e19151 baseline in 007-finite-and-real-fields for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12h: T006h
+Paths: sage-stubs/symbolic/expression.pyi
+- [ ] T006h Repair the conflicts above the 8e19151 baseline in 008-symbolic-kernel for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12i: T006i
+Paths: sage-stubs/matrix/matrix_integer_dense.pyi
+- [ ] T006i Repair the conflicts above the 8e19151 baseline in 009-matrix-vector-backends for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12j: T006j
+Paths: sage-stubs/modules/ore_module.pyi, sage-stubs/rings/polynomial/infinite_polynomial_element.pyi, sage-stubs/rings/polynomial/multi_polynomial_libsingular.pyi, sage-stubs/rings/polynomial/plural.pyi
+- [ ] T006j Repair the conflicts above the 8e19151 baseline in 010-polynomial-backends for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12k: T006k
+Paths: sage-stubs/categories/number_fields.pyi, sage-stubs/rings/number_field/number_field_element.pyi, sage-stubs/rings/number_field/number_field_ideal.pyi, sage-stubs/rings/number_field/order.pyi, sage-stubs/rings/universal_cyclotomic_field.pyi
+- [ ] T006k Repair the conflicts above the 8e19151 baseline in 011-number-fields for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12l: T006l
+Paths: sage-stubs/rings/asymptotic/asymptotic_ring.pyi
+- [ ] T006l Repair the conflicts above the 8e19151 baseline in 013-series-and-asymptotics for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12m: T006m
+Paths: sage-stubs/rings/fraction_field_FpT.pyi, sage-stubs/rings/function_field/drinfeld_modules/drinfeld_module.pyi, sage-stubs/rings/function_field/element.pyi, sage-stubs/rings/function_field/function_field_polymod.pyi, sage-stubs/rings/function_field/function_field_rational.pyi
+- [ ] T006m Repair the conflicts above the 8e19151 baseline in 014-function-fields for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12n: T006n
+Paths: sage-stubs/modules/fg_pid/fgp_module.pyi, sage-stubs/modules/filtered_vector_space.pyi, sage-stubs/modules/multi_filtered_vector_space.pyi, sage-stubs/tensor/modules/finite_rank_free_module.pyi, sage-stubs/tensor/modules/free_module_automorphism.pyi, sage-stubs/tensor/modules/free_module_basis.pyi
+- [ ] T006n Repair the conflicts above the 8e19151 baseline in 015-presented-modules-and-forms for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12o: T006o
+Paths: sage-stubs/algebras/clifford_algebra.pyi, sage-stubs/algebras/finite_dimensional_algebras/finite_dimensional_algebra.pyi, sage-stubs/algebras/free_algebra.pyi, sage-stubs/algebras/free_algebra_element.pyi, sage-stubs/categories/algebras_with_several_realizations.pyi
+- [ ] T006o Repair the conflicts above the 8e19151 baseline in 018-algebra-categories-and-core for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12p: T006p
+Paths: sage-stubs/categories/weyl_groups.pyi
+- [ ] T006p Repair the conflicts above the 8e19151 baseline in 020-root-systems for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12q: T006q
+Paths: sage-stubs/algebras/askey_wilson.pyi, sage-stubs/algebras/weyl_algebra.pyi
+- [ ] T006q Repair the conflicts above the 8e19151 baseline in 023-specialized-algebras for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12r: T006r
+Paths: sage-stubs/combinat/crystals/affinization.pyi, sage-stubs/combinat/crystals/direct_sum.pyi
+- [ ] T006r Repair the conflicts above the 8e19151 baseline in 024-crystals-and-combinatorics for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12s: T006s
+Paths: sage-stubs/combinat/affine_permutation.pyi, sage-stubs/combinat/tamari_blossoming_tree.pyi
+- [ ] T006s Repair the conflicts above the 8e19151 baseline in 025-designs-and-combinatorial-algorithms for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12t: T006t
+Paths: sage-stubs/homology/chain_complex_morphism.pyi, sage-stubs/homology/hochschild_complex.pyi, sage-stubs/homology/homology_vector_space_with_basis.pyi
+- [ ] T006t Repair the conflicts above the 8e19151 baseline in 027-homology-and-topology for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12u: T006u
+Paths: sage-stubs/geometry/polyhedron/base0.pyi, sage-stubs/geometry/polyhedron/parent.pyi, sage-stubs/geometry/toric_lattice.pyi, sage-stubs/geometry/toric_lattice_element.pyi
+- [ ] T006u Repair the conflicts above the 8e19151 baseline in 028-convex-and-lattice-geometry for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12v: T006v
+Paths: sage-stubs/modular/hecke/hecke_operator.pyi
+- [ ] T006v Repair the conflicts above the 8e19151 baseline in 032-hecke-and-modular-symbols for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
+### Unit 12w: T006w
+Paths: sage-stubs/manifolds/differentiable/tensorfield.pyi, sage-stubs/manifolds/differentiable/tensorfield_paral.pyi
+- [ ] T006w Repair the conflicts above the 8e19151 baseline in 035-manifolds for the listed paths under FR-008. Derive the affected signatures from source and retain the existing consumer relationships.
+
 ### Unit 13: T007
 Paths: typing_tests/category_kernel/parent_element.py
 
