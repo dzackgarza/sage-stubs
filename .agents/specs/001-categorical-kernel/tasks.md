@@ -58,7 +58,7 @@ The [CI reports for 6d1c881](https://github.com/dzackgarza/sage-stubs/actions/ru
 ### Unit 7a: T099
 Paths: justfile
 
-- [ ] T099 Wire full-tree static feedback into `test-commit` for each Spec Kit submission under FR-008. Reject regressions during repair and require a clean tree at T900 and thereafter.
+- [x] T099 Wire full-tree static feedback into `test-commit` for each Spec Kit submission under FR-008. Reject regressions during repair and require a clean tree at T900 and thereafter.
 
 ### Unit R100: T100
 Paths: sage-stubs/structure/element_wrapper.pyi

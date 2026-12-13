@@ -53,84 +53,98 @@ test-commit:
     ai-review-ci local-check --scope staged
     python3 scripts/check_guardrails.py
     @just _staged-stubs
-    @just _contracts
-    @just _group-acceptance-if-staged
+    @just _static
 
 [private]
-_contracts:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    list=.agents/specs/001-categorical-kernel/design/contracts-passing-8e19151.txt
-    mapfile -t files < "$list"
-    if [[ -d typing_tests/category_kernel ]]; then
-        while read -r file; do files+=("$file"); done < <(git diff --name-only --diff-filter=A 8e19151 --cached -- 'typing_tests/category_kernel/*.py')
-    fi
-    imports=$(mktemp -d)
-    trap 'rm -rf -- "$imports"' EXIT
-    git ls-files -z -- sage-stubs cypari2-stubs | git checkout-index --prefix="$imports/" -z --stdin
-    git checkout-index --prefix="$imports/" -- "${files[@]}" pyproject.toml pyrightconfig.json
-    cd "$imports"
-    ln -s "$imports/sage-stubs" "$imports/sage"
-    ln -s "$imports/cypari2-stubs" "$imports/cypari2"
-    sed -i '/^\[tool.mypy\]$/a follow_imports_for_stubs = true' pyproject.toml
-    python3 -c 'import json, sys; from pathlib import Path; Path(sys.argv[1]).write_text(json.dumps({"extends": str(Path("pyrightconfig.json").resolve()), "stubPath": sys.argv[2], "extraPaths": [sys.argv[2]]}))' "$imports/contracts.json" "$imports"
-    MYPYPATH="$imports" mypy --config-file "$imports/pyproject.toml" --strict --no-incremental --follow-imports=silent "${files[@]}"
-    basedpyright --project "$imports/contracts.json" --pythonversion 3.12 --level error "${files[@]}"
+_static:
+    #!/usr/bin/env python3
+    import collections
+    import json
+    import os
+    from pathlib import Path
+    import re
+    import subprocess
+    import sys
+    import tempfile
 
-[private]
-_group-acceptance-if-staged:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    changes=$(git diff --cached -U0 -- .agents/specs/001-categorical-kernel/tasks.md)
-    if grep -qE '^\+- \[[xX]\] T0(07|19|35|56|77|78) ' <<< "$changes"; then
-        just _group-acceptance
-    elif grep -qE '^\+- \[[xX]\] T000c ' <<< "$changes"; then
-        log=$(mktemp)
-        trap 'rm -f -- "$log"' EXIT
-        just test-file typing_tests/category_kernel/homset.py > "$log" 2>&1 || cat "$log"
-        grep -qx mypy "$log"
-        grep -qx basedpyright "$log"
-        just _group-acceptance 8e19151
-        if just _group-acceptance > "$log" 2>&1; then exit 1; fi
-        cat "$log"
-        test "$(grep -c '^mypy above 8e19151:' "$log")" -eq 58
-        grep -Eq '^[0-9]+ errors?, [0-9]+ warnings?, [0-9]+ notes?' "$log"
-    fi
+    def git(*args):
+        return subprocess.check_output(["git", *args], text=True).strip()
 
-[private]
-_group-acceptance revision="":
-    #!/usr/bin/env bash
-    set -euo pipefail
-    design=.agents/specs/001-categorical-kernel/design
-    imports=$(mktemp -d)
-    trap 'rm -rf -- "$imports"' EXIT
-    if [[ -n {{quote(revision)}} ]]; then
-        git archive {{quote(revision)}} sage-stubs cypari2-stubs | tar -xf - -C "$imports"
-    else
-        git ls-files -z -- sage-stubs cypari2-stubs | git checkout-index --prefix="$imports/" -z --stdin
-    fi
-    ln -s "$imports/sage-stubs" "$imports/sage"
-    ln -s "$imports/cypari2-stubs" "$imports/cypari2"
-    python3 -c 'import json, sys; from pathlib import Path; Path(sys.argv[1]).write_text(json.dumps({"extends": str(Path("pyrightconfig.json").resolve()), "stubPath": sys.argv[2], "extraPaths": [sys.argv[2]]}))' "$imports/pyrightconfig.json" "$imports"
-    status=0
-    MYPYPATH="$imports" mypy --strict --no-incremental --follow-imports=normal --show-error-codes --show-column-numbers --no-pretty "$imports/sage" "$imports/cypari2" > "$imports/mypy.txt" || [[ $? == 1 ]]
-    python3 - "$imports" "$design/mypy-baseline-8e19151.json" "$imports/mypy.txt" <<'PY2' || status=1
-    import collections, json, re, sys
-    imports, baseline = sys.argv[1], json.load(open(sys.argv[2]))
-    counts = collections.Counter()
-    for line in open(sys.argv[3]):
-        m = re.match(r"(.+?\.pyi?):(?:\d+:)*\s*error:", line)
-        if m:
-            path = m.group(1).split(imports + "/", 1)[-1]
-            counts[path.replace("sage/", "sage-stubs/", 1) if path.startswith("sage/") else path.replace("cypari2/", "cypari2-stubs/", 1)] += 1
-    above = sorted(f for f, n in counts.items() if n > baseline.get(f, 0))
-    for f in above:
-        print(f"mypy above 8e19151: {f} {baseline.get(f, 0)} -> {counts[f]}")
-    sys.exit(1 if above else 0)
-    PY2
-    cp "$design/basedpyright-baseline-8e19151.json" "$imports/baseline.json"
-    basedpyright --project "$imports/pyrightconfig.json" --baselinefile "$imports/baseline.json" "$imports/sage" "$imports/cypari2" || status=1
-    exit "$status"
+    targets = ["sage-stubs", "cypari2-stubs", "typing_tests", "typing-tests"]
+    inputs = [*targets, "pyproject.toml", "pyrightconfig.json"]
+    tree = git("write-tree")
+    cache = Path(git("rev-parse", "--git-path", "static-diagnostics.json"))
+
+    def key(revision):
+        return git("ls-tree", revision, "--", *inputs) + versions + git("rev-parse", ":justfile")
+
+    def diagnostics(revision):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            subprocess.run(["tar", "-xf", "-", "-C", directory], check=True,
+                           input=subprocess.check_output(["git", "archive", revision, *inputs]))
+            for package in ("sage", "cypari2"):
+                (root / package).symlink_to(root / f"{package}-stubs")
+            config = json.loads((root / "pyrightconfig.json").read_text())
+            config.update(stubPath=directory, extraPaths=[directory])
+            (root / "pyrightconfig.json").write_text(json.dumps(config))
+            def run(*command):
+                result = subprocess.run(command, cwd=root, env={**os.environ, "MYPYPATH": directory},
+                                        stdout=subprocess.PIPE, text=True)
+                if result.returncode not in (0, 1) or (result.returncode and not result.stdout.strip()):
+                    sys.exit(result.stdout or f"{command[0]} failed")
+                return result.stdout.replace(directory + "/", "")
+
+            modules = ["sage", "cypari2", *targets[2:]]
+            errors = []
+            for command in (["check"], ["format", "--check"]):
+                for finding in json.loads(run("ruff", *command, "--output-format", "json", *targets[:2])):
+                    loc = finding["location"]
+                    errors.append(f"{finding['filename']}:{loc['row']}:{loc['column']}: {finding['code']} {finding['message']}")
+            mypy = run("mypy", "--strict", "--no-incremental", "--no-pretty", *modules)
+            if "Success:" not in mypy and "Found " not in mypy:
+                sys.exit(mypy)
+            errors += [line for line in mypy.splitlines() if ": error:" in line]
+            report = json.loads(run("basedpyright", "--outputjson", *modules))
+            for error in report["generalDiagnostics"]:
+                if error["severity"] == "error":
+                    loc = error["range"]["start"]
+                    errors.append(f"{error['file']}:{loc['line']+1}:{loc['character']+1}: {error['message']}")
+            return [re.sub(r"^(sage|cypari2)/", r"\1-stubs/", line) for line in errors]
+
+    versions = "".join(subprocess.check_output([tool, "--version"], text=True) for tool in ("ruff", "mypy", "basedpyright"))
+    plan = git("show", ":.agents/specs/001-categorical-kernel/tasks.md")
+    repairing = "- [ ] T900 " in plan
+    current = diagnostics(tree)
+    touched = set(git("diff", "--cached", "--name-only", "--", *targets).splitlines())
+    def identity(line):
+        return re.sub(r":\d+:\d+:", ":", line, count=1)
+
+    previous = []
+    if repairing:
+        saved = json.loads(cache.read_text()) if cache.exists() else {}
+        if key("HEAD") == key(tree):
+            previous = current
+        elif saved.get("key") == key("HEAD"):
+            previous = saved["errors"]
+        else:
+            previous = diagnostics("HEAD")
+    print(f"Full tree: {len(current)} diagnostics, {len(previous)} before this task")
+    remaining = collections.Counter(map(identity, previous))
+    failed = False
+    for line in current:
+        issue = identity(line)
+        if line.split(":", 1)[0] in touched or remaining[issue] <= 0:
+            print(line)
+            failed = True
+        remaining[issue] -= 1
+    if failed:
+        sys.exit(1)
+    if repairing:
+        cache.write_text(json.dumps({"key": key(tree), "errors": current}))
+    else:
+        subprocess.run(["just", "test-ci", "check-stubs"], check=True)
+        subprocess.run(["just", "test-ci", "guardrails"], check=True)
 
 [private]
 _staged-stubs:
@@ -146,6 +160,8 @@ _staged-stubs:
         mapfile -d '' -t paths < "$tmp/paths"
         for i in "${!paths[@]}"; do paths[$i]="$tmp/${paths[$i]}"; done
         python3 scripts/check_stubs.py "${paths[@]}"
+        ruff check --output-format concise -- "${paths[@]}"
+        ruff format --check --output-format concise -- "${paths[@]}"
     fi
 
 [private]
