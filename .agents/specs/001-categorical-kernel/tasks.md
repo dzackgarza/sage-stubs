@@ -65,6 +65,16 @@ Paths: sage-stubs/structure/element_wrapper.pyi
 
 - [x] T100 Repair the incompatible `__richcmp__` override in `ElementWrapperCheckWrappedClass` from `structure/element_wrapper.pyx`.
 
+### Unit 7b: T100a
+Paths: justfile
+
+- [ ] T100a Planner. Shorten full-tree feedback in `test-commit` under FR-008. Compare the uncached check of T100's staged interfaces and consumers with the previous recipe on those inputs. Require the same ordered diagnostics and faster feedback under SC-004.
+
+### Unit 7c: T100b
+Paths: .agents/specs/001-categorical-kernel/tasks.md
+
+- [ ] T100b Planner. Confirm that this submission reuses T100a's complete report without rerunning either analyzer and still applies FR-008.
+
 ### Unit R101: T101
 Paths: sage-stubs/structure/element.pyi, sage-stubs/structure/gens_py.pyi, sage-stubs/structure/indexed_generators.pyi, sage-stubs/structure/list_clone_demo.pyi, sage-stubs/structure/list_clone_timings.pyi, sage-stubs/structure/list_clone_timings_cy.pyi, sage-stubs/structure/mutability.pyi, sage-stubs/structure/richcmp.pyi
 
