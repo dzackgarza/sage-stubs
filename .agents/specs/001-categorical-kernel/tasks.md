@@ -4,7 +4,7 @@
 
 **Prerequisites**: — complete.
 
-Source entries are literal paths relative to `sage-src/src/sage/`; replace the extension with .pyi under `sage-stubs/` for the corresponding target. Existing stub-only/excluded entries are explicitly marked. Each task is one commit. A module task is complete when its stub meets the Acceptance section below for that module; a group acceptance task is complete when the group's contracts pass and the full-tree comparison shows no new error. The scaffolding tasks T000b, T000c, T000e, T000d, T000f and T000g land before every other task. Tasks are ordered as listed. `structure/element.pyx` and `structure/parent.pyx` are mutually recursive: their two tasks land in one commit.
+Source entries are literal paths relative to `sage-src/src/sage/`; replace the extension with .pyi under `sage-stubs/` for the corresponding target. Existing stub-only/excluded entries are explicitly marked. Each task is one commit. A module task is complete when its stub meets the Acceptance section below for that module; a group acceptance task is complete when the group's contracts pass and the full-tree comparison shows no new error. The scaffolding tasks T000b, T000c, T000e, T000d and T000f land before implementation. The planner owns [runtime reconciliation](reconciliation/tasks.md) independently under constitution IV. Tasks are ordered as listed. `structure/element.pyx` and `structure/parent.pyx` are mutually recursive: their two tasks land in one commit.
 
 ## Acceptance
 
@@ -13,7 +13,7 @@ Every module task:
 1. The stub declares every class, function, method, alias and constant that the pinned source defines directly and that Python code can reach (not `cdef` members, doctest bodies or local functions), and nothing else, except `__getattr__` on `Element` and `CategoryObject`, which decision 3 of design.md removes. The commit message lists the enumerated names and the source lines of any non-obvious signature.
 2. Every type comes from the source's behaviour. A parameter is `object` only where the source accepts any Python object. No member is removed or widened because a checker reports a conflict; a conflict is resolved at its owner.
 3. `just check-file` passes on the stub, and the commit and push hooks pass: each stub the commit touches passes ruff and `check_stubs.py` and has no more strict mypy errors than at 8e19151 (justfile `_outgoing-contracts`).
-4. Every file of `design/contracts-passing-8e19151.txt` (13 static contract files today) still passes, checked by the commit hook in one mypy and one basedpyright run over the whole list, and so does the group's contract file once its group acceptance task has created it. Upstream Sage's own annotations and `.pyi` files at the pin are a reference, not the specification (owner, 2026-12-10).
+4. Every file of `design/contracts-passing-8e19151.txt` (the files that passed both analyzers at the baseline) still passes, checked by the commit hook in one mypy and one basedpyright run over the whole list, and so does the group's contract file once its group acceptance task has created it. Upstream Sage's own annotations and `.pyi` files at the pin are a reference, not the specification (owner, 2026-12-10).
 
 Repair tasks: every file of the task's literal list passes the commit and push hooks as in module item 3, and its conflict is resolved from that module's source (spec FR-008).
 
@@ -29,9 +29,9 @@ Paths: .agents/specs/001-categorical-kernel/design/contracts-passing-8e19151.txt
 
 - [x] T000b Write `design/contracts-passing-8e19151.txt` (the static contract files, `.py` in `typing_tests/` and `typing-tests/`, that pass `just test-file`'s mypy and basedpyright at 8e19151) and `design/mypy-baseline-8e19151.json` (per-file strict mypy error counts of the tree at 8e19151, by `just test-ci mypy`'s command) and `design/basedpyright-baseline-8e19151.json` (basedpyright `--writebaseline` on that tree, by `just test-ci basedpyright`'s command). Acceptance: the mypy file's counts sum to 2046, and basedpyright with `--baselinefile design/basedpyright-baseline-8e19151.json` reports no error on the 8e19151 tree (the baseline file holds 8075 entries against the 8059 errors of `--outputjson`, measured 2026-12-10 with basedpyright 1.40.2).
 ### Unit 2: T000c
-Paths: justfile
+Paths: justfile, scripts/check_guardrails.py
 
-- [ ] T000c `just test-file` checks a static contract file with basedpyright as well as mypy, and a private recipe `_group-acceptance` runs the comparison of group item 2 against the two baselines; `test-commit` runs every file of `design/contracts-passing-8e19151.txt` in one mypy and one basedpyright run on each commit, and runs `_group-acceptance` when the staged `.agents/specs/001-categorical-kernel/tasks.md` change checks a group acceptance task (T007, T019, T035, T056, T077, T078). Acceptance: `just test-file typing_tests/category_kernel/homset.py` reports both analyzers; `_group-acceptance` passes on the tree at 8e19151, and on the tree at this task (whose `.pyi` files equal 9c13b13's) it fails and lists, for mypy, exactly the files above their baseline count (design.md, "Starting state of the delivery": 58 at 9c13b13) and, for basedpyright, exactly the files with an error that `design/basedpyright-baseline-8e19151.json` does not match. The planner writes repair tasks for those files into the first group before T007.
+- [ ] T000c Permit tooling changes only for native planner units that declare them in the committed plan. Keep the guard against tooling changes in stub units. `just test-file` checks a static contract file with basedpyright as well as mypy, and a private recipe `_group-acceptance` runs the comparison of group item 2 against the two baselines; `test-commit` runs every file of `design/contracts-passing-8e19151.txt` in one mypy and one basedpyright run on each commit, and runs `_group-acceptance` when the staged `.agents/specs/001-categorical-kernel/tasks.md` change checks a group acceptance task (T007, T019, T035, T056, T077, T078). Acceptance: `just test-file typing_tests/category_kernel/homset.py` reports both analyzers; `_group-acceptance` passes on the tree at 8e19151, and on the tree at this task (whose `.pyi` files equal 9c13b13's) it fails and lists, for mypy, exactly the files above their baseline count (design.md, "Starting state of the delivery": 58 at 9c13b13) and, for basedpyright, exactly the files with an error that `design/basedpyright-baseline-8e19151.json` does not match. The planner writes repair tasks for those files into the first group before T007.
 ### Unit 3: T000e
 Paths: justfile
 
@@ -39,15 +39,11 @@ Paths: justfile
 ### Unit 4: T000d
 Paths: .github/workflows/sage-reconciliation.yml
 
-- [ ] T000d A CI workflow `sage-reconciliation.yml` runs, in `ghcr.io/dzackgarza/sage:develop`, `mypy.stubtest` over the 001 modules with `design/stubtest-allowlist-001.txt` and every `typing-tests/*_runtime.sage` witness, on each push to main and on each published image. It never gates a task. Acceptance: triggered on push to main, daily by schedule (which also picks up a newly published image), and by `workflow_dispatch`; one run on main completes and uploads the artifact `reconciliation-report` (the stubtest output and each witness's log).
+- [ ] T000d A CI workflow `sage-reconciliation.yml` runs, in `ghcr.io/dzackgarza/sage:develop`, `mypy.stubtest` over the 001 modules with `design/stubtest-allowlist-001.txt` and every `typing-tests/*_runtime.sage` witness, on each push to main and on each published image. It never gates a task. Acceptance: triggered on push to main, daily by schedule (which also picks up a newly published image), and by `workflow_dispatch`.
 ### Unit 5: T000f
 Paths: .agents/specs/**/tasks.md
 
 - [ ] T000f The planner adds to each owning feature's tasks.md the note that 573ead7 changed the module's stub and that its widened signatures are re-derived from source, for each path of `design/573ead7-outside-001.txt`. Acceptance: each of the 52 paths is named in its owning feature's task.
-### Unit 6: T000g
-Paths: .agents/specs/001-categorical-kernel/design/stubtest-dispositions.tsv, .agents/specs/001-categorical-kernel/design/stubtest-allowlist-001.txt
-
-- [ ] T000g After the first `reconciliation-report` at the pin, the planner rewrites `design/stubtest-dispositions.tsv` and `design/stubtest-allowlist-001.txt` from it. Acceptance: every finding of the report has a disposition row.
 
 ## Tooling
 
