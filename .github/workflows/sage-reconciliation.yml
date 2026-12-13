@@ -1,0 +1,43 @@
+name: Sage reconciliation
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container:
+      image: ghcr.io/dzackgarza/sage:develop
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install mypy into Sage's Python
+        run: sage -pip install "mypy==2.0.0"
+      - name: Stub search path
+        run: |
+          mkdir -p "$RUNNER_TEMP/stubs" report
+          ln -s "$GITHUB_WORKSPACE/sage-stubs" "$RUNNER_TEMP/stubs/sage"
+          ln -s "$GITHUB_WORKSPACE/cypari2-stubs" "$RUNNER_TEMP/stubs/cypari2"
+      - name: stubtest over the 001 modules
+        run: |
+          python3 -c 'import re, sys; print("\n".join("sage." + m.replace("/", ".") for m in re.findall(r"^- \[[ xX]\] T0\d\d \[US1\] `(?:sage-stubs/)?(?!scripts/)([\w/]+)\.py[ix]?`", open(sys.argv[1]).read(), re.M)))' .agents/specs/001-categorical-kernel/tasks.md > report/modules.txt
+          test -s report/modules.txt
+          MYPYPATH="$RUNNER_TEMP/stubs" sage -python -m mypy.stubtest --allowlist .agents/specs/001-categorical-kernel/design/stubtest-allowlist-001.txt $(cat report/modules.txt) > report/stubtest.txt 2>&1 || true
+      - name: Runtime witnesses
+        run: |
+          for witness in typing-tests/*_runtime.sage; do
+            name=$(basename "$witness" .sage)
+            if sage "$witness" > "report/$name.log" 2>&1; then echo "pass $name" >> report/witnesses.txt; else echo "fail $name" >> report/witnesses.txt; fi
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: reconciliation-report
+          path: report/
