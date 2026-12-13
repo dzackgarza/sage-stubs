@@ -19,8 +19,6 @@ jobs:
         password: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v7
-      - name: Install mypy into Sage's Python
-        run: sage -pip install "mypy==2.0.0"
       - name: Stub search path
         run: |
           mkdir -p "$RUNNER_TEMP/stubs" report
@@ -30,7 +28,7 @@ jobs:
         run: |
           python3 -c 'import re, sys; print("\n".join("sage." + m.replace("/", ".") for m in re.findall(r"^- \[[ xX]\] T0\d\d \[US1\] `(?:sage-stubs/)?(?!scripts/)([\w/]+)\.py[ix]?`", open(sys.argv[1]).read(), re.M)))' .agents/specs/001-categorical-kernel/tasks.md > report/modules.txt
           test -s report/modules.txt
-          MYPYPATH="$RUNNER_TEMP/stubs" sage -python -m mypy.stubtest --allowlist .agents/specs/001-categorical-kernel/design/stubtest-allowlist-001.txt $(cat report/modules.txt) > report/stubtest.txt 2>&1 || true
+          MYPYPATH="$RUNNER_TEMP/stubs" /sage/.venv/bin/python -m mypy.stubtest --allowlist .agents/specs/001-categorical-kernel/design/stubtest-allowlist-001.txt $(cat report/modules.txt) > report/stubtest.txt 2>&1 || true
       - name: Runtime witnesses
         run: |
           for witness in typing-tests/*_runtime.sage; do
