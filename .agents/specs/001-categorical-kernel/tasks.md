@@ -63,7 +63,7 @@ Paths: justfile
 ### Unit R100: T100
 Paths: sage-stubs/structure/element_wrapper.pyi
 
-- [ ] T100 Repair the incompatible `__richcmp__` override in `ElementWrapperCheckWrappedClass` from `structure/element_wrapper.pyx`.
+- [x] T100 Repair the incompatible `__richcmp__` override in `ElementWrapperCheckWrappedClass` from `structure/element_wrapper.pyx`.
 
 ### Unit R101: T101
 Paths: sage-stubs/structure/element.pyi, sage-stubs/structure/gens_py.pyi, sage-stubs/structure/indexed_generators.pyi, sage-stubs/structure/list_clone_demo.pyi, sage-stubs/structure/list_clone_timings.pyi, sage-stubs/structure/list_clone_timings_cy.pyi, sage-stubs/structure/mutability.pyi, sage-stubs/structure/richcmp.pyi
