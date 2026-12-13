@@ -4,7 +4,7 @@
 
 **Prerequisites**: — complete.
 
-Source entries are literal paths relative to `sage-src/src/sage/`; replace the extension with .pyi under `sage-stubs/` for the corresponding target. Existing stub-only/excluded entries are explicitly marked. Each task is one commit. A module task is complete when its stub meets the Acceptance section below for that module; a group acceptance task is complete when the group's contracts pass and the full-tree comparison shows no new error. The scaffolding tasks T000b, T000c, T000e, T000d and T000f land before implementation. The planner owns [runtime reconciliation](reconciliation/tasks.md) independently under constitution IV. Tasks are ordered as listed. `structure/element.pyx` and `structure/parent.pyx` are mutually recursive: their two tasks land in one commit.
+Source entries are literal paths relative to `sage-src/src/sage/`; replace the extension with .pyi under `sage-stubs/` for the corresponding target. Existing stub-only/excluded entries are explicitly marked. Each task is one commit. A module task is complete when its stub meets the Acceptance section below for that module; a group acceptance task is complete when the group's contracts pass and the full tree is clean under FR-008. The scaffolding tasks T000b, T000c, T000e, T000d and T000f land before implementation. The planner owns [runtime reconciliation](reconciliation/tasks.md) independently under constitution IV. Tasks are ordered as listed. `structure/element.pyx` and `structure/parent.pyx` are mutually recursive: their two tasks land in one commit.
 
 ## Acceptance
 
@@ -14,7 +14,7 @@ Every module task:
 2. Every type comes from the source's behaviour. A parameter is `object` only where the source accepts any Python object. No member is removed or widened because a checker reports a conflict; a conflict is resolved at its owner.
 3. Spec Kit runs the private commit checks on submission. The complete tree must stay clean under FR-008. Correct the diagnostics before continuing.
 
-Repair tasks: fix the existing diagnostics in the assigned files using pinned source. Preserve each public API and its consumer contracts. Do not suppress errors, broaden types to silence an analyzer or add new APIs. The submitted files must be clean and no other file may acquire a new diagnostic.
+Repair tasks: fix type errors and lint findings from pinned source. Spec Kit sorts imports and formats the assigned stubs on submission. Preserve public re-exports. Use object only for an input that genuinely accepts every Python value. Preserve each public API and its consumer contracts. Do not suppress errors, broaden types to silence an analyzer or add new APIs. The submitted files must be clean and no other file may acquire a new diagnostic.
 
 Every group acceptance task:
 
@@ -53,7 +53,7 @@ Paths: scripts/stub_coverage.py
 
 ## Repair existing interfaces before extending coverage
 
-The [CI reports for 6d1c881](https://github.com/dzackgarza/sage-stubs/actions/runs/49141611343) identify 2,433 affected files. Each repair uses the source for the listed stubs. Fix existing signatures and lint findings only. The planner assigns any remaining diagnostics at their source owner before T900.
+The [CI reports for 6d1c881](https://github.com/dzackgarza/sage-stubs/actions/runs/49141611343) identify 2,433 affected files. Each repair uses the source for the listed stubs. Fix existing signatures and lint findings only. The planner assigns remaining diagnostics, including failures in both consumer trees, at their source owner before T900. For a stub without a matching file, establish the native definition or export at the pin before assigning a signature change. A foundational change and its necessary consumer corrections land together under FR-008. Resolve those dependencies before the zero-error milestone.
 
 ### Unit 7a: T099
 Paths: justfile
@@ -68,12 +68,12 @@ Paths: sage-stubs/structure/element_wrapper.pyi
 ### Unit 7b: T100a
 Paths: justfile
 
-- [ ] T100a Planner. Shorten full-tree feedback in `test-commit` under FR-008. Compare the uncached check of T100's staged interfaces and consumers with the previous recipe on those inputs. Require the same ordered diagnostics and faster feedback under SC-004.
+- [ ] T100a Planner. Shorten full-tree feedback in `test-commit` under FR-008. Compare the uncached check of T100's staged interfaces and consumers with the previous recipe on those inputs. Require the same ordered diagnostics and faster feedback under SC-004. Verify concurrent analysis, disabled temporary mypy cache writes, and invalidation on configuration, environment or input changes. Use the staged files even with conflicting unstaged edits. Require formatted Python and stub files on every commit.
 
 ### Unit 7c: T100b
 Paths: .agents/specs/001-categorical-kernel/tasks.md
 
-- [ ] T100b Planner. Confirm that this submission reuses T100a's complete report without rerunning either analyzer and still applies FR-008.
+- [ ] T100b Planner. Confirm that this submission reuses T100a's complete report without rerunning either analyzer. Confirm FR-008 still compares all findings, including simultaneous lint and type failures, and would reject the same nonempty report at T900.
 
 ### Unit R101: T101
 Paths: sage-stubs/structure/element.pyi, sage-stubs/structure/gens_py.pyi, sage-stubs/structure/indexed_generators.pyi, sage-stubs/structure/list_clone_demo.pyi, sage-stubs/structure/list_clone_timings.pyi, sage-stubs/structure/list_clone_timings_cy.pyi, sage-stubs/structure/mutability.pyi, sage-stubs/structure/richcmp.pyi
@@ -375,15 +375,10 @@ Paths: sage-stubs/rings/polynomial/real_roots.pyi, sage-stubs/rings/polynomial/r
 
 - [ ] T160 Clear existing type and lint diagnostics in the listed sage-stubs/rings/polynomial stubs.
 
-### Unit R161: T161
-Paths: sage-stubs/rings/polynomial/term_order.pyi, sage-stubs/rings/polynomial/toy_buchberger.pyi, sage-stubs/rings/polynomial/toy_d_basis.pyi, sage-stubs/rings/polynomial/toy_variety.pyi
-
-- [ ] T161 Clear existing type and lint diagnostics in the listed sage-stubs/rings/polynomial stubs.
-
 ### Unit R162: T162
-Paths: sage-stubs/rings/polynomial/padics/polynomial_padic.pyi, sage-stubs/rings/polynomial/padics/polynomial_padic_capped_relative_dense.pyi, sage-stubs/rings/polynomial/padics/polynomial_padic_flat.pyi
+Paths: sage-stubs/rings/polynomial/padics/polynomial_padic.pyi, sage-stubs/rings/polynomial/padics/polynomial_padic_capped_relative_dense.pyi, sage-stubs/rings/polynomial/padics/polynomial_padic_flat.pyi, sage-stubs/rings/polynomial/term_order.pyi, sage-stubs/rings/polynomial/toy_buchberger.pyi, sage-stubs/rings/polynomial/toy_d_basis.pyi, sage-stubs/rings/polynomial/toy_variety.pyi
 
-- [ ] T162 Clear existing type and lint diagnostics in the listed sage-stubs/rings/polynomial/padics stubs.
+- [ ] T162 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R163: T163
 Paths: sage-stubs/rings/polynomial/pbori/PyPolyBoRi.pyi, sage-stubs/rings/polynomial/pbori/blocks.pyi, sage-stubs/rings/polynomial/pbori/easy_polynomials.pyi, sage-stubs/rings/polynomial/pbori/fglm.pyi, sage-stubs/rings/polynomial/pbori/gbcore.pyi, sage-stubs/rings/polynomial/pbori/gbrefs.pyi, sage-stubs/rings/polynomial/pbori/interpolate.pyi, sage-stubs/rings/polynomial/pbori/ll.pyi
@@ -391,14 +386,9 @@ Paths: sage-stubs/rings/polynomial/pbori/PyPolyBoRi.pyi, sage-stubs/rings/polyno
 - [ ] T163 Clear existing type and lint diagnostics in the listed sage-stubs/rings/polynomial/pbori stubs.
 
 ### Unit R164: T164
-Paths: sage-stubs/rings/polynomial/pbori/nf.pyi, sage-stubs/rings/polynomial/pbori/pbori.pyi, sage-stubs/rings/polynomial/pbori/randompoly.pyi, sage-stubs/rings/polynomial/pbori/specialsets.pyi
+Paths: sage-stubs/rings/polynomial/pbori/nf.pyi, sage-stubs/rings/polynomial/pbori/pbori.pyi, sage-stubs/rings/polynomial/pbori/randompoly.pyi, sage-stubs/rings/polynomial/pbori/specialsets.pyi, sage-stubs/rings/polynomial/weil/weil_polynomials.pyi
 
-- [ ] T164 Clear existing type and lint diagnostics in the listed sage-stubs/rings/polynomial/pbori stubs.
-
-### Unit R165: T165
-Paths: sage-stubs/rings/polynomial/weil/weil_polynomials.pyi
-
-- [ ] T165 Clear existing type and lint diagnostics in the listed sage-stubs/rings/polynomial/weil stubs.
+- [ ] T164 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R166: T166
 Paths: sage-stubs/rings/semirings/all.pyi, sage-stubs/rings/semirings/non_negative_integer_semiring.pyi, sage-stubs/rings/semirings/tropical_mpolynomial.pyi, sage-stubs/rings/semirings/tropical_polynomial.pyi, sage-stubs/rings/semirings/tropical_semiring.pyi
@@ -490,120 +480,70 @@ Paths: sage-stubs/matrix/matrix_sparse.pyi, sage-stubs/matrix/matrix_symbolic_de
 
 - [ ] T183 Clear existing type and lint diagnostics in the listed sage-stubs/matrix stubs.
 
-### Unit R184: T184
-Paths: cypari2-stubs/gen.pyi, cypari2-stubs/pari_instance.pyi
-
-- [ ] T184 Clear existing type and lint diagnostics in the listed cypari2-stubs stubs.
-
 ### Unit R185: T185
-Paths: sage-stubs/all_cmdline.pyi, sage-stubs/version.pyi
+Paths: sage-stubs/all_cmdline.pyi, sage-stubs/version.pyi, cypari2-stubs/gen.pyi, cypari2-stubs/pari_instance.pyi
 
-- [ ] T185 Clear existing type and lint diagnostics in the listed sage-stubs stubs.
+- [ ] T185 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R186: T186
-Paths: sage-stubs/algebras/affine_nil_temperley_lieb.pyi, sage-stubs/algebras/askey_wilson.pyi, sage-stubs/algebras/associated_graded.pyi, sage-stubs/algebras/cellular_basis.pyi, sage-stubs/algebras/clifford_algebra.pyi, sage-stubs/algebras/clifford_algebra_element.pyi, sage-stubs/algebras/commutative_dga.pyi, sage-stubs/algebras/down_up_algebra.pyi
+Paths: sage-stubs/algebras/affine_nil_temperley_lieb.pyi, sage-stubs/algebras/askey_wilson.pyi, sage-stubs/algebras/associated_graded.pyi, sage-stubs/algebras/cellular_basis.pyi, sage-stubs/algebras/clifford_algebra.pyi, sage-stubs/algebras/clifford_algebra_element.pyi, sage-stubs/algebras/commutative_dga.pyi, sage-stubs/algebras/down_up_algebra.pyi, sage-stubs/algebras/lie_algebras/onsager.pyi, sage-stubs/algebras/lie_algebras/poincare_birkhoff_witt.pyi
 
-- [ ] T186 Clear existing type and lint diagnostics in the listed sage-stubs/algebras stubs.
+- [ ] T186 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R187: T187
-Paths: sage-stubs/algebras/finite_gca.pyi, sage-stubs/algebras/free_algebra.pyi, sage-stubs/algebras/free_algebra_element.pyi, sage-stubs/algebras/free_algebra_quotient.pyi, sage-stubs/algebras/free_zinbiel_algebra.pyi, sage-stubs/algebras/hall_algebra.pyi, sage-stubs/algebras/iwahori_hecke_algebra.pyi, sage-stubs/algebras/jordan_algebra.pyi
+Paths: sage-stubs/algebras/finite_gca.pyi, sage-stubs/algebras/free_algebra.pyi, sage-stubs/algebras/free_algebra_element.pyi, sage-stubs/algebras/free_algebra_quotient.pyi, sage-stubs/algebras/free_zinbiel_algebra.pyi, sage-stubs/algebras/hall_algebra.pyi, sage-stubs/algebras/iwahori_hecke_algebra.pyi, sage-stubs/algebras/jordan_algebra.pyi, sage-stubs/algebras/lie_algebras/bgg_dual_module.pyi, sage-stubs/algebras/lie_algebras/bgg_resolution.pyi
 
-- [ ] T187 Clear existing type and lint diagnostics in the listed sage-stubs/algebras stubs.
+- [ ] T187 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R188: T188
-Paths: sage-stubs/algebras/nil_coxeter_algebra.pyi, sage-stubs/algebras/octonion_algebra.pyi, sage-stubs/algebras/orlik_solomon.pyi, sage-stubs/algebras/orlik_terao.pyi, sage-stubs/algebras/q_system.pyi, sage-stubs/algebras/quantum_clifford.pyi, sage-stubs/algebras/quantum_matrix_coordinate_algebra.pyi, sage-stubs/algebras/quantum_oscillator.pyi
+Paths: sage-stubs/algebras/nil_coxeter_algebra.pyi, sage-stubs/algebras/octonion_algebra.pyi, sage-stubs/algebras/orlik_solomon.pyi, sage-stubs/algebras/orlik_terao.pyi, sage-stubs/algebras/q_system.pyi, sage-stubs/algebras/quantum_clifford.pyi, sage-stubs/algebras/quantum_matrix_coordinate_algebra.pyi, sage-stubs/algebras/quantum_oscillator.pyi, sage-stubs/algebras/lie_algebras/affine_lie_algebra.pyi, sage-stubs/algebras/lie_algebras/bch.pyi
 
-- [ ] T188 Clear existing type and lint diagnostics in the listed sage-stubs/algebras stubs.
+- [ ] T188 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R189: T189
-Paths: sage-stubs/algebras/rational_cherednik_algebra.pyi, sage-stubs/algebras/schur_algebra.pyi, sage-stubs/algebras/shuffle_algebra.pyi, sage-stubs/algebras/splitting_algebra.pyi, sage-stubs/algebras/tensor_algebra.pyi, sage-stubs/algebras/weyl_algebra.pyi, sage-stubs/algebras/yangian.pyi, sage-stubs/algebras/yokonuma_hecke_algebra.pyi
+Paths: sage-stubs/algebras/rational_cherednik_algebra.pyi, sage-stubs/algebras/schur_algebra.pyi, sage-stubs/algebras/shuffle_algebra.pyi, sage-stubs/algebras/splitting_algebra.pyi, sage-stubs/algebras/tensor_algebra.pyi, sage-stubs/algebras/weyl_algebra.pyi, sage-stubs/algebras/yangian.pyi, sage-stubs/algebras/yokonuma_hecke_algebra.pyi, sage-stubs/algebras/hecke_algebras/cubic_hecke_matrix_rep.pyi, sage-stubs/algebras/lie_algebras/abelian.pyi
 
-- [ ] T189 Clear existing type and lint diagnostics in the listed sage-stubs/algebras stubs.
+- [ ] T189 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R190: T190
-Paths: sage-stubs/algebras/finite_dimensional_algebras/finite_dimensional_algebra.pyi, sage-stubs/algebras/finite_dimensional_algebras/finite_dimensional_algebra_morphism.pyi
+Paths: sage-stubs/algebras/finite_dimensional_algebras/finite_dimensional_algebra.pyi, sage-stubs/algebras/finite_dimensional_algebras/finite_dimensional_algebra_morphism.pyi, sage-stubs/algebras/fusion_rings/f_matrix.pyi, sage-stubs/algebras/fusion_rings/fusion_double.pyi, sage-stubs/algebras/fusion_rings/fusion_ring.pyi, sage-stubs/algebras/fusion_rings/poly_tup_engine.pyi, sage-stubs/algebras/fusion_rings/shm_managers.pyi, sage-stubs/algebras/hecke_algebras/ariki_koike_algebra.pyi, sage-stubs/algebras/hecke_algebras/cubic_hecke_algebra.pyi, sage-stubs/algebras/hecke_algebras/cubic_hecke_base_ring.pyi
 
-- [ ] T190 Clear existing type and lint diagnostics in the listed sage-stubs/algebras/finite_dimensional_algebras stubs.
-
-### Unit R191: T191
-Paths: sage-stubs/algebras/fusion_rings/f_matrix.pyi, sage-stubs/algebras/fusion_rings/fusion_double.pyi, sage-stubs/algebras/fusion_rings/fusion_ring.pyi, sage-stubs/algebras/fusion_rings/poly_tup_engine.pyi, sage-stubs/algebras/fusion_rings/shm_managers.pyi
-
-- [ ] T191 Clear existing type and lint diagnostics in the listed sage-stubs/algebras/fusion_rings stubs.
-
-### Unit R192: T192
-Paths: sage-stubs/algebras/hecke_algebras/ariki_koike_algebra.pyi, sage-stubs/algebras/hecke_algebras/cubic_hecke_algebra.pyi, sage-stubs/algebras/hecke_algebras/cubic_hecke_base_ring.pyi, sage-stubs/algebras/hecke_algebras/cubic_hecke_matrix_rep.pyi
-
-- [ ] T192 Clear existing type and lint diagnostics in the listed sage-stubs/algebras/hecke_algebras stubs.
-
-### Unit R193: T193
-Paths: sage-stubs/algebras/lie_algebras/abelian.pyi, sage-stubs/algebras/lie_algebras/affine_lie_algebra.pyi, sage-stubs/algebras/lie_algebras/bch.pyi, sage-stubs/algebras/lie_algebras/bgg_dual_module.pyi, sage-stubs/algebras/lie_algebras/bgg_resolution.pyi, sage-stubs/algebras/lie_algebras/center_uea.pyi, sage-stubs/algebras/lie_algebras/classical_lie_algebra.pyi, sage-stubs/algebras/lie_algebras/examples.pyi
-
-- [ ] T193 Clear existing type and lint diagnostics in the listed sage-stubs/algebras/lie_algebras stubs.
-
-### Unit R194: T194
-Paths: sage-stubs/algebras/lie_algebras/free_lie_algebra.pyi, sage-stubs/algebras/lie_algebras/heisenberg.pyi, sage-stubs/algebras/lie_algebras/morphism.pyi, sage-stubs/algebras/lie_algebras/nilpotent_lie_algebra.pyi, sage-stubs/algebras/lie_algebras/onsager.pyi, sage-stubs/algebras/lie_algebras/poincare_birkhoff_witt.pyi, sage-stubs/algebras/lie_algebras/quotient.pyi, sage-stubs/algebras/lie_algebras/rank_two_heisenberg_virasoro.pyi
-
-- [ ] T194 Clear existing type and lint diagnostics in the listed sage-stubs/algebras/lie_algebras stubs.
-
-### Unit R195: T195
-Paths: sage-stubs/algebras/lie_algebras/representation.pyi, sage-stubs/algebras/lie_algebras/structure_coefficients.pyi, sage-stubs/algebras/lie_algebras/symplectic_derivation.pyi, sage-stubs/algebras/lie_algebras/verma_module.pyi, sage-stubs/algebras/lie_algebras/virasoro.pyi
-
-- [ ] T195 Clear existing type and lint diagnostics in the listed sage-stubs/algebras/lie_algebras stubs.
-
-### Unit R196: T196
-Paths: sage-stubs/algebras/lie_conformal_algebras/abelian_lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/bosonic_ghosts_lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/fermionic_ghosts_lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/freely_generated_lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/graded_lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/lie_conformal_algebra_with_basis.pyi, sage-stubs/algebras/lie_conformal_algebras/lie_conformal_algebra_with_structure_coefs.pyi
-
-- [ ] T196 Clear existing type and lint diagnostics in the listed sage-stubs/algebras/lie_conformal_algebras stubs.
-
-### Unit R197: T197
-Paths: sage-stubs/algebras/lie_conformal_algebras/n2_lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/neveu_schwarz_lie_conformal_algebra.pyi
-
-- [ ] T197 Clear existing type and lint diagnostics in the listed sage-stubs/algebras/lie_conformal_algebras stubs.
-
-### Unit R198: T198
-Paths: sage-stubs/algebras/quantum_groups/ace_quantum_onsager.pyi, sage-stubs/algebras/quantum_groups/fock_space.pyi, sage-stubs/algebras/quantum_groups/quantum_group_gap.pyi, sage-stubs/algebras/quantum_groups/representations.pyi
-
-- [ ] T198 Clear existing type and lint diagnostics in the listed sage-stubs/algebras/quantum_groups stubs.
-
-### Unit R199: T199
-Paths: sage-stubs/algebras/quatalg/quaternion_algebra.pyi, sage-stubs/algebras/quatalg/quaternion_algebra_cython.pyi, sage-stubs/algebras/quatalg/quaternion_algebra_element.pyi
-
-- [ ] T199 Clear existing type and lint diagnostics in the listed sage-stubs/algebras/quatalg stubs.
+- [ ] T190 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R200: T200
-Paths: sage-stubs/algebras/steenrod/steenrod_algebra.pyi, sage-stubs/algebras/steenrod/steenrod_algebra_bases.pyi, sage-stubs/algebras/steenrod/steenrod_algebra_misc.pyi
+Paths: sage-stubs/algebras/steenrod/steenrod_algebra.pyi, sage-stubs/algebras/steenrod/steenrod_algebra_bases.pyi, sage-stubs/algebras/steenrod/steenrod_algebra_misc.pyi, sage-stubs/algebras/lie_algebras/center_uea.pyi, sage-stubs/algebras/lie_algebras/classical_lie_algebra.pyi, sage-stubs/algebras/lie_algebras/examples.pyi, sage-stubs/algebras/lie_algebras/free_lie_algebra.pyi, sage-stubs/algebras/lie_algebras/heisenberg.pyi, sage-stubs/algebras/lie_algebras/morphism.pyi, sage-stubs/algebras/lie_algebras/nilpotent_lie_algebra.pyi
 
-- [ ] T200 Clear existing type and lint diagnostics in the listed sage-stubs/algebras/steenrod stubs.
+- [ ] T200 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R201: T201
-Paths: sage-stubs/arith/all.pyi, sage-stubs/arith/functions.pyi, sage-stubs/arith/misc.pyi, sage-stubs/arith/multi_modular.pyi, sage-stubs/arith/power.pyi, sage-stubs/arith/srange.pyi
+Paths: sage-stubs/arith/all.pyi, sage-stubs/arith/functions.pyi, sage-stubs/arith/misc.pyi, sage-stubs/arith/multi_modular.pyi, sage-stubs/arith/power.pyi, sage-stubs/arith/srange.pyi, sage-stubs/algebras/lie_algebras/quotient.pyi, sage-stubs/algebras/lie_algebras/rank_two_heisenberg_virasoro.pyi, sage-stubs/algebras/lie_algebras/representation.pyi, sage-stubs/algebras/lie_algebras/structure_coefficients.pyi
 
-- [ ] T201 Clear existing type and lint diagnostics in the listed sage-stubs/arith stubs.
+- [ ] T201 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R202: T202
-Paths: sage-stubs/calculus/calculus.pyi, sage-stubs/calculus/desolvers.pyi, sage-stubs/calculus/expr.pyi, sage-stubs/calculus/functional.pyi, sage-stubs/calculus/functions.pyi, sage-stubs/calculus/integration.pyi, sage-stubs/calculus/interpolation.pyi, sage-stubs/calculus/interpolators.pyi
+Paths: sage-stubs/calculus/calculus.pyi, sage-stubs/calculus/desolvers.pyi, sage-stubs/calculus/expr.pyi, sage-stubs/calculus/functional.pyi, sage-stubs/calculus/functions.pyi, sage-stubs/calculus/integration.pyi, sage-stubs/calculus/interpolation.pyi, sage-stubs/calculus/interpolators.pyi, sage-stubs/algebras/lie_algebras/symplectic_derivation.pyi, sage-stubs/algebras/lie_algebras/verma_module.pyi
 
-- [ ] T202 Clear existing type and lint diagnostics in the listed sage-stubs/calculus stubs.
+- [ ] T202 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R203: T203
-Paths: sage-stubs/calculus/ode.pyi, sage-stubs/calculus/predefined.pyi, sage-stubs/calculus/riemann.pyi, sage-stubs/calculus/var.pyi
+Paths: sage-stubs/calculus/ode.pyi, sage-stubs/calculus/predefined.pyi, sage-stubs/calculus/riemann.pyi, sage-stubs/calculus/var.pyi, sage-stubs/algebras/lie_algebras/virasoro.pyi, sage-stubs/algebras/lie_conformal_algebras/abelian_lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/bosonic_ghosts_lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/fermionic_ghosts_lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/freely_generated_lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/graded_lie_conformal_algebra.pyi
 
-- [ ] T203 Clear existing type and lint diagnostics in the listed sage-stubs/calculus stubs.
+- [ ] T203 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R204: T204
-Paths: sage-stubs/calculus/transforms/dft.pyi, sage-stubs/calculus/transforms/dwt.pyi, sage-stubs/calculus/transforms/fft.pyi
+Paths: sage-stubs/calculus/transforms/dft.pyi, sage-stubs/calculus/transforms/dwt.pyi, sage-stubs/calculus/transforms/fft.pyi, sage-stubs/algebras/lie_conformal_algebras/lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/lie_conformal_algebra_with_basis.pyi, sage-stubs/algebras/lie_conformal_algebras/lie_conformal_algebra_with_structure_coefs.pyi, sage-stubs/algebras/lie_conformal_algebras/n2_lie_conformal_algebra.pyi, sage-stubs/algebras/lie_conformal_algebras/neveu_schwarz_lie_conformal_algebra.pyi, sage-stubs/algebras/quantum_groups/ace_quantum_onsager.pyi, sage-stubs/algebras/quantum_groups/fock_space.pyi
 
-- [ ] T204 Clear existing type and lint diagnostics in the listed sage-stubs/calculus/transforms stubs.
+- [ ] T204 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R205: T205
-Paths: sage-stubs/cli/__main__.pyi, sage-stubs/cli/eval_cmd.pyi, sage-stubs/cli/interactive_shell_cmd.pyi, sage-stubs/cli/notebook_cmd.pyi, sage-stubs/cli/options.pyi, sage-stubs/cli/run_file_cmd.pyi, sage-stubs/cli/version_cmd.pyi
+Paths: sage-stubs/cli/__main__.pyi, sage-stubs/cli/eval_cmd.pyi, sage-stubs/cli/interactive_shell_cmd.pyi, sage-stubs/cli/notebook_cmd.pyi, sage-stubs/cli/options.pyi, sage-stubs/cli/run_file_cmd.pyi, sage-stubs/cli/version_cmd.pyi, sage-stubs/algebras/quantum_groups/quantum_group_gap.pyi, sage-stubs/algebras/quantum_groups/representations.pyi, sage-stubs/algebras/quatalg/quaternion_algebra.pyi
 
-- [ ] T205 Clear existing type and lint diagnostics in the listed sage-stubs/cli stubs.
+- [ ] T205 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R206: T206
-Paths: sage-stubs/coding/abstract_code.pyi, sage-stubs/coding/ag_code.pyi, sage-stubs/coding/ag_code_decoders.pyi, sage-stubs/coding/bch_code.pyi, sage-stubs/coding/binary_code.pyi, sage-stubs/coding/bounds_catalog.pyi, sage-stubs/coding/channel.pyi, sage-stubs/coding/channels_catalog.pyi
+Paths: sage-stubs/coding/abstract_code.pyi, sage-stubs/coding/ag_code.pyi, sage-stubs/coding/ag_code_decoders.pyi, sage-stubs/coding/bch_code.pyi, sage-stubs/coding/binary_code.pyi, sage-stubs/coding/bounds_catalog.pyi, sage-stubs/coding/channel.pyi, sage-stubs/coding/channels_catalog.pyi, sage-stubs/algebras/quatalg/quaternion_algebra_cython.pyi, sage-stubs/algebras/quatalg/quaternion_algebra_element.pyi
 
-- [ ] T206 Clear existing type and lint diagnostics in the listed sage-stubs/coding stubs.
+- [ ] T206 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R207: T207
 Paths: sage-stubs/coding/code_bounds.pyi, sage-stubs/coding/code_constructions.pyi, sage-stubs/coding/codes_catalog.pyi, sage-stubs/coding/cyclic_code.pyi, sage-stubs/coding/databases.pyi, sage-stubs/coding/decoder.pyi, sage-stubs/coding/decoders_catalog.pyi, sage-stubs/coding/delsarte_bounds.pyi
@@ -631,14 +571,9 @@ Paths: sage-stubs/coding/codecan/autgroup_can_label.pyi, sage-stubs/coding/codec
 - [ ] T211 Clear existing type and lint diagnostics in the listed sage-stubs/coding/codecan stubs.
 
 ### Unit R212: T212
-Paths: sage-stubs/coding/guruswami_sudan/gs_decoder.pyi, sage-stubs/coding/guruswami_sudan/interpolation.pyi, sage-stubs/coding/guruswami_sudan/utils.pyi
+Paths: sage-stubs/coding/guruswami_sudan/gs_decoder.pyi, sage-stubs/coding/guruswami_sudan/interpolation.pyi, sage-stubs/coding/guruswami_sudan/utils.pyi, sage-stubs/coding/source_coding/huffman.pyi
 
-- [ ] T212 Clear existing type and lint diagnostics in the listed sage-stubs/coding/guruswami_sudan stubs.
-
-### Unit R213: T213
-Paths: sage-stubs/coding/source_coding/huffman.pyi
-
-- [ ] T213 Clear existing type and lint diagnostics in the listed sage-stubs/coding/source_coding stubs.
+- [ ] T212 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R214: T214
 Paths: sage-stubs/combinat/SJT.pyi, sage-stubs/combinat/abstract_tree.pyi, sage-stubs/combinat/affine_permutation.pyi, sage-stubs/combinat/algebraic_combinatorics.pyi, sage-stubs/combinat/alternating_sign_matrix.pyi, sage-stubs/combinat/backtrack.pyi, sage-stubs/combinat/baxter_permutations.pyi, sage-stubs/combinat/bijectionist.pyi
@@ -911,7 +846,7 @@ Paths: sage-stubs/combinat/words/suffix_trees.pyi, sage-stubs/combinat/words/wor
 - [ ] T267 Clear existing type and lint diagnostics in the listed sage-stubs/combinat/words stubs.
 
 ### Unit R268: T268
-Paths: sage-stubs/cpython/atexit.pyi, sage-stubs/cpython/debug.pyi
+Paths: sage-stubs/cpython/debug.pyi
 
 - [ ] T268 Clear existing type and lint diagnostics in the listed sage-stubs/cpython stubs.
 
@@ -935,15 +870,10 @@ Paths: sage-stubs/crypto/mq/mpolynomialsystemgenerator.pyi, sage-stubs/crypto/mq
 
 - [ ] T272 Clear existing type and lint diagnostics in the listed sage-stubs/crypto/mq stubs.
 
-### Unit R273: T273
-Paths: sage-stubs/crypto/public_key/blum_goldwasser.pyi
-
-- [ ] T273 Clear existing type and lint diagnostics in the listed sage-stubs/crypto/public_key stubs.
-
 ### Unit R274: T274
-Paths: sage-stubs/crypto/public_key/key_exchange/finite_field_diffie_hellman.pyi, sage-stubs/crypto/public_key/key_exchange/key_exchange_base.pyi, sage-stubs/crypto/public_key/key_exchange/sidh.pyi
+Paths: sage-stubs/crypto/public_key/key_exchange/finite_field_diffie_hellman.pyi, sage-stubs/crypto/public_key/key_exchange/key_exchange_base.pyi, sage-stubs/crypto/public_key/key_exchange/sidh.pyi, sage-stubs/crypto/public_key/blum_goldwasser.pyi
 
-- [ ] T274 Clear existing type and lint diagnostics in the listed sage-stubs/crypto/public_key/key_exchange stubs.
+- [ ] T274 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R275: T275
 Paths: sage-stubs/data_structures/binary_search.pyi, sage-stubs/data_structures/bitset.pyi, sage-stubs/data_structures/bitset_base.pyi, sage-stubs/data_structures/blas_dict.pyi, sage-stubs/data_structures/bounded_integer_sequences.pyi, sage-stubs/data_structures/mutable_poset.pyi, sage-stubs/data_structures/pairing_heap.pyi, sage-stubs/data_structures/stream.pyi
@@ -1046,224 +976,129 @@ Paths: sage-stubs/features/symengine_py.pyi, sage-stubs/features/tdlib.pyi, sage
 - [ ] T294 Clear existing type and lint diagnostics in the listed sage-stubs/features stubs.
 
 ### Unit R295: T295
-Paths: sage-stubs/functions/airy.pyi, sage-stubs/functions/bessel.pyi, sage-stubs/functions/gamma.pyi, sage-stubs/functions/hypergeometric.pyi, sage-stubs/functions/jacobi.pyi, sage-stubs/functions/log.pyi, sage-stubs/functions/min_max.pyi, sage-stubs/functions/orthogonal_polys.pyi
+Paths: sage-stubs/functions/airy.pyi, sage-stubs/functions/bessel.pyi, sage-stubs/functions/gamma.pyi, sage-stubs/functions/hypergeometric.pyi, sage-stubs/functions/jacobi.pyi, sage-stubs/functions/log.pyi, sage-stubs/functions/min_max.pyi, sage-stubs/functions/orthogonal_polys.pyi, sage-stubs/geometry/polyhedron/combinatorial_polyhedron/polyhedron_face_lattice.pyi
 
-- [ ] T295 Clear existing type and lint diagnostics in the listed sage-stubs/functions stubs.
+- [ ] T295 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R296: T296
-Paths: sage-stubs/functions/other.pyi, sage-stubs/functions/piecewise.pyi, sage-stubs/functions/prime_pi.pyi, sage-stubs/functions/special.pyi, sage-stubs/functions/spike_function.pyi, sage-stubs/functions/transcendental.pyi, sage-stubs/functions/wigner.pyi
+Paths: sage-stubs/functions/other.pyi, sage-stubs/functions/piecewise.pyi, sage-stubs/functions/prime_pi.pyi, sage-stubs/functions/special.pyi, sage-stubs/functions/spike_function.pyi, sage-stubs/functions/transcendental.pyi, sage-stubs/functions/wigner.pyi, sage-stubs/geometry/polyhedron/combinatorial_polyhedron/combinatorial_face.pyi, sage-stubs/geometry/polyhedron/combinatorial_polyhedron/conversions.pyi, sage-stubs/geometry/polyhedron/combinatorial_polyhedron/face_iterator.pyi
 
-- [ ] T296 Clear existing type and lint diagnostics in the listed sage-stubs/functions stubs.
+- [ ] T296 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R297: T297
-Paths: sage-stubs/game_theory/catalog.pyi, sage-stubs/game_theory/catalog_normal_form_games.pyi, sage-stubs/game_theory/cooperative_game.pyi, sage-stubs/game_theory/matching_game.pyi, sage-stubs/game_theory/normal_form_game.pyi, sage-stubs/game_theory/parser.pyi
+Paths: sage-stubs/game_theory/catalog.pyi, sage-stubs/game_theory/catalog_normal_form_games.pyi, sage-stubs/game_theory/cooperative_game.pyi, sage-stubs/game_theory/matching_game.pyi, sage-stubs/game_theory/normal_form_game.pyi, sage-stubs/game_theory/parser.pyi, sage-stubs/geometry/polyhedron/double_description_inhomogeneous.pyi, sage-stubs/geometry/polyhedron/face.pyi, sage-stubs/geometry/polyhedron/generating_function.pyi, sage-stubs/geometry/polyhedron/combinatorial_polyhedron/base.pyi
 
-- [ ] T297 Clear existing type and lint diagnostics in the listed sage-stubs/game_theory stubs.
+- [ ] T297 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R298: T298
-Paths: sage-stubs/games/hexad.pyi, sage-stubs/games/quantumino.pyi, sage-stubs/games/sudoku.pyi, sage-stubs/games/sudoku_backtrack.pyi
+Paths: sage-stubs/games/hexad.pyi, sage-stubs/games/quantumino.pyi, sage-stubs/games/sudoku.pyi, sage-stubs/games/sudoku_backtrack.pyi, sage-stubs/geometry/polyhedron/base_QQ.pyi, sage-stubs/geometry/polyhedron/base_ZZ.pyi, sage-stubs/geometry/polyhedron/base_number_field.pyi, sage-stubs/geometry/polyhedron/cdd_file_format.pyi, sage-stubs/geometry/polyhedron/constructor.pyi, sage-stubs/geometry/polyhedron/double_description.pyi
 
-- [ ] T298 Clear existing type and lint diagnostics in the listed sage-stubs/games stubs.
+- [ ] T298 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R299: T299
-Paths: sage-stubs/geometry/abc.pyi, sage-stubs/geometry/cone.pyi, sage-stubs/geometry/cone_catalog.pyi, sage-stubs/geometry/cone_critical_angles.pyi, sage-stubs/geometry/convex_set.pyi, sage-stubs/geometry/fan.pyi, sage-stubs/geometry/fan_isomorphism.pyi, sage-stubs/geometry/fan_morphism.pyi
+Paths: sage-stubs/geometry/abc.pyi, sage-stubs/geometry/cone.pyi, sage-stubs/geometry/cone_catalog.pyi, sage-stubs/geometry/cone_critical_angles.pyi, sage-stubs/geometry/convex_set.pyi, sage-stubs/geometry/fan.pyi, sage-stubs/geometry/fan_isomorphism.pyi, sage-stubs/geometry/fan_morphism.pyi, sage-stubs/geometry/polyhedron/base6.pyi, sage-stubs/geometry/polyhedron/base7.pyi
 
-- [ ] T299 Clear existing type and lint diagnostics in the listed sage-stubs/geometry stubs.
+- [ ] T299 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R300: T300
-Paths: sage-stubs/geometry/hasse_diagram.pyi, sage-stubs/geometry/lattice_polytope.pyi, sage-stubs/geometry/linear_expression.pyi, sage-stubs/geometry/newton_polygon.pyi, sage-stubs/geometry/point_collection.pyi, sage-stubs/geometry/polyhedral_complex.pyi, sage-stubs/geometry/relative_interior.pyi, sage-stubs/geometry/ribbon_graph.pyi
+Paths: sage-stubs/geometry/hasse_diagram.pyi, sage-stubs/geometry/lattice_polytope.pyi, sage-stubs/geometry/linear_expression.pyi, sage-stubs/geometry/newton_polygon.pyi, sage-stubs/geometry/point_collection.pyi, sage-stubs/geometry/polyhedral_complex.pyi, sage-stubs/geometry/relative_interior.pyi, sage-stubs/geometry/ribbon_graph.pyi, sage-stubs/geometry/polyhedron/base4.pyi, sage-stubs/geometry/polyhedron/base5.pyi
 
-- [ ] T300 Clear existing type and lint diagnostics in the listed sage-stubs/geometry stubs.
+- [ ] T300 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R301: T301
-Paths: sage-stubs/geometry/toric_lattice.pyi, sage-stubs/geometry/toric_lattice_element.pyi, sage-stubs/geometry/toric_plotter.pyi
+Paths: sage-stubs/geometry/toric_lattice.pyi, sage-stubs/geometry/toric_lattice_element.pyi, sage-stubs/geometry/toric_plotter.pyi, sage-stubs/geometry/hyperbolic_space/hyperbolic_coercion.pyi, sage-stubs/geometry/hyperbolic_space/hyperbolic_geodesic.pyi, sage-stubs/geometry/hyperbolic_space/hyperbolic_interface.pyi, sage-stubs/geometry/hyperbolic_space/hyperbolic_isometry.pyi, sage-stubs/geometry/hyperplane_arrangement/ordered_arrangement.pyi, sage-stubs/geometry/hyperplane_arrangement/plot.pyi, sage-stubs/geometry/polyhedron/base3.pyi
 
-- [ ] T301 Clear existing type and lint diagnostics in the listed sage-stubs/geometry stubs.
-
-### Unit R302: T302
-Paths: sage-stubs/geometry/hyperbolic_space/hyperbolic_coercion.pyi, sage-stubs/geometry/hyperbolic_space/hyperbolic_geodesic.pyi, sage-stubs/geometry/hyperbolic_space/hyperbolic_interface.pyi, sage-stubs/geometry/hyperbolic_space/hyperbolic_isometry.pyi
-
-- [ ] T302 Clear existing type and lint diagnostics in the listed sage-stubs/geometry/hyperbolic_space stubs.
-
-### Unit R303: T303
-Paths: sage-stubs/geometry/hyperplane_arrangement/hyperplane.pyi, sage-stubs/geometry/hyperplane_arrangement/library.pyi, sage-stubs/geometry/hyperplane_arrangement/ordered_arrangement.pyi, sage-stubs/geometry/hyperplane_arrangement/plot.pyi
-
-- [ ] T303 Clear existing type and lint diagnostics in the listed sage-stubs/geometry/hyperplane_arrangement stubs.
+- [ ] T301 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R304: T304
-Paths: sage-stubs/geometry/polyhedron/backend_cdd.pyi, sage-stubs/geometry/polyhedron/backend_cdd_rdf.pyi, sage-stubs/geometry/polyhedron/backend_field.pyi, sage-stubs/geometry/polyhedron/backend_normaliz.pyi, sage-stubs/geometry/polyhedron/backend_number_field.pyi, sage-stubs/geometry/polyhedron/backend_polymake.pyi, sage-stubs/geometry/polyhedron/backend_ppl.pyi, sage-stubs/geometry/polyhedron/base0.pyi
+Paths: sage-stubs/geometry/polyhedron/backend_cdd.pyi, sage-stubs/geometry/polyhedron/backend_cdd_rdf.pyi, sage-stubs/geometry/polyhedron/backend_field.pyi, sage-stubs/geometry/polyhedron/backend_normaliz.pyi, sage-stubs/geometry/polyhedron/backend_number_field.pyi, sage-stubs/geometry/polyhedron/backend_polymake.pyi, sage-stubs/geometry/polyhedron/backend_ppl.pyi, sage-stubs/geometry/polyhedron/base0.pyi, sage-stubs/geometry/hyperplane_arrangement/hyperplane.pyi, sage-stubs/geometry/hyperplane_arrangement/library.pyi
 
-- [ ] T304 Clear existing type and lint diagnostics in the listed sage-stubs/geometry/polyhedron stubs.
-
-### Unit R305: T305
-Paths: sage-stubs/geometry/polyhedron/base1.pyi, sage-stubs/geometry/polyhedron/base2.pyi, sage-stubs/geometry/polyhedron/base3.pyi, sage-stubs/geometry/polyhedron/base4.pyi, sage-stubs/geometry/polyhedron/base5.pyi, sage-stubs/geometry/polyhedron/base6.pyi, sage-stubs/geometry/polyhedron/base7.pyi, sage-stubs/geometry/polyhedron/base_QQ.pyi
-
-- [ ] T305 Clear existing type and lint diagnostics in the listed sage-stubs/geometry/polyhedron stubs.
-
-### Unit R306: T306
-Paths: sage-stubs/geometry/polyhedron/base_ZZ.pyi, sage-stubs/geometry/polyhedron/base_number_field.pyi, sage-stubs/geometry/polyhedron/cdd_file_format.pyi, sage-stubs/geometry/polyhedron/constructor.pyi, sage-stubs/geometry/polyhedron/double_description.pyi, sage-stubs/geometry/polyhedron/double_description_inhomogeneous.pyi, sage-stubs/geometry/polyhedron/face.pyi, sage-stubs/geometry/polyhedron/generating_function.pyi
-
-- [ ] T306 Clear existing type and lint diagnostics in the listed sage-stubs/geometry/polyhedron stubs.
+- [ ] T304 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R307: T307
-Paths: sage-stubs/geometry/polyhedron/lattice_euclidean_group_element.pyi, sage-stubs/geometry/polyhedron/library.pyi, sage-stubs/geometry/polyhedron/palp_database.pyi, sage-stubs/geometry/polyhedron/parent.pyi, sage-stubs/geometry/polyhedron/plot.pyi, sage-stubs/geometry/polyhedron/ppl_lattice_polygon.pyi, sage-stubs/geometry/polyhedron/ppl_lattice_polytope.pyi, sage-stubs/geometry/polyhedron/representation.pyi
+Paths: sage-stubs/geometry/polyhedron/lattice_euclidean_group_element.pyi, sage-stubs/geometry/polyhedron/library.pyi, sage-stubs/geometry/polyhedron/palp_database.pyi, sage-stubs/geometry/polyhedron/parent.pyi, sage-stubs/geometry/polyhedron/plot.pyi, sage-stubs/geometry/polyhedron/ppl_lattice_polygon.pyi, sage-stubs/geometry/polyhedron/ppl_lattice_polytope.pyi, sage-stubs/geometry/polyhedron/representation.pyi, sage-stubs/geometry/polyhedron/base1.pyi, sage-stubs/geometry/polyhedron/base2.pyi
 
-- [ ] T307 Clear existing type and lint diagnostics in the listed sage-stubs/geometry/polyhedron stubs.
-
-### Unit R308: T308
-Paths: sage-stubs/geometry/polyhedron/combinatorial_polyhedron/base.pyi, sage-stubs/geometry/polyhedron/combinatorial_polyhedron/combinatorial_face.pyi, sage-stubs/geometry/polyhedron/combinatorial_polyhedron/conversions.pyi, sage-stubs/geometry/polyhedron/combinatorial_polyhedron/face_iterator.pyi, sage-stubs/geometry/polyhedron/combinatorial_polyhedron/polyhedron_face_lattice.pyi
-
-- [ ] T308 Clear existing type and lint diagnostics in the listed sage-stubs/geometry/polyhedron/combinatorial_polyhedron stubs.
-
-### Unit R309: T309
-Paths: sage-stubs/geometry/polyhedron/modules/formal_polyhedra_module.pyi
-
-- [ ] T309 Clear existing type and lint diagnostics in the listed sage-stubs/geometry/polyhedron/modules stubs.
-
-### Unit R310: T310
-Paths: sage-stubs/geometry/riemannian_manifolds/parametrized_surface3d.pyi, sage-stubs/geometry/riemannian_manifolds/surface3d_generators.pyi
-
-- [ ] T310 Clear existing type and lint diagnostics in the listed sage-stubs/geometry/riemannian_manifolds stubs.
-
-### Unit R311: T311
-Paths: sage-stubs/geometry/triangulation/point_configuration.pyi
-
-- [ ] T311 Clear existing type and lint diagnostics in the listed sage-stubs/geometry/triangulation stubs.
-
-### Unit R312: T312
-Paths: sage-stubs/graphs/asteroidal_triples.pyi, sage-stubs/graphs/bipartite_graph.pyi, sage-stubs/graphs/centrality.pyi, sage-stubs/graphs/chrompoly.pyi, sage-stubs/graphs/cliquer.pyi, sage-stubs/graphs/cographs.pyi, sage-stubs/graphs/comparability.pyi, sage-stubs/graphs/connectivity.pyi
-
-- [ ] T312 Clear existing type and lint diagnostics in the listed sage-stubs/graphs stubs.
-
-### Unit R313: T313
-Paths: sage-stubs/graphs/convexity_properties.pyi, sage-stubs/graphs/cycle_enumeration.pyi, sage-stubs/graphs/digraph_generators.pyi, sage-stubs/graphs/distances_all_pairs.pyi, sage-stubs/graphs/domination.pyi, sage-stubs/graphs/generic_graph_pyx.pyi, sage-stubs/graphs/genus.pyi, sage-stubs/graphs/graph_coloring.pyi
-
-- [ ] T313 Clear existing type and lint diagnostics in the listed sage-stubs/graphs stubs.
-
-### Unit R314: T314
-Paths: sage-stubs/graphs/graph_database.pyi, sage-stubs/graphs/graph_input.pyi, sage-stubs/graphs/graph_latex.pyi, sage-stubs/graphs/graph_list.pyi, sage-stubs/graphs/graph_plot.pyi, sage-stubs/graphs/graph_plot_js.pyi, sage-stubs/graphs/hyperbolicity.pyi, sage-stubs/graphs/hypergraph_generators.pyi
-
-- [ ] T314 Clear existing type and lint diagnostics in the listed sage-stubs/graphs stubs.
-
-### Unit R315: T315
-Paths: sage-stubs/graphs/isgci.pyi, sage-stubs/graphs/line_graph.pyi, sage-stubs/graphs/matching.pyi, sage-stubs/graphs/matching_covered_graph.pyi, sage-stubs/graphs/matchpoly.pyi, sage-stubs/graphs/morphisms.pyi, sage-stubs/graphs/orientations.pyi, sage-stubs/graphs/partial_cube.pyi
-
-- [ ] T315 Clear existing type and lint diagnostics in the listed sage-stubs/graphs stubs.
-
-### Unit R316: T316
-Paths: sage-stubs/graphs/path_enumeration.pyi, sage-stubs/graphs/planarity.pyi, sage-stubs/graphs/pq_trees.pyi, sage-stubs/graphs/print_graphs.pyi, sage-stubs/graphs/schnyder.pyi, sage-stubs/graphs/spanning_tree.pyi, sage-stubs/graphs/strongly_regular_db.pyi, sage-stubs/graphs/traversals.pyi
-
-- [ ] T316 Clear existing type and lint diagnostics in the listed sage-stubs/graphs stubs.
-
-### Unit R317: T317
-Paths: sage-stubs/graphs/tutte_polynomial.pyi, sage-stubs/graphs/weakly_chordal.pyi
-
-- [ ] T317 Clear existing type and lint diagnostics in the listed sage-stubs/graphs stubs.
-
-### Unit R318: T318
-Paths: sage-stubs/graphs/base/boost_graph.pyi, sage-stubs/graphs/base/c_graph.pyi, sage-stubs/graphs/base/dense_graph.pyi, sage-stubs/graphs/base/graph_backends.pyi, sage-stubs/graphs/base/sparse_graph.pyi, sage-stubs/graphs/base/static_dense_graph.pyi, sage-stubs/graphs/base/static_sparse_backend.pyi, sage-stubs/graphs/base/static_sparse_graph.pyi
-
-- [ ] T318 Clear existing type and lint diagnostics in the listed sage-stubs/graphs/base stubs.
-
-### Unit R319: T319
-Paths: sage-stubs/graphs/generators/basic.pyi, sage-stubs/graphs/generators/chessboard.pyi, sage-stubs/graphs/generators/classical_geometries.pyi, sage-stubs/graphs/generators/degree_sequence.pyi, sage-stubs/graphs/generators/distance_regular.pyi, sage-stubs/graphs/generators/families.pyi, sage-stubs/graphs/generators/intersection.pyi, sage-stubs/graphs/generators/luw_graphs.pyi
-
-- [ ] T319 Clear existing type and lint diagnostics in the listed sage-stubs/graphs/generators stubs.
-
-### Unit R320: T320
-Paths: sage-stubs/graphs/generators/random.pyi, sage-stubs/graphs/generators/smallgraphs.pyi, sage-stubs/graphs/generators/trees.pyi, sage-stubs/graphs/generators/world_map.pyi
-
-- [ ] T320 Clear existing type and lint diagnostics in the listed sage-stubs/graphs/generators stubs.
-
-### Unit R321: T321
-Paths: sage-stubs/graphs/graph_decompositions/clique_separators.pyi, sage-stubs/graphs/graph_decompositions/cutwidth.pyi, sage-stubs/graphs/graph_decompositions/graph_products.pyi, sage-stubs/graphs/graph_decompositions/modular_decomposition.pyi, sage-stubs/graphs/graph_decompositions/rankwidth.pyi, sage-stubs/graphs/graph_decompositions/slice_decomposition.pyi, sage-stubs/graphs/graph_decompositions/tdlib.pyi, sage-stubs/graphs/graph_decompositions/tree_decomposition.pyi
-
-- [ ] T321 Clear existing type and lint diagnostics in the listed sage-stubs/graphs/graph_decompositions stubs.
-
-### Unit R322: T322
-Paths: sage-stubs/graphs/graph_decompositions/vertex_separation.pyi
-
-- [ ] T322 Clear existing type and lint diagnostics in the listed sage-stubs/graphs/graph_decompositions stubs.
+- [ ] T307 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R323: T323
-Paths: sage-stubs/groups/artin.pyi, sage-stubs/groups/braid.pyi, sage-stubs/groups/cactus_group.pyi, sage-stubs/groups/class_function.pyi, sage-stubs/groups/cubic_braid.pyi, sage-stubs/groups/finitely_presented.pyi, sage-stubs/groups/finitely_presented_catalog.pyi, sage-stubs/groups/finitely_presented_named.pyi
+Paths: sage-stubs/groups/artin.pyi, sage-stubs/groups/braid.pyi, sage-stubs/groups/cactus_group.pyi, sage-stubs/groups/class_function.pyi, sage-stubs/groups/cubic_braid.pyi, sage-stubs/groups/finitely_presented.pyi, sage-stubs/groups/finitely_presented_catalog.pyi, sage-stubs/groups/finitely_presented_named.pyi, sage-stubs/geometry/polyhedron/modules/formal_polyhedra_module.pyi, sage-stubs/geometry/riemannian_manifolds/parametrized_surface3d.pyi
 
-- [ ] T323 Clear existing type and lint diagnostics in the listed sage-stubs/groups stubs.
+- [ ] T323 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R324: T324
-Paths: sage-stubs/groups/free_group.pyi, sage-stubs/groups/galois_group.pyi, sage-stubs/groups/galois_group_perm.pyi, sage-stubs/groups/generic.pyi, sage-stubs/groups/group_exp.pyi, sage-stubs/groups/group_semidirect_product.pyi, sage-stubs/groups/groups_catalog.pyi, sage-stubs/groups/indexed_free_group.pyi
+Paths: sage-stubs/groups/free_group.pyi, sage-stubs/groups/galois_group.pyi, sage-stubs/groups/galois_group_perm.pyi, sage-stubs/groups/generic.pyi, sage-stubs/groups/group_exp.pyi, sage-stubs/groups/group_semidirect_product.pyi, sage-stubs/groups/groups_catalog.pyi, sage-stubs/groups/indexed_free_group.pyi, sage-stubs/geometry/riemannian_manifolds/surface3d_generators.pyi, sage-stubs/geometry/triangulation/point_configuration.pyi
 
-- [ ] T324 Clear existing type and lint diagnostics in the listed sage-stubs/groups stubs.
+- [ ] T324 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R325: T325
-Paths: sage-stubs/groups/kernel_subgroup.pyi, sage-stubs/groups/libgap_group.pyi, sage-stubs/groups/libgap_morphism.pyi, sage-stubs/groups/raag.pyi, sage-stubs/groups/symmetric_group_algebra.pyi
+Paths: sage-stubs/groups/kernel_subgroup.pyi, sage-stubs/groups/libgap_group.pyi, sage-stubs/groups/libgap_morphism.pyi, sage-stubs/groups/raag.pyi, sage-stubs/groups/symmetric_group_algebra.pyi, sage-stubs/graphs/asteroidal_triples.pyi, sage-stubs/graphs/bipartite_graph.pyi, sage-stubs/graphs/centrality.pyi, sage-stubs/graphs/chrompoly.pyi, sage-stubs/graphs/cliquer.pyi
 
-- [ ] T325 Clear existing type and lint diagnostics in the listed sage-stubs/groups stubs.
+- [ ] T325 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R326: T326
-Paths: sage-stubs/groups/abelian_gps/abelian_group.pyi, sage-stubs/groups/abelian_gps/abelian_group_element.pyi, sage-stubs/groups/abelian_gps/abelian_group_gap.pyi, sage-stubs/groups/abelian_gps/abelian_group_morphism.pyi, sage-stubs/groups/abelian_gps/dual_abelian_group.pyi, sage-stubs/groups/abelian_gps/element_base.pyi
+Paths: sage-stubs/groups/abelian_gps/abelian_group.pyi, sage-stubs/groups/abelian_gps/abelian_group_element.pyi, sage-stubs/groups/abelian_gps/abelian_group_gap.pyi, sage-stubs/groups/abelian_gps/abelian_group_morphism.pyi, sage-stubs/groups/abelian_gps/dual_abelian_group.pyi, sage-stubs/groups/abelian_gps/element_base.pyi, sage-stubs/graphs/cographs.pyi, sage-stubs/graphs/comparability.pyi, sage-stubs/graphs/connectivity.pyi, sage-stubs/graphs/convexity_properties.pyi
 
-- [ ] T326 Clear existing type and lint diagnostics in the listed sage-stubs/groups/abelian_gps stubs.
+- [ ] T326 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R327: T327
-Paths: sage-stubs/groups/additive_abelian/additive_abelian_group.pyi, sage-stubs/groups/additive_abelian/additive_abelian_wrapper.pyi, sage-stubs/groups/additive_abelian/qmodnz.pyi
+Paths: sage-stubs/groups/additive_abelian/additive_abelian_group.pyi, sage-stubs/groups/additive_abelian/additive_abelian_wrapper.pyi, sage-stubs/groups/additive_abelian/qmodnz.pyi, sage-stubs/graphs/cycle_enumeration.pyi, sage-stubs/graphs/digraph_generators.pyi, sage-stubs/graphs/distances_all_pairs.pyi, sage-stubs/graphs/domination.pyi, sage-stubs/graphs/generic_graph_pyx.pyi, sage-stubs/graphs/genus.pyi, sage-stubs/graphs/graph_coloring.pyi
 
-- [ ] T327 Clear existing type and lint diagnostics in the listed sage-stubs/groups/additive_abelian stubs.
+- [ ] T327 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R328: T328
-Paths: sage-stubs/groups/affine_gps/affine_group.pyi, sage-stubs/groups/affine_gps/catalog.pyi, sage-stubs/groups/affine_gps/euclidean_group.pyi, sage-stubs/groups/affine_gps/group_element.pyi
+Paths: sage-stubs/groups/affine_gps/affine_group.pyi, sage-stubs/groups/affine_gps/catalog.pyi, sage-stubs/groups/affine_gps/euclidean_group.pyi, sage-stubs/groups/affine_gps/group_element.pyi, sage-stubs/graphs/graph_database.pyi, sage-stubs/graphs/graph_input.pyi, sage-stubs/graphs/graph_latex.pyi, sage-stubs/graphs/graph_list.pyi, sage-stubs/graphs/graph_plot.pyi, sage-stubs/graphs/graph_plot_js.pyi
 
-- [ ] T328 Clear existing type and lint diagnostics in the listed sage-stubs/groups/affine_gps stubs.
+- [ ] T328 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R329: T329
-Paths: sage-stubs/groups/lie_gps/catalog.pyi, sage-stubs/groups/lie_gps/nilpotent_lie_group.pyi
+Paths: sage-stubs/groups/lie_gps/catalog.pyi, sage-stubs/groups/lie_gps/nilpotent_lie_group.pyi, sage-stubs/graphs/hyperbolicity.pyi, sage-stubs/graphs/hypergraph_generators.pyi, sage-stubs/graphs/isgci.pyi, sage-stubs/graphs/line_graph.pyi, sage-stubs/graphs/matching.pyi, sage-stubs/graphs/matching_covered_graph.pyi, sage-stubs/graphs/matchpoly.pyi, sage-stubs/graphs/morphisms.pyi
 
-- [ ] T329 Clear existing type and lint diagnostics in the listed sage-stubs/groups/lie_gps stubs.
+- [ ] T329 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R330: T330
-Paths: sage-stubs/groups/matrix_gps/binary_dihedral.pyi, sage-stubs/groups/matrix_gps/catalog.pyi, sage-stubs/groups/matrix_gps/coxeter_group.pyi, sage-stubs/groups/matrix_gps/finitely_generated.pyi, sage-stubs/groups/matrix_gps/finitely_generated_gap.pyi, sage-stubs/groups/matrix_gps/group_element.pyi, sage-stubs/groups/matrix_gps/heisenberg.pyi, sage-stubs/groups/matrix_gps/linear.pyi
+Paths: sage-stubs/groups/matrix_gps/binary_dihedral.pyi, sage-stubs/groups/matrix_gps/catalog.pyi, sage-stubs/groups/matrix_gps/coxeter_group.pyi, sage-stubs/groups/matrix_gps/finitely_generated.pyi, sage-stubs/groups/matrix_gps/finitely_generated_gap.pyi, sage-stubs/groups/matrix_gps/group_element.pyi, sage-stubs/groups/matrix_gps/heisenberg.pyi, sage-stubs/groups/matrix_gps/linear.pyi, sage-stubs/graphs/orientations.pyi, sage-stubs/graphs/partial_cube.pyi
 
-- [ ] T330 Clear existing type and lint diagnostics in the listed sage-stubs/groups/matrix_gps stubs.
+- [ ] T330 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R331: T331
-Paths: sage-stubs/groups/matrix_gps/linear_gap.pyi, sage-stubs/groups/matrix_gps/matrix_group.pyi, sage-stubs/groups/matrix_gps/named_group.pyi, sage-stubs/groups/matrix_gps/named_group_gap.pyi, sage-stubs/groups/matrix_gps/orthogonal.pyi, sage-stubs/groups/matrix_gps/orthogonal_gap.pyi, sage-stubs/groups/matrix_gps/pickling_overrides.pyi, sage-stubs/groups/matrix_gps/symplectic.pyi
+Paths: sage-stubs/groups/matrix_gps/linear_gap.pyi, sage-stubs/groups/matrix_gps/matrix_group.pyi, sage-stubs/groups/matrix_gps/named_group.pyi, sage-stubs/groups/matrix_gps/named_group_gap.pyi, sage-stubs/groups/matrix_gps/orthogonal.pyi, sage-stubs/groups/matrix_gps/orthogonal_gap.pyi, sage-stubs/groups/matrix_gps/pickling_overrides.pyi, sage-stubs/groups/matrix_gps/symplectic.pyi, sage-stubs/graphs/path_enumeration.pyi, sage-stubs/graphs/planarity.pyi
 
-- [ ] T331 Clear existing type and lint diagnostics in the listed sage-stubs/groups/matrix_gps stubs.
+- [ ] T331 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R332: T332
-Paths: sage-stubs/groups/matrix_gps/symplectic_gap.pyi, sage-stubs/groups/matrix_gps/unitary.pyi, sage-stubs/groups/matrix_gps/unitary_gap.pyi
+Paths: sage-stubs/groups/matrix_gps/symplectic_gap.pyi, sage-stubs/groups/matrix_gps/unitary.pyi, sage-stubs/groups/matrix_gps/unitary_gap.pyi, sage-stubs/graphs/pq_trees.pyi, sage-stubs/graphs/print_graphs.pyi, sage-stubs/graphs/schnyder.pyi, sage-stubs/graphs/spanning_tree.pyi, sage-stubs/graphs/strongly_regular_db.pyi, sage-stubs/graphs/traversals.pyi, sage-stubs/graphs/tutte_polynomial.pyi
 
-- [ ] T332 Clear existing type and lint diagnostics in the listed sage-stubs/groups/matrix_gps stubs.
+- [ ] T332 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R333: T333
-Paths: sage-stubs/groups/misc_gps/argument_groups.pyi, sage-stubs/groups/misc_gps/imaginary_groups.pyi, sage-stubs/groups/misc_gps/misc_groups.pyi, sage-stubs/groups/misc_gps/misc_groups_catalog.pyi
+Paths: sage-stubs/groups/misc_gps/argument_groups.pyi, sage-stubs/groups/misc_gps/imaginary_groups.pyi, sage-stubs/groups/misc_gps/misc_groups.pyi, sage-stubs/groups/misc_gps/misc_groups_catalog.pyi, sage-stubs/graphs/weakly_chordal.pyi, sage-stubs/graphs/base/boost_graph.pyi, sage-stubs/graphs/base/c_graph.pyi, sage-stubs/graphs/base/dense_graph.pyi, sage-stubs/graphs/base/graph_backends.pyi, sage-stubs/graphs/base/sparse_graph.pyi
 
-- [ ] T333 Clear existing type and lint diagnostics in the listed sage-stubs/groups/misc_gps stubs.
+- [ ] T333 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R334: T334
-Paths: sage-stubs/groups/perm_gps/constructor.pyi, sage-stubs/groups/perm_gps/cubegroup.pyi, sage-stubs/groups/perm_gps/permgroup.pyi, sage-stubs/groups/perm_gps/permgroup_morphism.pyi, sage-stubs/groups/perm_gps/permgroup_named.pyi, sage-stubs/groups/perm_gps/permutation_groups_catalog.pyi, sage-stubs/groups/perm_gps/symgp_conjugacy_class.pyi
+Paths: sage-stubs/groups/perm_gps/constructor.pyi, sage-stubs/groups/perm_gps/cubegroup.pyi, sage-stubs/groups/perm_gps/permgroup.pyi, sage-stubs/groups/perm_gps/permgroup_morphism.pyi, sage-stubs/groups/perm_gps/permgroup_named.pyi, sage-stubs/groups/perm_gps/permutation_groups_catalog.pyi, sage-stubs/groups/perm_gps/symgp_conjugacy_class.pyi, sage-stubs/graphs/base/static_dense_graph.pyi, sage-stubs/graphs/base/static_sparse_backend.pyi, sage-stubs/graphs/base/static_sparse_graph.pyi
 
-- [ ] T334 Clear existing type and lint diagnostics in the listed sage-stubs/groups/perm_gps stubs.
+- [ ] T334 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R335: T335
-Paths: sage-stubs/groups/perm_gps/partn_ref/automorphism_group_canonical_label.pyi, sage-stubs/groups/perm_gps/partn_ref/canonical_augmentation.pyi, sage-stubs/groups/perm_gps/partn_ref/data_structures.pyi, sage-stubs/groups/perm_gps/partn_ref/double_coset.pyi, sage-stubs/groups/perm_gps/partn_ref/refinement_binary.pyi, sage-stubs/groups/perm_gps/partn_ref/refinement_graphs.pyi, sage-stubs/groups/perm_gps/partn_ref/refinement_lists.pyi, sage-stubs/groups/perm_gps/partn_ref/refinement_matrices.pyi
+Paths: sage-stubs/groups/perm_gps/partn_ref/automorphism_group_canonical_label.pyi, sage-stubs/groups/perm_gps/partn_ref/canonical_augmentation.pyi, sage-stubs/groups/perm_gps/partn_ref/data_structures.pyi, sage-stubs/groups/perm_gps/partn_ref/double_coset.pyi, sage-stubs/groups/perm_gps/partn_ref/refinement_binary.pyi, sage-stubs/groups/perm_gps/partn_ref/refinement_graphs.pyi, sage-stubs/groups/perm_gps/partn_ref/refinement_lists.pyi, sage-stubs/groups/perm_gps/partn_ref/refinement_matrices.pyi, sage-stubs/graphs/generators/basic.pyi, sage-stubs/graphs/generators/chessboard.pyi
 
-- [ ] T335 Clear existing type and lint diagnostics in the listed sage-stubs/groups/perm_gps/partn_ref stubs.
+- [ ] T335 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R336: T336
-Paths: sage-stubs/groups/perm_gps/partn_ref/refinement_python.pyi, sage-stubs/groups/perm_gps/partn_ref/refinement_sets.pyi
+Paths: sage-stubs/groups/perm_gps/partn_ref/refinement_python.pyi, sage-stubs/groups/perm_gps/partn_ref/refinement_sets.pyi, sage-stubs/graphs/generators/classical_geometries.pyi, sage-stubs/graphs/generators/degree_sequence.pyi, sage-stubs/graphs/generators/distance_regular.pyi, sage-stubs/graphs/generators/families.pyi, sage-stubs/graphs/generators/intersection.pyi, sage-stubs/graphs/generators/luw_graphs.pyi, sage-stubs/graphs/generators/random.pyi, sage-stubs/graphs/generators/smallgraphs.pyi
 
-- [ ] T336 Clear existing type and lint diagnostics in the listed sage-stubs/groups/perm_gps/partn_ref stubs.
+- [ ] T336 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R337: T337
-Paths: sage-stubs/groups/perm_gps/partn_ref2/refinement_generic.pyi
+Paths: sage-stubs/groups/perm_gps/partn_ref2/refinement_generic.pyi, sage-stubs/graphs/generators/trees.pyi, sage-stubs/graphs/generators/world_map.pyi, sage-stubs/graphs/graph_decompositions/clique_separators.pyi, sage-stubs/graphs/graph_decompositions/cutwidth.pyi, sage-stubs/graphs/graph_decompositions/graph_products.pyi, sage-stubs/graphs/graph_decompositions/modular_decomposition.pyi, sage-stubs/graphs/graph_decompositions/rankwidth.pyi, sage-stubs/graphs/graph_decompositions/slice_decomposition.pyi, sage-stubs/graphs/graph_decompositions/tdlib.pyi
 
-- [ ] T337 Clear existing type and lint diagnostics in the listed sage-stubs/groups/perm_gps/partn_ref2 stubs.
+- [ ] T337 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R338: T338
-Paths: sage-stubs/groups/semimonomial_transformations/semimonomial_transformation.pyi, sage-stubs/groups/semimonomial_transformations/semimonomial_transformation_group.pyi
+Paths: sage-stubs/groups/semimonomial_transformations/semimonomial_transformation.pyi, sage-stubs/groups/semimonomial_transformations/semimonomial_transformation_group.pyi, sage-stubs/graphs/graph_decompositions/tree_decomposition.pyi, sage-stubs/graphs/graph_decompositions/vertex_separation.pyi
 
-- [ ] T338 Clear existing type and lint diagnostics in the listed sage-stubs/groups/semimonomial_transformations stubs.
+- [ ] T338 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R339: T339
 Paths: sage-stubs/homology/algebraic_topological_model.pyi, sage-stubs/homology/chain_complex.pyi, sage-stubs/homology/chain_complex_homspace.pyi, sage-stubs/homology/chain_complex_morphism.pyi, sage-stubs/homology/chain_homotopy.pyi, sage-stubs/homology/chains.pyi, sage-stubs/homology/free_resolution.pyi, sage-stubs/homology/graded_resolution.pyi
@@ -1476,49 +1311,34 @@ Paths: sage-stubs/manifolds/differentiable/tensorfield_module.pyi, sage-stubs/ma
 - [ ] T380 Clear existing type and lint diagnostics in the listed sage-stubs/manifolds/differentiable stubs.
 
 ### Unit R381: T381
-Paths: sage-stubs/manifolds/differentiable/examples/euclidean.pyi, sage-stubs/manifolds/differentiable/examples/real_line.pyi, sage-stubs/manifolds/differentiable/examples/sphere.pyi, sage-stubs/manifolds/differentiable/examples/symplectic_space.pyi
+Paths: sage-stubs/manifolds/differentiable/examples/euclidean.pyi, sage-stubs/manifolds/differentiable/examples/real_line.pyi, sage-stubs/manifolds/differentiable/examples/sphere.pyi, sage-stubs/manifolds/differentiable/examples/symplectic_space.pyi, sage-stubs/matroids/gammoid.pyi, sage-stubs/matroids/graphic_matroid.pyi, sage-stubs/matroids/linear_matroid.pyi, sage-stubs/matroids/matroid.pyi, sage-stubs/matroids/matroids_plot_helpers.pyi, sage-stubs/matroids/utilities.pyi
 
-- [ ] T381 Clear existing type and lint diagnostics in the listed sage-stubs/manifolds/differentiable/examples stubs.
+- [ ] T381 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R382: T382
-Paths: sage-stubs/manifolds/subsets/closure.pyi
+Paths: sage-stubs/manifolds/subsets/closure.pyi, sage-stubs/matroids/basis_exchange_matroid.pyi, sage-stubs/matroids/basis_matroid.pyi, sage-stubs/matroids/chow_ring.pyi, sage-stubs/matroids/chow_ring_ideal.pyi, sage-stubs/matroids/circuit_closures_matroid.pyi, sage-stubs/matroids/circuits_matroid.pyi, sage-stubs/matroids/constructor.pyi, sage-stubs/matroids/database_matroids.pyi, sage-stubs/matroids/extension.pyi
 
-- [ ] T382 Clear existing type and lint diagnostics in the listed sage-stubs/manifolds/subsets stubs.
-
-### Unit R383: T383
-Paths: sage-stubs/matroids/basis_exchange_matroid.pyi, sage-stubs/matroids/basis_matroid.pyi, sage-stubs/matroids/chow_ring.pyi, sage-stubs/matroids/chow_ring_ideal.pyi, sage-stubs/matroids/circuit_closures_matroid.pyi, sage-stubs/matroids/circuits_matroid.pyi, sage-stubs/matroids/constructor.pyi, sage-stubs/matroids/database_matroids.pyi
-
-- [ ] T383 Clear existing type and lint diagnostics in the listed sage-stubs/matroids stubs.
-
-### Unit R384: T384
-Paths: sage-stubs/matroids/dual_matroid.pyi, sage-stubs/matroids/extension.pyi, sage-stubs/matroids/flats_matroid.pyi, sage-stubs/matroids/gammoid.pyi, sage-stubs/matroids/graphic_matroid.pyi, sage-stubs/matroids/linear_matroid.pyi, sage-stubs/matroids/matroid.pyi, sage-stubs/matroids/matroids_plot_helpers.pyi
-
-- [ ] T384 Clear existing type and lint diagnostics in the listed sage-stubs/matroids stubs.
-
-### Unit R385: T385
-Paths: sage-stubs/matroids/minor_matroid.pyi, sage-stubs/matroids/set_system.pyi, sage-stubs/matroids/transversal_matroid.pyi, sage-stubs/matroids/union_matroid.pyi, sage-stubs/matroids/unpickling.pyi, sage-stubs/matroids/utilities.pyi
-
-- [ ] T385 Clear existing type and lint diagnostics in the listed sage-stubs/matroids stubs.
+- [ ] T382 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R386: T386
-Paths: sage-stubs/misc/banner.pyi, sage-stubs/misc/benchmark.pyi, sage-stubs/misc/bindable_class.pyi, sage-stubs/misc/c3.pyi, sage-stubs/misc/c3_controlled.pyi, sage-stubs/misc/cachefunc.pyi, sage-stubs/misc/call.pyi, sage-stubs/misc/citation.pyi
+Paths: sage-stubs/misc/banner.pyi, sage-stubs/misc/benchmark.pyi, sage-stubs/misc/bindable_class.pyi, sage-stubs/misc/c3.pyi, sage-stubs/misc/c3_controlled.pyi, sage-stubs/misc/cachefunc.pyi, sage-stubs/misc/call.pyi, sage-stubs/misc/citation.pyi, sage-stubs/matroids/dual_matroid.pyi, sage-stubs/matroids/flats_matroid.pyi
 
-- [ ] T386 Clear existing type and lint diagnostics in the listed sage-stubs/misc stubs.
+- [ ] T386 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R387: T387
-Paths: sage-stubs/misc/classgraph.pyi, sage-stubs/misc/compat.pyi, sage-stubs/misc/converting_dict.pyi, sage-stubs/misc/copying.pyi, sage-stubs/misc/cython.pyi, sage-stubs/misc/decorators.pyi, sage-stubs/misc/dev_tools.pyi, sage-stubs/misc/edit_module.pyi
+Paths: sage-stubs/misc/classgraph.pyi, sage-stubs/misc/compat.pyi, sage-stubs/misc/converting_dict.pyi, sage-stubs/misc/copying.pyi, sage-stubs/misc/cython.pyi, sage-stubs/misc/decorators.pyi, sage-stubs/misc/dev_tools.pyi, sage-stubs/misc/edit_module.pyi, sage-stubs/matroids/minor_matroid.pyi, sage-stubs/matroids/set_system.pyi
 
-- [ ] T387 Clear existing type and lint diagnostics in the listed sage-stubs/misc stubs.
+- [ ] T387 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R388: T388
-Paths: sage-stubs/misc/explain_pickle.pyi, sage-stubs/misc/fast_methods.pyi, sage-stubs/misc/flatten.pyi, sage-stubs/misc/fpickle.pyi, sage-stubs/misc/function_mangling.pyi, sage-stubs/misc/functional.pyi, sage-stubs/misc/gperftools.pyi, sage-stubs/misc/html.pyi
+Paths: sage-stubs/misc/explain_pickle.pyi, sage-stubs/misc/fast_methods.pyi, sage-stubs/misc/flatten.pyi, sage-stubs/misc/fpickle.pyi, sage-stubs/misc/function_mangling.pyi, sage-stubs/misc/functional.pyi, sage-stubs/misc/gperftools.pyi, sage-stubs/misc/html.pyi, sage-stubs/matroids/transversal_matroid.pyi, sage-stubs/matroids/union_matroid.pyi
 
-- [ ] T388 Clear existing type and lint diagnostics in the listed sage-stubs/misc stubs.
+- [ ] T388 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R389: T389
-Paths: sage-stubs/misc/inline_fortran.pyi, sage-stubs/misc/instancedoc.pyi, sage-stubs/misc/latex_macros.pyi, sage-stubs/misc/latex_standalone.pyi, sage-stubs/misc/lazy_attribute.pyi, sage-stubs/misc/lazy_format.pyi, sage-stubs/misc/lazy_list.pyi, sage-stubs/misc/lazy_string.pyi
+Paths: sage-stubs/misc/inline_fortran.pyi, sage-stubs/misc/instancedoc.pyi, sage-stubs/misc/latex_macros.pyi, sage-stubs/misc/latex_standalone.pyi, sage-stubs/misc/lazy_attribute.pyi, sage-stubs/misc/lazy_format.pyi, sage-stubs/misc/lazy_list.pyi, sage-stubs/misc/lazy_string.pyi, sage-stubs/matroids/unpickling.pyi
 
-- [ ] T389 Clear existing type and lint diagnostics in the listed sage-stubs/misc stubs.
+- [ ] T389 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R390: T390
 Paths: sage-stubs/misc/map_threaded.pyi, sage-stubs/misc/mathml.pyi, sage-stubs/misc/misc.pyi, sage-stubs/misc/misc_c.pyi, sage-stubs/misc/mrange.pyi, sage-stubs/misc/nested_class.pyi, sage-stubs/misc/package.pyi, sage-stubs/misc/parser.pyi
@@ -1565,15 +1385,10 @@ Paths: sage-stubs/modular/arithgroup/arithgroup_generic.pyi, sage-stubs/modular/
 
 - [ ] T398 Clear existing type and lint diagnostics in the listed sage-stubs/modular/arithgroup stubs.
 
-### Unit R399: T399
-Paths: sage-stubs/modular/arithgroup/congroup_sl2z.pyi
-
-- [ ] T399 Clear existing type and lint diagnostics in the listed sage-stubs/modular/arithgroup stubs.
-
 ### Unit R400: T400
-Paths: sage-stubs/modular/btquotients/__init__.pyi, sage-stubs/modular/btquotients/btquotient.pyi, sage-stubs/modular/btquotients/pautomorphicform.pyi
+Paths: sage-stubs/modular/btquotients/__init__.pyi, sage-stubs/modular/btquotients/btquotient.pyi, sage-stubs/modular/btquotients/pautomorphicform.pyi, sage-stubs/modular/arithgroup/congroup_sl2z.pyi
 
-- [ ] T400 Clear existing type and lint diagnostics in the listed sage-stubs/modular/btquotients stubs.
+- [ ] T400 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R401: T401
 Paths: sage-stubs/modular/drinfeld_modform/congroup_gamma0.pyi, sage-stubs/modular/drinfeld_modform/element.pyi, sage-stubs/modular/drinfeld_modform/ring.pyi, sage-stubs/modular/drinfeld_modform/tutorial.pyi
@@ -1671,94 +1486,59 @@ Paths: sage-stubs/numerical/gauss_legendre.pyi, sage-stubs/numerical/interactive
 - [ ] T419 Clear existing type and lint diagnostics in the listed sage-stubs/numerical stubs.
 
 ### Unit R420: T420
-Paths: sage-stubs/numerical/optimize.pyi, sage-stubs/numerical/sdp.pyi
+Paths: sage-stubs/numerical/optimize.pyi, sage-stubs/numerical/sdp.pyi, sage-stubs/plot/density_plot.pyi, sage-stubs/plot/disk.pyi, sage-stubs/plot/ellipse.pyi, sage-stubs/plot/graphics.pyi, sage-stubs/plot/histogram.pyi, sage-stubs/plot/hyperbolic_arc.pyi, sage-stubs/plot/hyperbolic_polygon.pyi, sage-stubs/plot/text.pyi
 
-- [ ] T420 Clear existing type and lint diagnostics in the listed sage-stubs/numerical stubs.
+- [ ] T420 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R421: T421
-Paths: sage-stubs/numerical/backends/cvxopt_backend.pyi, sage-stubs/numerical/backends/cvxopt_sdp_backend.pyi, sage-stubs/numerical/backends/cvxpy_backend.pyi, sage-stubs/numerical/backends/generic_backend.pyi, sage-stubs/numerical/backends/generic_sdp_backend.pyi, sage-stubs/numerical/backends/glpk_backend.pyi, sage-stubs/numerical/backends/glpk_exact_backend.pyi, sage-stubs/numerical/backends/glpk_graph_backend.pyi
+Paths: sage-stubs/numerical/backends/cvxopt_backend.pyi, sage-stubs/numerical/backends/cvxopt_sdp_backend.pyi, sage-stubs/numerical/backends/cvxpy_backend.pyi, sage-stubs/numerical/backends/generic_backend.pyi, sage-stubs/numerical/backends/generic_sdp_backend.pyi, sage-stubs/numerical/backends/glpk_backend.pyi, sage-stubs/numerical/backends/glpk_exact_backend.pyi, sage-stubs/numerical/backends/glpk_graph_backend.pyi, sage-stubs/plot/complex_plot.pyi, sage-stubs/plot/contour_plot.pyi
 
-- [ ] T421 Clear existing type and lint diagnostics in the listed sage-stubs/numerical/backends stubs.
+- [ ] T421 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R422: T422
-Paths: sage-stubs/numerical/backends/highs_backend.pyi, sage-stubs/numerical/backends/interactivelp_backend.pyi, sage-stubs/numerical/backends/logging_backend.pyi, sage-stubs/numerical/backends/matrix_sdp_backend.pyi, sage-stubs/numerical/backends/ppl_backend.pyi, sage-stubs/numerical/backends/scip_backend.pyi
+Paths: sage-stubs/numerical/backends/highs_backend.pyi, sage-stubs/numerical/backends/interactivelp_backend.pyi, sage-stubs/numerical/backends/logging_backend.pyi, sage-stubs/numerical/backends/matrix_sdp_backend.pyi, sage-stubs/numerical/backends/ppl_backend.pyi, sage-stubs/numerical/backends/scip_backend.pyi, sage-stubs/plot/bar_chart.pyi, sage-stubs/plot/bezier_path.pyi, sage-stubs/plot/circle.pyi, sage-stubs/plot/colors.pyi
 
-- [ ] T422 Clear existing type and lint diagnostics in the listed sage-stubs/numerical/backends stubs.
+- [ ] T422 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R423: T423
-Paths: sage-stubs/parallel/decorate.pyi, sage-stubs/parallel/map_reduce.pyi, sage-stubs/parallel/multiprocessing_sage.pyi, sage-stubs/parallel/ncpus.pyi, sage-stubs/parallel/parallelism.pyi, sage-stubs/parallel/reference.pyi, sage-stubs/parallel/use_fork.pyi
+Paths: sage-stubs/parallel/decorate.pyi, sage-stubs/parallel/map_reduce.pyi, sage-stubs/parallel/multiprocessing_sage.pyi, sage-stubs/parallel/ncpus.pyi, sage-stubs/parallel/parallelism.pyi, sage-stubs/parallel/reference.pyi, sage-stubs/parallel/use_fork.pyi, sage-stubs/plot/animate.pyi, sage-stubs/plot/arc.pyi, sage-stubs/plot/arrow.pyi
 
-- [ ] T423 Clear existing type and lint diagnostics in the listed sage-stubs/parallel stubs.
-
-### Unit R424: T424
-Paths: sage-stubs/plot/animate.pyi, sage-stubs/plot/arc.pyi, sage-stubs/plot/arrow.pyi, sage-stubs/plot/bar_chart.pyi, sage-stubs/plot/bezier_path.pyi, sage-stubs/plot/circle.pyi, sage-stubs/plot/colors.pyi, sage-stubs/plot/complex_plot.pyi
-
-- [ ] T424 Clear existing type and lint diagnostics in the listed sage-stubs/plot stubs.
-
-### Unit R425: T425
-Paths: sage-stubs/plot/contour_plot.pyi, sage-stubs/plot/density_plot.pyi, sage-stubs/plot/disk.pyi, sage-stubs/plot/ellipse.pyi, sage-stubs/plot/graphics.pyi, sage-stubs/plot/histogram.pyi, sage-stubs/plot/hyperbolic_arc.pyi, sage-stubs/plot/hyperbolic_polygon.pyi
-
-- [ ] T425 Clear existing type and lint diagnostics in the listed sage-stubs/plot stubs.
-
-### Unit R426: T426
-Paths: sage-stubs/plot/hyperbolic_regular_polygon.pyi, sage-stubs/plot/line.pyi, sage-stubs/plot/matrix_plot.pyi, sage-stubs/plot/misc.pyi, sage-stubs/plot/multigraphics.pyi, sage-stubs/plot/plot.pyi, sage-stubs/plot/plot_field.pyi, sage-stubs/plot/point.pyi
-
-- [ ] T426 Clear existing type and lint diagnostics in the listed sage-stubs/plot stubs.
-
-### Unit R427: T427
-Paths: sage-stubs/plot/polygon.pyi, sage-stubs/plot/primitive.pyi, sage-stubs/plot/scatter_plot.pyi, sage-stubs/plot/step.pyi, sage-stubs/plot/streamline_plot.pyi, sage-stubs/plot/text.pyi
-
-- [ ] T427 Clear existing type and lint diagnostics in the listed sage-stubs/plot stubs.
-
-### Unit R428: T428
-Paths: sage-stubs/plot/plot3d/base.pyi, sage-stubs/plot/plot3d/implicit_plot3d.pyi, sage-stubs/plot/plot3d/implicit_surface.pyi, sage-stubs/plot/plot3d/index_face_set.pyi, sage-stubs/plot/plot3d/list_plot3d.pyi, sage-stubs/plot/plot3d/parametric_plot3d.pyi, sage-stubs/plot/plot3d/parametric_surface.pyi, sage-stubs/plot/plot3d/platonic.pyi
-
-- [ ] T428 Clear existing type and lint diagnostics in the listed sage-stubs/plot/plot3d stubs.
-
-### Unit R429: T429
-Paths: sage-stubs/plot/plot3d/plot3d.pyi, sage-stubs/plot/plot3d/plot_field3d.pyi, sage-stubs/plot/plot3d/revolution_plot3d.pyi, sage-stubs/plot/plot3d/shapes.pyi, sage-stubs/plot/plot3d/shapes2.pyi, sage-stubs/plot/plot3d/tachyon.pyi, sage-stubs/plot/plot3d/texture.pyi, sage-stubs/plot/plot3d/transform.pyi
-
-- [ ] T429 Clear existing type and lint diagnostics in the listed sage-stubs/plot/plot3d stubs.
-
-### Unit R430: T430
-Paths: sage-stubs/plot/plot3d/tri_plot.pyi
-
-- [ ] T430 Clear existing type and lint diagnostics in the listed sage-stubs/plot/plot3d stubs.
+- [ ] T423 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R431: T431
-Paths: sage-stubs/probability/probability_distribution.pyi, sage-stubs/probability/random_variable.pyi
+Paths: sage-stubs/probability/probability_distribution.pyi, sage-stubs/probability/random_variable.pyi, sage-stubs/plot/hyperbolic_regular_polygon.pyi, sage-stubs/plot/line.pyi, sage-stubs/plot/matrix_plot.pyi, sage-stubs/plot/misc.pyi, sage-stubs/plot/multigraphics.pyi, sage-stubs/plot/plot.pyi, sage-stubs/plot/plot_field.pyi, sage-stubs/plot/point.pyi
 
-- [ ] T431 Clear existing type and lint diagnostics in the listed sage-stubs/probability stubs.
+- [ ] T431 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R432: T432
-Paths: sage-stubs/quadratic_forms/binary_qf.pyi, sage-stubs/quadratic_forms/bqf_class_group.pyi, sage-stubs/quadratic_forms/constructions.pyi, sage-stubs/quadratic_forms/count_local_2.pyi, sage-stubs/quadratic_forms/extras.pyi, sage-stubs/quadratic_forms/qfsolve.pyi, sage-stubs/quadratic_forms/quadratic_form__automorphisms.pyi, sage-stubs/quadratic_forms/quadratic_form__count_local_2.pyi
+Paths: sage-stubs/quadratic_forms/binary_qf.pyi, sage-stubs/quadratic_forms/bqf_class_group.pyi, sage-stubs/quadratic_forms/constructions.pyi, sage-stubs/quadratic_forms/count_local_2.pyi, sage-stubs/quadratic_forms/extras.pyi, sage-stubs/quadratic_forms/qfsolve.pyi, sage-stubs/quadratic_forms/quadratic_form__automorphisms.pyi, sage-stubs/quadratic_forms/quadratic_form__count_local_2.pyi, sage-stubs/plot/polygon.pyi, sage-stubs/plot/primitive.pyi
 
-- [ ] T432 Clear existing type and lint diagnostics in the listed sage-stubs/quadratic_forms stubs.
+- [ ] T432 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R433: T433
-Paths: sage-stubs/quadratic_forms/quadratic_form__equivalence_testing.pyi, sage-stubs/quadratic_forms/quadratic_form__evaluate.pyi, sage-stubs/quadratic_forms/quadratic_form__genus.pyi, sage-stubs/quadratic_forms/quadratic_form__local_density_congruence.pyi, sage-stubs/quadratic_forms/quadratic_form__local_density_interfaces.pyi, sage-stubs/quadratic_forms/quadratic_form__local_field_invariants.pyi, sage-stubs/quadratic_forms/quadratic_form__local_normal_form.pyi, sage-stubs/quadratic_forms/quadratic_form__local_representation_conditions.pyi
+Paths: sage-stubs/quadratic_forms/quadratic_form__equivalence_testing.pyi, sage-stubs/quadratic_forms/quadratic_form__evaluate.pyi, sage-stubs/quadratic_forms/quadratic_form__genus.pyi, sage-stubs/quadratic_forms/quadratic_form__local_density_congruence.pyi, sage-stubs/quadratic_forms/quadratic_form__local_density_interfaces.pyi, sage-stubs/quadratic_forms/quadratic_form__local_field_invariants.pyi, sage-stubs/quadratic_forms/quadratic_form__local_normal_form.pyi, sage-stubs/quadratic_forms/quadratic_form__local_representation_conditions.pyi, sage-stubs/plot/scatter_plot.pyi, sage-stubs/plot/step.pyi
 
-- [ ] T433 Clear existing type and lint diagnostics in the listed sage-stubs/quadratic_forms stubs.
+- [ ] T433 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R434: T434
-Paths: sage-stubs/quadratic_forms/quadratic_form__mass.pyi, sage-stubs/quadratic_forms/quadratic_form__mass__Conway_Sloane_masses.pyi, sage-stubs/quadratic_forms/quadratic_form__mass__Siegel_densities.pyi, sage-stubs/quadratic_forms/quadratic_form__reduction_theory.pyi, sage-stubs/quadratic_forms/quadratic_form__siegel_product.pyi, sage-stubs/quadratic_forms/quadratic_form__split_local_covering.pyi, sage-stubs/quadratic_forms/quadratic_form__ternary_Tornaria.pyi, sage-stubs/quadratic_forms/quadratic_form__theta.pyi
+Paths: sage-stubs/quadratic_forms/quadratic_form__mass.pyi, sage-stubs/quadratic_forms/quadratic_form__mass__Conway_Sloane_masses.pyi, sage-stubs/quadratic_forms/quadratic_form__mass__Siegel_densities.pyi, sage-stubs/quadratic_forms/quadratic_form__reduction_theory.pyi, sage-stubs/quadratic_forms/quadratic_form__siegel_product.pyi, sage-stubs/quadratic_forms/quadratic_form__split_local_covering.pyi, sage-stubs/quadratic_forms/quadratic_form__ternary_Tornaria.pyi, sage-stubs/quadratic_forms/quadratic_form__theta.pyi, sage-stubs/plot/streamline_plot.pyi, sage-stubs/plot/plot3d/base.pyi
 
-- [ ] T434 Clear existing type and lint diagnostics in the listed sage-stubs/quadratic_forms stubs.
+- [ ] T434 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R435: T435
-Paths: sage-stubs/quadratic_forms/quadratic_form__variable_substitutions.pyi, sage-stubs/quadratic_forms/random_quadraticform.pyi, sage-stubs/quadratic_forms/special_values.pyi, sage-stubs/quadratic_forms/ternary.pyi, sage-stubs/quadratic_forms/ternary_qf.pyi
+Paths: sage-stubs/quadratic_forms/quadratic_form__variable_substitutions.pyi, sage-stubs/quadratic_forms/random_quadraticform.pyi, sage-stubs/quadratic_forms/special_values.pyi, sage-stubs/quadratic_forms/ternary.pyi, sage-stubs/quadratic_forms/ternary_qf.pyi, sage-stubs/plot/plot3d/implicit_plot3d.pyi, sage-stubs/plot/plot3d/implicit_surface.pyi, sage-stubs/plot/plot3d/index_face_set.pyi, sage-stubs/plot/plot3d/list_plot3d.pyi, sage-stubs/plot/plot3d/parametric_plot3d.pyi
 
-- [ ] T435 Clear existing type and lint diagnostics in the listed sage-stubs/quadratic_forms stubs.
+- [ ] T435 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R436: T436
-Paths: sage-stubs/quadratic_forms/genera/normal_form.pyi, sage-stubs/quadratic_forms/genera/spinor_genus.pyi
+Paths: sage-stubs/quadratic_forms/genera/normal_form.pyi, sage-stubs/quadratic_forms/genera/spinor_genus.pyi, sage-stubs/plot/plot3d/parametric_surface.pyi, sage-stubs/plot/plot3d/platonic.pyi, sage-stubs/plot/plot3d/plot3d.pyi, sage-stubs/plot/plot3d/plot_field3d.pyi, sage-stubs/plot/plot3d/revolution_plot3d.pyi, sage-stubs/plot/plot3d/shapes.pyi, sage-stubs/plot/plot3d/shapes2.pyi, sage-stubs/plot/plot3d/tachyon.pyi
 
-- [ ] T436 Clear existing type and lint diagnostics in the listed sage-stubs/quadratic_forms/genera stubs.
+- [ ] T436 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R437: T437
-Paths: sage-stubs/quivers/algebra.pyi, sage-stubs/quivers/algebra_elements.pyi, sage-stubs/quivers/ar_quiver.pyi, sage-stubs/quivers/homspace.pyi, sage-stubs/quivers/morphism.pyi, sage-stubs/quivers/paths.pyi, sage-stubs/quivers/representation.pyi
+Paths: sage-stubs/quivers/algebra.pyi, sage-stubs/quivers/algebra_elements.pyi, sage-stubs/quivers/ar_quiver.pyi, sage-stubs/quivers/homspace.pyi, sage-stubs/quivers/morphism.pyi, sage-stubs/quivers/paths.pyi, sage-stubs/quivers/representation.pyi, sage-stubs/plot/plot3d/texture.pyi, sage-stubs/plot/plot3d/transform.pyi, sage-stubs/plot/plot3d/tri_plot.pyi
 
-- [ ] T437 Clear existing type and lint diagnostics in the listed sage-stubs/quivers stubs.
+- [ ] T437 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R438: T438
 Paths: sage-stubs/repl/attach.pyi, sage-stubs/repl/configuration.pyi, sage-stubs/repl/image.pyi, sage-stubs/repl/inputhook.pyi, sage-stubs/repl/interface_magic.pyi, sage-stubs/repl/interpreter.pyi, sage-stubs/repl/ipython_extension.pyi, sage-stubs/repl/ipython_tests.pyi
@@ -1790,15 +1570,10 @@ Paths: sage-stubs/repl/rich_output/output_catalog.pyi, sage-stubs/repl/rich_outp
 
 - [ ] T443 Clear existing type and lint diagnostics in the listed sage-stubs/repl/rich_output stubs.
 
-### Unit R444: T444
-Paths: sage-stubs/sandpiles/examples.pyi, sage-stubs/sandpiles/sandpile.pyi
-
-- [ ] T444 Clear existing type and lint diagnostics in the listed sage-stubs/sandpiles stubs.
-
 ### Unit R445: T445
-Paths: sage-stubs/sat/boolean_polynomials.pyi
+Paths: sage-stubs/sat/boolean_polynomials.pyi, sage-stubs/sandpiles/examples.pyi, sage-stubs/sandpiles/sandpile.pyi
 
-- [ ] T445 Clear existing type and lint diagnostics in the listed sage-stubs/sat stubs.
+- [ ] T445 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R446: T446
 Paths: sage-stubs/sat/converters/anf2cnf.pyi, sage-stubs/sat/converters/polybori.pyi
@@ -1990,15 +1765,10 @@ Paths: sage-stubs/symbolic/pynac_function_impl.pyi, sage-stubs/symbolic/random_t
 
 - [ ] T483 Clear existing type and lint diagnostics in the listed sage-stubs/symbolic stubs.
 
-### Unit R484: T484
-Paths: sage-stubs/symbolic/units.pyi
-
-- [ ] T484 Clear existing type and lint diagnostics in the listed sage-stubs/symbolic stubs.
-
 ### Unit R485: T485
-Paths: sage-stubs/symbolic/integration/external.pyi, sage-stubs/symbolic/integration/integral.pyi
+Paths: sage-stubs/symbolic/integration/external.pyi, sage-stubs/symbolic/integration/integral.pyi, sage-stubs/symbolic/units.pyi
 
-- [ ] T485 Clear existing type and lint diagnostics in the listed sage-stubs/symbolic/integration stubs.
+- [ ] T485 Repair the listed interfaces. Spec Kit formats all listed stubs on submission.
 
 ### Unit R486: T486
 Paths: sage-stubs/tensor/modules/alternating_contr_tensor.pyi, sage-stubs/tensor/modules/comp.pyi, sage-stubs/tensor/modules/ext_pow_free_module.pyi, sage-stubs/tensor/modules/finite_rank_free_module.pyi, sage-stubs/tensor/modules/format_utilities.pyi, sage-stubs/tensor/modules/free_module_alt_form.pyi, sage-stubs/tensor/modules/free_module_automorphism.pyi, sage-stubs/tensor/modules/free_module_basis.pyi
@@ -2090,6 +1860,11 @@ Paths: sage-stubs/typeset/character_art.pyi, sage-stubs/typeset/character_art_fa
 
 - [ ] T503 Clear existing type and lint diagnostics in the listed sage-stubs/typeset stubs.
 
+### Unit 42: T036
+Paths: sage-stubs/cpython/atexit.pyi
+
+- [ ] T036 [US1] Remove `sage-stubs/cpython/atexit.pyi`: the pinned source has no `cpython/atexit.pyx` (removed between 10.10.beta8 and 11.0.beta5) and no stub imports it.
+
 ### Unit R900: T900
 Paths: .agents/specs/001-categorical-kernel/tasks.md
 
@@ -2123,7 +1898,7 @@ Paths: sage-stubs/structure/sage_object.pyi
 ### Unit 13: T007
 Paths: typing_tests/category_kernel/parent_element.py
 
-- [ ] T007 [US1] Group acceptance for Object and owner graph: add the cases of spec.md for `isinstance(x, Element)`, the element arithmetic rows, `ZZ(3).no_such_method`, `ZZ.no_such_method`, `x.parent().zero()`, `x + 0.5`, `P(x)`, the construction from an unsupported input type, `e.parent()` and `B.coerce_map_from(A)` to `typing_tests/category_kernel/parent_element.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
+- [ ] T007 [US1] Group acceptance for Object and owner graph: add the cases of spec.md for `isinstance(x, Element)`, the element arithmetic rows, `ZZ(3).no_such_method`, `ZZ.no_such_method`, `x.parent().zero()`, `x + 0.5`, `P(x)`, the construction from an unsupported input type, `e.parent()` and `B.coerce_map_from(A)` to `typing_tests/category_kernel/parent_element.py`; it passes, and the full tree is clean under FR-008.
 
 ## Group: Category and dynamic method providers
 
@@ -2176,7 +1951,7 @@ Paths: sage-stubs/structure/unique_representation.pyi
 ### Unit 25: T019
 Paths: typing_tests/category_kernel/categories.py
 
-- [ ] T019 [US1] Group acceptance for Category and dynamic method providers: add the cases of spec.md for `C.parent_class`, `C.element_class` and `dynamic_class` to `typing_tests/category_kernel/categories.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
+- [ ] T019 [US1] Group acceptance for Category and dynamic method providers: add the cases of spec.md for `C.parent_class`, `C.element_class` and `dynamic_class` to `typing_tests/category_kernel/categories.py`; it passes, and the full tree is clean under FR-008.
 
 ## Group: Maps, homsets, functors and coercion
 
@@ -2245,16 +2020,12 @@ Paths: sage-stubs/structure/coerce_maps.pyi
 ### Unit 41: T035
 Paths: typing_tests/category_kernel/homset.py
 
-- [ ] T035 [US1] Group acceptance for Maps, homsets, functors and coercion: add the cases of spec.md for `Hom(ZZ, ZZ)`, `f(y)`, `g * f`, `n * m`, `m * m`, `f.post_compose(g)` and the unchecked `coerce_map_from` result to `typing_tests/category_kernel/homset.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
+- [ ] T035 [US1] Group acceptance for Maps, homsets, functors and coercion: add the cases of spec.md for `Hom(ZZ, ZZ)`, `f(y)`, `g * f`, `n * m`, `m * m`, `f.post_compose(g)` and the unchecked `coerce_map_from` result to `typing_tests/category_kernel/homset.py`; it passes, and the full tree is clean under FR-008.
 
 ## Group: Kernel decorators and Cython support
 
 Group contracts: `typing_tests/category_kernel/decorators.py`.
 
-### Unit 42: T036
-Paths: sage-stubs/cpython/atexit.pyi
-
-- [ ] T036 [US1] Remove `sage-stubs/cpython/atexit.pyi`: the pinned source has no `cpython/atexit.pyx` (removed between 10.10.beta8 and 11.0.beta5) and no stub imports it.
 ### Unit 43: T037
 Paths: sage-stubs/cpython/builtin_types.pyi, .agents/phases/phase-01-exempt.md
 
@@ -2334,7 +2105,7 @@ Paths: sage-stubs/misc/method_decorator.pyi, .agents/phases/phase-01-exempt.md
 ### Unit 62: T056
 Paths: typing_tests/category_kernel/decorators.py
 
-- [ ] T056 [US1] Group acceptance for Kernel decorators and Cython support: add the cases of spec.md for `@cached_method` (`C().m()` is `int` under strict mode) to `typing_tests/category_kernel/decorators.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
+- [ ] T056 [US1] Group acceptance for Kernel decorators and Cython support: add the cases of spec.md for `@cached_method` (`C().m()` is `int` under strict mode) to `typing_tests/category_kernel/decorators.py`; it passes, and the full tree is clean under FR-008.
 
 ## Group: Other structure primitives
 
@@ -2415,11 +2186,11 @@ Paths: sage-stubs/structure/support_view.pyi
 ### Unit 81: T077
 Paths: typing_tests/category_kernel/structure_primitives.py
 
-- [ ] T077 [US1] Group acceptance for Other structure primitives: add the cases of spec.md for `UniqueFactory` (`F(*args)`) to `typing_tests/category_kernel/structure_primitives.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
+- [ ] T077 [US1] Group acceptance for Other structure primitives: add the cases of spec.md for `UniqueFactory` (`F(*args)`) to `typing_tests/category_kernel/structure_primitives.py`; it passes, and the full tree is clean under FR-008.
 
 ## Feature acceptance
 
 ### Unit 82: T078
 Paths: typing_tests/category_kernel/**, scripts/check_category_kernel.py
 
-- [ ] T078 Verify the complete feature: the scenarios of spec.md pass in both analyzers; `scripts/check_category_kernel.py` passes; the full-tree comparison shows no new error; the coverage report lists every in-scope module of this feature as covered and each remaining exemption of this feature (FR-006) as exempt.
+- [ ] T078 Verify the complete feature: the scenarios of spec.md pass in both analyzers; `scripts/check_category_kernel.py` passes; the full tree is clean under FR-008; the coverage report lists every in-scope module of this feature as covered and each remaining exemption of this feature (FR-006) as exempt.
