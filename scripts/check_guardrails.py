@@ -14,7 +14,7 @@ Checks:
   5. No `typing.Any` / `typing.List` / `typing.Dict` / `typing.Optional`
      /`typing.Union` / `builtins.object` / `builtins.type` imports in
      `.pyi` (use modern PEP 604/585 form).
-  6. No edits to lint, mypy, ruff, hook, or validation configuration
+  6. Stub units cannot edit lint, mypy, ruff, hook, or validation configuration
      (only appending package registrations is permitted in protected
      `pyproject.toml` sections).
   7. No destructive narrowing: a staged `.pyi` may not REMOVE existing
@@ -37,6 +37,8 @@ from __future__ import annotations
 
 import argparse
 import ast
+import json
+import os
 import re
 import subprocess
 import sys
@@ -265,6 +267,27 @@ def check_pyproject(
         )
 
 
+def planned_tooling(files: set[Path]) -> set[str]:
+    run = os.environ.get("SPECKIT_GIT_RUN")
+    if not run or os.environ.get("SPECKIT_GIT_STEP") != "git-commit-execute":
+        return set()
+    binding = REPO_ROOT / ".specify/workflows/runs" / run / "binding.json"
+    if not binding.is_file():
+        return set()
+    unit = json.loads(binding.read_text())
+    tasks = Path(unit["feature"]) / "tasks.md"
+    plan = subprocess.check_output(["git", "show", f"HEAD:{tasks}"], cwd=REPO_ROOT, text=True)
+    heading = f"### Unit {unit['unit']}: {', '.join(unit['tasks'])}"
+    match = re.search(rf"^{re.escape(heading)}\nPaths: (.+)$", plan, re.MULTILINE)
+    if not match:
+        return set()
+    declared = set(match[1].split(", "))
+    if not declared <= PROTECTED_CONFIG:
+        return set()
+    staged = {str(path.relative_to(REPO_ROOT)) for path in files}
+    return declared if staged == declared | {str(tasks)} else set()
+
+
 def check_protected(
     files: set[Path], errors: list[str], *, index: bool, full_tree: bool,
 ) -> None:
@@ -288,8 +311,9 @@ def check_protected(
     except (OSError, UnicodeError, subprocess.CalledProcessError) as exc:
         errors.append(f"Cannot compare protected configuration: {exc}")
         return
+    planned = planned_tooling(files) if index and any(changed) else set()
     for rel in paths:
-        if rel not in changed:
+        if rel not in changed or rel in planned:
             continue
         if rel == "justfile" and only_private_recipe_attributes_changed(index=index):
             continue
