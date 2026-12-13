@@ -73,7 +73,7 @@ Paths: justfile
 ### Unit 7c: T100b
 Paths: .agents/specs/001-categorical-kernel/tasks.md
 
-- [ ] T100b Planner. Confirm that this submission reuses T100a's complete report without rerunning either analyzer. Confirm FR-008 still compares all findings, including simultaneous lint and type failures, and would reject the same nonempty report at T900.
+- [x] T100b Planner. Confirm that this submission reuses T100a's complete report without rerunning either analyzer. Confirm FR-008 still compares all findings, including simultaneous lint and type failures, and would reject the same nonempty report at T900.
 
 ### Unit R101: T101
 Paths: sage-stubs/structure/element.pyi, sage-stubs/structure/gens_py.pyi, sage-stubs/structure/indexed_generators.pyi, sage-stubs/structure/list_clone_demo.pyi, sage-stubs/structure/list_clone_timings.pyi, sage-stubs/structure/list_clone_timings_cy.pyi, sage-stubs/structure/mutability.pyi, sage-stubs/structure/richcmp.pyi
