@@ -75,6 +75,11 @@ Paths: .agents/specs/001-categorical-kernel/tasks.md
 
 - [x] T100b Planner. Confirm that this submission reuses T100a's complete report without rerunning either analyzer. Confirm FR-008 still compares all findings, including simultaneous lint and type failures, and would reject the same nonempty report at T900.
 
+### Unit 7d: T100c
+Paths: justfile
+
+- [ ] T100c Planner. Make the repository's private `test-commit` own the complete submission policy for every Spec Kit implementer. Verify the committed contents through the native task boundary.
+
 ### Unit R101: T101
 Paths: sage-stubs/structure/element.pyi, sage-stubs/structure/gens_py.pyi, sage-stubs/structure/indexed_generators.pyi, sage-stubs/structure/list_clone_demo.pyi, sage-stubs/structure/list_clone_timings.pyi, sage-stubs/structure/list_clone_timings_cy.pyi, sage-stubs/structure/mutability.pyi, sage-stubs/structure/richcmp.pyi
 
