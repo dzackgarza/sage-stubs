@@ -88,8 +88,9 @@ def enumerate_stubs(root: Path) -> set[str]:
     }
 
 
-# Match bullet lines like  `- rings/polynomial/foo`  or  `* foo/bar — reason`
 EXEMPT_LINE = re.compile(r"^\s*[-*]\s+`?([\w/]+)`?")
+
+NON_EXEMPT_HEADING = re.compile(r"not\s+exempt", re.IGNORECASE)
 
 
 def load_exempt(exempt_paths: list[Path]) -> set[str]:
@@ -97,12 +98,17 @@ def load_exempt(exempt_paths: list[Path]) -> set[str]:
     for path in exempt_paths:
         if not path.exists():
             continue
+        in_exempt_section = True
         for raw in path.read_text(encoding="utf-8").splitlines():
+            if raw.lstrip().startswith("#"):
+                in_exempt_section = not NON_EXEMPT_HEADING.search(raw)
+                continue
+            if not in_exempt_section:
+                continue
             m = EXEMPT_LINE.match(raw)
             if not m:
                 continue
             key = m.group(1)
-            # Tolerate "sage/foo/bar" entries by stripping the leading "sage/".
             if key.startswith("sage/"):
                 key = key[len("sage/"):]
             if "/" in key:
@@ -139,7 +145,6 @@ def summarise(
             "missing": len(sub_missing),
             "orphan": len(sub_orphan),
         }
-    # Totals row
     summary["__TOTAL__"] = {
         "source": len(sources),
         "stub": len(stubs),
