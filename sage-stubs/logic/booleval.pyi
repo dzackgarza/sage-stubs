@@ -1,7 +1,6 @@
 from collections.abc import Mapping
 
-from sage.logic.logicparser import BooleanBranch, BooleanParseTree, BooleanOperator
-
+from sage.logic.logicparser import BooleanBranch, BooleanOperator, BooleanParseTree
 
 def eval_formula(
     tree: BooleanParseTree,

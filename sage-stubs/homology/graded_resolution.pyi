@@ -15,14 +15,10 @@ from sage.structure.element import Element, RingElement
 _Scalar = TypeVar("_Scalar", bound=RingElement, default=RingElement)
 
 type GradingDegree = (
-    int
-    | Integer
-    | FreeModuleElement[Integer]
-    | tuple[int | Integer, ...]
+    int | Integer | FreeModuleElement[Integer] | tuple[int | Integer, ...]
 )
 type VariableDegrees = Sequence[GradingDegree]
 type ModuleShifts = Sequence[GradingDegree]
-
 
 class GradedFiniteFreeResolution(
     FiniteFreeResolution[_Scalar],
@@ -38,7 +34,6 @@ class GradedFiniteFreeResolution(
     ) -> None: ...
     def _repr_module(self, i: int | Integer) -> str: ...
     def shifts(self, i: int | Integer) -> list[GradingDegree]: ...
-
     @overload
     def betti(
         self,
@@ -51,12 +46,10 @@ class GradedFiniteFreeResolution(
         i: int | Integer,
         a: GradingDegree,
     ) -> int: ...
-
     def K_polynomial(
         self,
         names: str | Sequence[str] | None = ...,
     ) -> LaurentPolynomial: ...
-
 
 class GradedFiniteFreeResolution_free_module(
     GradedFiniteFreeResolution[_Scalar],
@@ -70,7 +63,6 @@ class GradedFiniteFreeResolution_free_module(
         *args: Element | int | str | bool,
         **kwds: Element | int | str | bool | None,
     ) -> None: ...
-
 
 class GradedFiniteFreeResolution_singular(
     GradedFiniteFreeResolution[_Scalar],

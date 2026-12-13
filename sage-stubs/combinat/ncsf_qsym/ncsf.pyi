@@ -1,6 +1,6 @@
+from sage.combinat.ncsf_qsym.qsym import QuasiSymmetricFunctions
 from sage.rings.ring import Ring
 from sage.structure.unique_representation import UniqueRepresentation
-from sage.combinat.ncsf_qsym.qsym import QuasiSymmetricFunctions
 
 class NonCommutativeSymmetricFunctions(UniqueRepresentation):
     def __init__(self, R: Ring) -> None: ...

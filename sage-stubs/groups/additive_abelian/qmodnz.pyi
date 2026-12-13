@@ -1,8 +1,9 @@
 from collections.abc import Iterator
+
 from sage.groups.additive_abelian.qmodnz_element import QmodnZ_Element
+from sage.rings.rational import Rational
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
-from sage.rings.rational import Rational
 
 class QmodnZ(Parent, UniqueRepresentation):
     n: Rational

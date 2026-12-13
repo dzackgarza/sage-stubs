@@ -1,5 +1,5 @@
-from sage.structure.element import Element
 from sage.groups.perm_gps.permgroup_element import PermutationGroupElement
+from sage.structure.element import Element
 
 class AbelianGroupElement(Element):
     def as_permutation(self) -> PermutationGroupElement: ...

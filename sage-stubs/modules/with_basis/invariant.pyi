@@ -14,13 +14,21 @@ _Index = TypeVar("_Index", bound=Hashable, default=Hashable)
 _Scalar = TypeVar("_Scalar", bound=RingElement, default=RingElement)
 
 type InvariantSide = Literal["left", "right"]
-type AmbientElement[_Index: Hashable, _Scalar: RingElement] = IndexedFreeModuleElement[_Index, _Scalar]
-type InvariantAction[_Actor: Element, _Index: Hashable, _Scalar: RingElement] = Callable[
-    [_Actor | AmbientElement[_Index, _Scalar], _Actor | AmbientElement[_Index, _Scalar]],
-    AmbientElement[_Index, _Scalar],
+type AmbientElement[_Index: Hashable, _Scalar: RingElement] = IndexedFreeModuleElement[
+    _Index, _Scalar
 ]
-type CharacterInput[_Scalar: RingElement] = Sequence[_Scalar] | Callable[[Element], RingElement]
-
+type InvariantAction[_Actor: Element, _Index: Hashable, _Scalar: RingElement] = (
+    Callable[
+        [
+            _Actor | AmbientElement[_Index, _Scalar],
+            _Actor | AmbientElement[_Index, _Scalar],
+        ],
+        AmbientElement[_Index, _Scalar],
+    ]
+)
+type CharacterInput[_Scalar: RingElement] = (
+    Sequence[_Scalar] | Callable[[Element], RingElement]
+)
 
 class FiniteDimensionalInvariantModule(
     SubmoduleWithBasis[_Index, _Scalar],
@@ -51,7 +59,6 @@ class FiniteDimensionalInvariantModule(
             scalar: ElementConstructorInput,
             self_on_left: bool = ...,
         ) -> Self | None: ...
-
 
 class FiniteDimensionalTwistedInvariantModule(
     SubmoduleWithBasis[_Index, _Scalar],

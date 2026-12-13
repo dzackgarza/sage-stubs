@@ -26,7 +26,6 @@ def profile_elt(
     elt: SteenrodProfileInput,
     char: int | Integer,
 ) -> SteenrodProfile: ...
-
 @overload
 def enveloping_profile_elements(
     alist: Iterable[RingElement | ModTwoSupport],
@@ -37,7 +36,6 @@ def enveloping_profile_elements(
     alist: Iterable[SteenrodProfileInput],
     char: int | Integer,
 ) -> SteenrodProfile: ...
-
 @overload
 def find_min_profile(
     prof: ModTwoSupport,

@@ -1,5 +1,3 @@
-
-
 class MatroidUnion(Matroid):
     def _repr_(self) -> str: ...
 

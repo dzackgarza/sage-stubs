@@ -1,6 +1,11 @@
 from sage.structure.element import Element
 
-def minimal_schnyder_wood(graph: Element | int | str | bool | None, root_edge: Element | int | str | bool | None, minimal: Element | int | str | bool | None, check: bool) -> Element: ...
+def minimal_schnyder_wood(
+    graph: Element | int | str | bool | None,
+    root_edge: Element | int | str | bool | None,
+    minimal: Element | int | str | bool | None,
+    check: bool,
+) -> Element: ...
 
 class TreeNode:
     def compute_number_of_descendants(self) -> Element: ...

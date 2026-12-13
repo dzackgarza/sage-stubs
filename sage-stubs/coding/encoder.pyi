@@ -1,9 +1,9 @@
-from sage.structure.sage_object import SageObject
-
 from sage.coding.linear_code import AbstractLinearCode
+from sage.matrix.matrix import Matrix
 from sage.modules.free_module import FreeModule_generic
 from sage.modules.free_module_element import FreeModuleElement
-from sage.matrix.matrix import Matrix
+from sage.structure.sage_object import SageObject
+
 class Encoder(SageObject):
     def __init__(self, code: AbstractLinearCode) -> None: ...
     def encode(self, word: object) -> FreeModuleElement: ...
@@ -14,5 +14,4 @@ class Encoder(SageObject):
     def message_space(self) -> FreeModule_generic: ...
     def generator_matrix(self) -> Matrix: ...
 
-class EncodingError(Exception):
-    ...
+class EncodingError(Exception): ...

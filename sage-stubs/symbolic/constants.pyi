@@ -6,15 +6,12 @@ from sage.rings.infinity import MinusInfinity, PlusInfinity, UnsignedInfinity
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.symbolic.expression import Expression
 
-
 type ConstantDomain = Literal["positive", "real", "complex"]
 type ConstantConversions = Mapping[str, str]
 type NamedConstant = Constant | PlusInfinity | MinusInfinity | UnsignedInfinity
 
-
 constants_table: dict[int, Constant]
 constants_name_table: dict[str, NamedConstant]
-
 
 def unpickle_Constant(
     class_name: str,
@@ -24,7 +21,6 @@ def unpickle_Constant(
     mathml: str,
     domain: ConstantDomain,
 ) -> Constant: ...
-
 
 class Constant:
     def __init__(
@@ -64,16 +60,13 @@ class Constant:
     def name(self) -> str: ...
     def __repr__(self) -> str: ...
 
-
 class Pi(Constant):
     def __init__(self, name: str = "pi") -> None: ...
     def __float__(self) -> float: ...
 
-
 class NotANumber(Constant):
     def __init__(self, name: str = "NaN") -> None: ...
     def __float__(self) -> float: ...
-
 
 class GoldenRatio(Constant):
     def __init__(self, name: str = "golden_ratio") -> None: ...
@@ -85,41 +78,33 @@ class GoldenRatio(Constant):
     ) -> Polynomial: ...
     def __float__(self) -> float: ...
 
-
 class Log2(Constant):
     def __init__(self, name: str = "log2") -> None: ...
     def __float__(self) -> float: ...
-
 
 class EulerGamma(Constant):
     def __init__(self, name: str = "euler_gamma") -> None: ...
     def __float__(self) -> float: ...
 
-
 class Catalan(Constant):
     def __init__(self, name: str = "catalan") -> None: ...
     def __float__(self) -> float: ...
-
 
 class Khinchin(Constant):
     def __init__(self, name: str = "khinchin") -> None: ...
     def __float__(self) -> float: ...
 
-
 class TwinPrime(Constant):
     def __init__(self, name: str = "twinprime") -> None: ...
     def __float__(self) -> float: ...
-
 
 class Mertens(Constant):
     def __init__(self, name: str = "mertens") -> None: ...
     def __float__(self) -> float: ...
 
-
 class Glaisher(Constant):
     def __init__(self, name: str = "glaisher") -> None: ...
     def __float__(self) -> float: ...
-
 
 pi: Pi
 e: Expression

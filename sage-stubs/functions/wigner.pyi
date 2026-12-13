@@ -3,10 +3,8 @@ from sage.rings.rational import Rational
 from sage.rings.real_mpfr import RealNumber
 from sage.structure.element import RingElement
 
-
 type AngularMomentum = int | Integer | Rational
 type WignerValue = Integer | Rational | RealNumber | RingElement
-
 
 def wigner_3j(
     j_1: AngularMomentum,

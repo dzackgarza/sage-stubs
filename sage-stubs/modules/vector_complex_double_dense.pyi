@@ -5,7 +5,6 @@ from sage.modules.vector_double_dense import Vector_double_dense
 from sage.rings.complex_double import ComplexDoubleElement
 from sage.structure.parent import ElementConstructorInput
 
-
 class Vector_complex_double_dense(Vector_double_dense[ComplexDoubleElement]):
     def __reduce__(
         self,
@@ -26,7 +25,6 @@ class Vector_complex_double_dense(Vector_double_dense[ComplexDoubleElement]):
             bool,
         ],
     ]: ...
-
 
 def unpickle_v0(
     parent: FreeModule_generic[ComplexDoubleElement],

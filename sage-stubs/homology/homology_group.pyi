@@ -19,7 +19,6 @@ _FieldScalar = TypeVar(
 type HomologyRank = int | Integer
 type InvariantFactors = Sequence[int | Integer]
 
-
 class HomologyGroup_class(AdditiveAbelianGroup_fixed_gens):
     def __init__(
         self,
@@ -28,7 +27,6 @@ class HomologyGroup_class(AdditiveAbelianGroup_fixed_gens):
     ) -> None: ...
     def _repr_(self) -> str: ...
     def _latex_(self) -> str: ...
-
 
 @overload
 def HomologyGroup(

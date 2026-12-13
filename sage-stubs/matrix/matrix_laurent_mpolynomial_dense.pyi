@@ -6,10 +6,7 @@ from sage.rings.ideal import Ideal_generic
 from sage.rings.integer import Integer
 from sage.rings.polynomial.laurent_polynomial_mpair import LaurentPolynomial_mpair
 
-
-class Matrix_laurent_mpolynomial_dense(
-    Matrix_generic_dense[LaurentPolynomial_mpair]
-):
+class Matrix_laurent_mpolynomial_dense(Matrix_generic_dense[LaurentPolynomial_mpair]):
     def laurent_matrix_reduction(
         self,
     ) -> tuple[

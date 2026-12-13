@@ -1,6 +1,5 @@
 from sage.symbolic.expression import Expression
 
-
 a: Expression
 b: Expression
 c: Expression

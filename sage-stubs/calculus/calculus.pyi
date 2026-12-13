@@ -8,20 +8,16 @@ from sage.structure.element import Element
 from sage.symbolic.expression import Expression, SymbolicInput, SymbolicSubstitution
 from sage.symbolic.function import Function
 
-
 type SymbolicAlgorithm = str
 type LimitDirection = str | None
 type SymbolicParseAtom = Expression | Element | int | float | complex | bool | str
 
 type SymbolicParseResult = (
-    SymbolicParseAtom
-    | list[SymbolicParseResult]
-    | tuple[SymbolicParseResult, ...]
+    SymbolicParseAtom | list[SymbolicParseResult] | tuple[SymbolicParseResult, ...]
 )
 type SymbolTableValue = Expression | Function | Callable[..., Expression]
 type SymbolTable = Mapping[tuple[str, int], SymbolTableValue]
 type MaximaOption = str | bool | int | float | Expression
-
 
 def symbolic_sum(
     expression: SymbolicInput,
@@ -39,7 +35,9 @@ def nintegral(
     desired_relative_error: str | float = "1e-8",
     maximum_num_subintervals: int = 200,
 ) -> tuple[float, float, Integer, Integer]: ...
+
 nintegrate = nintegral
+
 def symbolic_product(
     expression: SymbolicInput,
     v: Expression,
@@ -64,7 +62,9 @@ def limit(
     algorithm: SymbolicAlgorithm = "maxima",
     **kwargs: SymbolicInput,
 ) -> Expression: ...
+
 lim = limit
+
 def mma_free_limit(
     expression: SymbolicInput,
     v: Expression,
@@ -107,7 +107,6 @@ def symbolic_expression_from_string(
     *,
     parser: Parser | None = None,
 ) -> SymbolicParseResult: ...
-
 
 syms_cur: dict[str, SymbolTableValue]
 syms_default: dict[str, SymbolTableValue]

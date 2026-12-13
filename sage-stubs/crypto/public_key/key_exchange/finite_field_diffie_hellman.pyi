@@ -7,7 +7,6 @@ from sage.rings.finite_rings.finite_field_prime_modn import (
 from sage.rings.finite_rings.integer_mod import IntegerMod_abstract
 from sage.rings.integer import Integer
 
-
 class FiniteFieldDiffieHellman(
     CommutativeKeyExchangeBase[
         IntegerMod_abstract,

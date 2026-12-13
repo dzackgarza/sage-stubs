@@ -5,7 +5,11 @@ from sage.structure.factorization import Factorization
 from sage.structure.parent import Parent
 from sage.structure.unique_representation import UniqueRepresentation
 
-def normalize_extra_units(base_ring: Ring, add_units: list[Element] | tuple[Element, ...], warning: bool = True) -> list[Element]: ...
+def normalize_extra_units(
+    base_ring: Ring,
+    add_units: list[Element] | tuple[Element, ...],
+    warning: bool = True,
+) -> list[Element]: ...
 
 class LocalizationElement(IntegralDomainElement):
     def __init__(self, parent: Localization, x: object) -> None: ...
@@ -17,7 +21,15 @@ class LocalizationElement(IntegralDomainElement):
     def __hash__(self) -> int: ...
 
 class Localization(Parent, UniqueRepresentation):
-    def __init__(self, base_ring: Ring, extra_units: object, names: object = None, normalize: bool = True, category: object = None, warning: bool = True) -> None: ...
+    def __init__(
+        self,
+        base_ring: Ring,
+        extra_units: object,
+        names: object = None,
+        normalize: bool = True,
+        category: object = None,
+        warning: bool = True,
+    ) -> None: ...
     def ngens(self) -> int: ...
     def gen(self, i: int) -> LocalizationElement: ...
     def gens(self) -> tuple[LocalizationElement, ...]: ...

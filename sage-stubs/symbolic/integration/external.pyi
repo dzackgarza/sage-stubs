@@ -1,8 +1,6 @@
 from sage.symbolic.expression import Expression, SymbolicInput
 
-
 type IntegrationBound = SymbolicInput | None
-
 
 def maxima_integrator(
     expression: Expression,

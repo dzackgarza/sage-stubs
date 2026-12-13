@@ -1,7 +1,11 @@
 from collections.abc import Callable, Sequence
 
-from sage.symbolic.function import BuiltinFunction, FunctionArgument, FunctionKeyword, FunctionResult
-
+from sage.symbolic.function import (
+    BuiltinFunction,
+    FunctionArgument,
+    FunctionKeyword,
+    FunctionResult,
+)
 
 class MinMax_base(BuiltinFunction):
     def eval_helper(
@@ -17,12 +21,11 @@ class MinMax_base(BuiltinFunction):
         **kwds: FunctionKeyword,
     ) -> FunctionResult: ...
 
-
 class MaxSymbolic(MinMax_base):
     def __init__(self) -> None: ...
+
 class MinSymbolic(MinMax_base):
     def __init__(self) -> None: ...
-
 
 max_symbolic: MaxSymbolic
 min_symbolic: MinSymbolic

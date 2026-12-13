@@ -7,7 +7,6 @@ from sage.stats.distributions.discrete_gaussian_integer import (
 )
 from sage.structure.sage_object import SageObject
 
-
 class DiscreteGaussianDistributionPolynomialSampler(SageObject):
     D: DiscreteGaussianDistributionIntegerSampler
     n: Integer

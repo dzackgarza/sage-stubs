@@ -12,11 +12,9 @@ type HuffmanTree = int | tuple[HuffmanTree, HuffmanTree]
 type HuffmanEdge = tuple[str, str]
 type WeightTable[_T: Hashable] = Mapping[_T, Real]
 
-
 def frequency_table(
     string: Iterable[_Symbol],
 ) -> defaultdict[_Symbol, int]: ...
-
 
 class Huffman(SageObject, Generic[_Symbol]):
     def __init__(

@@ -15,7 +15,6 @@ MAX_MODULUS: int
 
 type NativeIntegerMod = IntegerMod_int | IntegerMod_int64
 
-
 class Vector_modn_dense(FreeModuleElement[IntegerMod_abstract]):
     def __init__(
         self,
@@ -54,7 +53,6 @@ class Vector_modn_dense(FreeModuleElement[IntegerMod_abstract]):
     def _pairwise_product_(self, right: Self) -> Self: ...
     def _lmul_(self, left: IntegerMod_abstract) -> Self: ...
     def _neg_(self) -> Self: ...
-
 
 def unpickle_v0(
     parent: FreeModule_generic[IntegerMod_abstract],

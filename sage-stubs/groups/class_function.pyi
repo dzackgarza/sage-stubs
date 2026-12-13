@@ -1,12 +1,15 @@
 from collections.abc import Iterator
 from typing import Self
+
 from sage.categories.groups import Group, GroupElement
-from sage.structure.sage_object import SageObject
-from sage.structure.element import Element, RingElement
 from sage.rings.integer import Integer
+from sage.structure.element import Element, RingElement
+from sage.structure.sage_object import SageObject
 
 class ClassFunction(SageObject):
-    def __init__(self, G: Group, values: list[RingElement] | tuple[RingElement, ...]) -> None: ...
+    def __init__(
+        self, G: Group, values: list[RingElement] | tuple[RingElement, ...]
+    ) -> None: ...
     def _repr_(self) -> str: ...
     def __hash__(self) -> int: ...
     def __iter__(self) -> Iterator[Element]: ...

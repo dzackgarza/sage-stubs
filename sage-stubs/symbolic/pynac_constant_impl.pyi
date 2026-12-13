@@ -1,6 +1,5 @@
 from sage.symbolic.expression import Expression
 
-
 class PynacConstant:
     _name: str
     def __cinit__(self, name: str, texname: str, domain_string: str) -> None: ...

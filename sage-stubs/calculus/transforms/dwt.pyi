@@ -3,7 +3,6 @@ from typing import Literal
 from sage.libs.gsl.array import GSLDoubleArray
 from sage.plot.graphics import Graphics
 
-
 type WaveletType = Literal[
     "daubechies",
     "daubechies_centered",
@@ -14,14 +13,13 @@ type WaveletType = Literal[
 ]
 type PlotOption = bool | int | float | str | tuple[float, float, float] | None
 
-
 def WaveletTransform(
     n: int,
     wavelet_type: WaveletType,
     wavelet_k: int,
 ) -> DiscreteWaveletTransform: ...
-DWT = WaveletTransform
 
+DWT = WaveletTransform
 
 class DiscreteWaveletTransform(GSLDoubleArray):
     def __init__(
@@ -39,6 +37,5 @@ class DiscreteWaveletTransform(GSLDoubleArray):
         xmax: int | None = None,
         **args: PlotOption,
     ) -> Graphics: ...
-
 
 def is2pow(n: int) -> bool: ...

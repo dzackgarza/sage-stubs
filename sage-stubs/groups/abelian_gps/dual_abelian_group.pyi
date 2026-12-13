@@ -1,11 +1,12 @@
 from collections.abc import Iterator
-from sage.structure.unique_representation import UniqueRepresentation
-from sage.groups.group import AbelianGroup as AbelianGroupBase
-from sage.rings.integer import Integer
-from sage.rings.infinity import PlusInfinity
-from sage.rings.ring import Ring
-from sage.groups.abelian_gps.dual_abelian_group_element import DualAbelianGroupElement
+
 from sage.groups.abelian_gps.abelian_group import AbelianGroup_class
+from sage.groups.abelian_gps.dual_abelian_group_element import DualAbelianGroupElement
+from sage.groups.group import AbelianGroup as AbelianGroupBase
+from sage.rings.infinity import PlusInfinity
+from sage.rings.integer import Integer
+from sage.rings.ring import Ring
+from sage.structure.unique_representation import UniqueRepresentation
 
 class DualAbelianGroup_class(UniqueRepresentation, AbelianGroupBase):
     def group(self) -> AbelianGroup_class: ...

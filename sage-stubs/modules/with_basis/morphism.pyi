@@ -26,7 +26,6 @@ type CodomainElement[_CodomainIndex: Hashable, _Scalar: RingElement] = (
     IndexedFreeModuleElement[_CodomainIndex, _Scalar]
 )
 
-
 class ModuleMorphism(
     Morphism[
         DomainElement[_DomainIndex, _Scalar],
@@ -41,7 +40,6 @@ class ModuleMorphism(
         category: Category | None = ...,
         affine: bool = ...,
     ) -> None: ...
-
 
 class ModuleMorphismFromFunction(
     ModuleMorphism[_DomainIndex, _CodomainIndex, _Scalar],
@@ -61,7 +59,6 @@ class ModuleMorphismFromFunction(
         codomain: Parent[CodomainElement[_CodomainIndex, _Scalar]] | None = ...,
         category: Category | None = ...,
     ) -> None: ...
-
 
 class ModuleMorphismByLinearity(
     ModuleMorphism[_DomainIndex, _CodomainIndex, _Scalar],
@@ -88,7 +85,6 @@ class ModuleMorphismByLinearity(
     def on_basis(
         self,
     ) -> Callable[..., CodomainElement[_CodomainIndex, _Scalar]]: ...
-
 
 class TriangularModuleMorphism(
     ModuleMorphism[_DomainIndex, _CodomainIndex, _Scalar],
@@ -119,10 +115,13 @@ class TriangularModuleMorphism(
     ) -> ModuleMorphism[_CodomainIndex, _DomainIndex, _Scalar]: ...
     def section(
         self,
-    ) -> ModuleMorphism[_CodomainIndex, _DomainIndex, _Scalar] | SetMorphism[
-        CodomainElement[_CodomainIndex, _Scalar],
-        DomainElement[_DomainIndex, _Scalar],
-    ]: ...
+    ) -> (
+        ModuleMorphism[_CodomainIndex, _DomainIndex, _Scalar]
+        | SetMorphism[
+            CodomainElement[_CodomainIndex, _Scalar],
+            DomainElement[_DomainIndex, _Scalar],
+        ]
+    ): ...
     def _invert_on_basis(
         self,
         i: _CodomainIndex,
@@ -140,7 +139,6 @@ class TriangularModuleMorphism(
         self,
         category: Category | None = ...,
     ) -> ModuleMorphism[_CodomainIndex, _CodomainIndex, _Scalar]: ...
-
 
 class TriangularModuleMorphismByLinearity(
     ModuleMorphismByLinearity[_DomainIndex, _CodomainIndex, _Scalar],
@@ -161,7 +159,6 @@ class TriangularModuleMorphismByLinearity(
         op: int,
     ) -> bool | NotImplementedType: ...
 
-
 class TriangularModuleMorphismFromFunction(
     ModuleMorphismFromFunction[_DomainIndex, _CodomainIndex, _Scalar],
     TriangularModuleMorphism[_DomainIndex, _CodomainIndex, _Scalar],
@@ -178,7 +175,6 @@ class TriangularModuleMorphismFromFunction(
         category: Category | None = ...,
         **keywords: object,
     ) -> None: ...
-
 
 class ModuleMorphismFromMatrix(
     ModuleMorphismByLinearity[_DomainIndex, _CodomainIndex, _Scalar],
@@ -201,7 +197,6 @@ class ModuleMorphismFromMatrix(
         ],
         op: int,
     ) -> bool | NotImplementedType: ...
-
 
 class DiagonalModuleMorphism(
     ModuleMorphismByLinearity[_DomainIndex, _DomainIndex, _Scalar],
@@ -231,11 +226,9 @@ class DiagonalModuleMorphism(
         self,
     ) -> ModuleMorphism[_DomainIndex, _DomainIndex, _Scalar]: ...
 
-
 def pointwise_inverse_function(
     f: Callable[..., _Value],
 ) -> Callable[..., _Value]: ...
-
 
 class PointwiseInverseFunction(SageObject, Generic[_Value]):
     def __init__(self, f: Callable[..., _Value]) -> None: ...

@@ -1,4 +1,9 @@
-from sage.interfaces.expect import Expect, ExpectElement, ExpectFunction, FunctionElement
+from sage.interfaces.expect import (
+    Expect,
+    ExpectElement,
+    ExpectFunction,
+    FunctionElement,
+)
 from sage.interfaces.tab_completion import ExtraTabCompletion
 
 class Gp(ExtraTabCompletion, Expect):

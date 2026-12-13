@@ -4,15 +4,11 @@ from typing import Self
 from sage.modules.free_module_element import FreeModuleElement_generic_dense
 from sage.symbolic.expression import Expression, SymbolicInput
 
-
 def apply_map(
     phi: Callable[..., Expression],
 ) -> Callable[..., Vector_symbolic_dense]: ...
 
-
-class Vector_symbolic_dense(
-    FreeModuleElement_generic_dense[Expression]
-):
+class Vector_symbolic_dense(FreeModuleElement_generic_dense[Expression]):
     def simplify(
         self,
         *args: SymbolicInput,

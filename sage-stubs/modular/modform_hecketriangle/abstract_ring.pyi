@@ -34,7 +34,8 @@ class FormsRing_abstract(Parent):
     def reduce_type(
         self,
         analytic_type: AnalyticType | None = ...,
-        degree: tuple[Rational | int, HeckeTriangleGroupElement | int | None] | None = ...,
+        degree: tuple[Rational | int, HeckeTriangleGroupElement | int | None]
+        | None = ...,
     ) -> FormsSpace_abstract | FormsRing_abstract: ...
     def contains_coeff_ring(self) -> bool: ...
     def construction(self) -> tuple[object, ...]: ...

@@ -5,19 +5,19 @@ from sage.rings.integer import Integer
 from sage.structure.sequence import Sequence_generic
 from sage.symbolic.expression import Expression, SymbolicDomain
 
-
 type Equation = Expression
 type Variable = Expression
 type Solution = Expression | dict[Expression, Expression]
 type ModularSolution = tuple[Integer, ...] | dict[Expression, Integer]
-type InequalitySolution = list[Expression] | tuple[Expression, Expression] | list[tuple[Expression, Expression]]
-
+type InequalitySolution = (
+    list[Expression]
+    | tuple[Expression, Expression]
+    | list[tuple[Expression, Expression]]
+)
 
 def check_relation_maxima(relation: Equation) -> bool | Equation: ...
 def check_relation_maxima_neq_as_not_eq(relation: Equation) -> bool: ...
 def string_to_list_of_solutions(s: str) -> Sequence_generic: ...
-
-
 @overload
 def solve(
     f: Equation | Sequence[Equation],
@@ -51,8 +51,6 @@ def solve(
     algorithm: str | None = None,
     domain: SymbolicDomain | None = None,
 ) -> list[Expression] | list[list[Expression]]: ...
-
-
 @overload
 def solve_mod(
     eqns: Equation | Sequence[Equation],
@@ -65,8 +63,6 @@ def solve_mod(
     modulus: int | Integer,
     solution_dict: Literal[True],
 ) -> list[dict[Expression, Integer]]: ...
-
-
 def solve_ineq_univar(ineq: Equation) -> InequalitySolution: ...
 def solve_ineq_fourier(
     ineq: Equation | Sequence[Equation],

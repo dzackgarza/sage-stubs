@@ -1,5 +1,5 @@
-from sage.categories.filtered_modules import FilteredModulesCategory
 from sage.categories.category import Category
+from sage.categories.filtered_modules import FilteredModulesCategory
 from sage.categories.morphism import SetMorphism
 
 class FilteredAlgebrasWithBasis(FilteredModulesCategory):

@@ -1,6 +1,8 @@
 from sage.categories.category import Category
 from sage.categories.category_types import Category_over_base
-from sage.categories.covariant_functorial_construction import RegressiveCovariantConstructionCategory
+from sage.categories.covariant_functorial_construction import (
+    RegressiveCovariantConstructionCategory,
+)
 from sage.misc.bindable_class import BindableClass
 
 class RealizationsCategory(RegressiveCovariantConstructionCategory): ...

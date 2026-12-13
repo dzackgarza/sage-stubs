@@ -1,5 +1,5 @@
-from sage.rings.ring import CommutativeRing
 from sage.rings.polynomial.multi_polynomial_ring_base import MPolynomialRing_base
+from sage.rings.ring import CommutativeRing
 
 class AffineSpace_generic:
     def dimension(self) -> int: ...

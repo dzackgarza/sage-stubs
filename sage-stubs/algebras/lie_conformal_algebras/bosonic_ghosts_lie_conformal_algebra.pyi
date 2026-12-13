@@ -1,5 +1,3 @@
-
-
 class BosonicGhostsLieConformalAlgebra(GradedLieConformalAlgebra):
     def _repr_(self) -> str: ...
 

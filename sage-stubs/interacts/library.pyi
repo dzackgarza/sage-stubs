@@ -3,15 +3,12 @@ from collections.abc import Callable
 from sage.symbolic.expression import Expression
 
 def library_interact(
-    decorator_target: Callable[..., object] | None = ..., **widgets: Callable[..., object]
+    decorator_target: Callable[..., object] | None = ...,
+    **widgets: Callable[..., object],
 ) -> Callable[..., object]: ...
-
 def html(obj: str) -> None: ...
-
 def demo(n: int, m: int) -> None: ...
-
 def taylor_polynomial(title: str, f: Expression, order: int) -> None: ...
-
 def definite_integral(
     title: str,
     f: Expression,
@@ -20,23 +17,17 @@ def definite_integral(
     x_range: list[float],
     selection: list[str],
 ) -> None: ...
-
 def function_derivative(
     title: str, function: Expression, x_range: list[float], y_range: list[float]
 ) -> None: ...
-
 def difference_quotient(
     title: str, f: Expression, interval: list[float], a: float, x0: float
 ) -> None: ...
-
 def quadratic_equation(A: float, B: float, C: float) -> None: ...
-
 def trigonometric_properties_triangle(
     a0: tuple[float, float], a1: tuple[float, float], a2: tuple[float, float]
 ) -> None: ...
-
 def unit_circle(function: Expression, x: float) -> None: ...
-
 def special_points(
     title: str,
     a0: tuple[float, float],
@@ -49,17 +40,13 @@ def special_points(
     show_incircle: bool,
     show_euler: bool,
 ) -> None: ...
-
 def coin(n: int, interval: list[float]) -> None: ...
-
 def bisection_method(
     title: str, f: Expression, interval: list[float], d: float, maxn: int
 ) -> None: ...
-
 def secant_method(
     title: str, f: Expression, interval: list[float], d: float, maxn: int
 ) -> None: ...
-
 def newton_method(
     title: str,
     f: Expression,
@@ -69,7 +56,6 @@ def newton_method(
     interval: list[float],
     list_steps: bool,
 ) -> None: ...
-
 def trapezoid_integration(
     title: str,
     f: Expression,
@@ -79,7 +65,6 @@ def trapezoid_integration(
     interval_g: list[float],
     output_form: str,
 ) -> None: ...
-
 def simpson_integration(
     title: str,
     f: Expression,
@@ -89,7 +74,6 @@ def simpson_integration(
     interval_g: list[float],
     output_form: str,
 ) -> Expression: ...
-
 def riemann_sum(
     title: str,
     f: Expression,
@@ -102,7 +86,6 @@ def riemann_sum(
     list_table: bool,
     auto_update: bool = ...,
 ) -> None: ...
-
 def function_tool(
     f: Expression,
     g: Expression,
@@ -112,7 +95,6 @@ def function_tool(
     action: list[str],
     do_plot: bool,
 ) -> None: ...
-
 def julia(
     expo: int,
     c_real: float,
@@ -123,7 +105,6 @@ def julia(
     plot_points: int,
     dpi: int,
 ) -> None: ...
-
 def mandelbrot(
     expo: int,
     iterations: int,
@@ -132,9 +113,7 @@ def mandelbrot(
     plot_points: int,
     dpi: int,
 ) -> None: ...
-
 def cellular_automaton(N: int, rule_number: int, size: int) -> None: ...
-
 def polar_prime_spiral(
     interval: list[float],
     show_factors: bool,

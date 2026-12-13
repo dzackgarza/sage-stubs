@@ -2,8 +2,8 @@ from collections.abc import Iterator
 
 from sage.categories.category import Category
 from sage.categories.category_singleton import Category_singleton
-from sage.structure.parent import Parent
 from sage.structure.element import Element
+from sage.structure.parent import Parent
 
 class ClassicalCrystals(Category_singleton):
     def super_categories(self) -> list[Category]: ...
@@ -15,7 +15,9 @@ class ClassicalCrystals(Category_singleton):
         def __iter__(self) -> Iterator[Element]: ...
         def _test_fast_iter(self, **options: object) -> None: ...
         def cardinality(self) -> int | float: ...
+
     class ElementMethods:
         def lusztig_involution(self) -> Element: ...
+
     class TensorProducts:
         def extra_super_categories(self) -> list[Category]: ...

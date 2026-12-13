@@ -5,7 +5,6 @@ from sage.categories.category_types import Category_module
 from sage.structure.element import RingElement
 from sage.structure.parent import Parent
 
-
 class AlgebraModules(Category_module[RingElement]):
     def __init__(self, A: Parent[RingElement]) -> None: ...
     @classmethod

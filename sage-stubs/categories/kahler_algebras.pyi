@@ -3,7 +3,6 @@ from sage.categories.category_types import Category_over_base_ring
 from sage.quadratic_forms.quadratic_form import QuadraticForm
 from sage.structure.element import Element, RingElement
 
-
 class KahlerAlgebras(Category_over_base_ring[RingElement]):
     def super_categories(self) -> list[Category]: ...
 

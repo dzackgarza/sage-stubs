@@ -6,7 +6,6 @@ from sage.structure.element import RingElement
 
 _Scalar = TypeVar("_Scalar", bound=RingElement, default=RingElement)
 
-
 class MatrixWindow(Generic[_Scalar]):
     def __init__(
         self,

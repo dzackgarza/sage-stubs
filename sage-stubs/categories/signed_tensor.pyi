@@ -1,5 +1,9 @@
 from typing import Self
-from sage.categories.covariant_functorial_construction import CovariantFunctorialConstruction, CovariantConstructionCategory
+
+from sage.categories.covariant_functorial_construction import (
+    CovariantConstructionCategory,
+    CovariantFunctorialConstruction,
+)
 from sage.rings.ring import Ring
 
 class SignedTensorProductFunctor(CovariantFunctorialConstruction): ...

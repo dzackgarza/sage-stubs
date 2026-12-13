@@ -1,7 +1,9 @@
 from sage.structure.element import Element
 from sage.structure.sage_object import SageObject
 
-def parse_color(info: Element | int | str | bool | None, base: Element | int | str | bool | None) -> Element: ...
+def parse_color(
+    info: Element | int | str | bool | None, base: Element | int | str | bool | None
+) -> Element: ...
 
 class Texture(WithEqualityById, SageObject):
     def _repr_(self) -> str: ...

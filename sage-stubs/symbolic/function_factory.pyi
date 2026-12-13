@@ -1,9 +1,8 @@
 from collections.abc import Callable
+
 from sage.symbolic.function import ConversionTable, FunctionCallable, SymbolicFunction
 
-
 type FunctionOption = int | str | bool | ConversionTable | FunctionCallable | None
-
 
 def function_factory(
     name: str,
@@ -23,8 +22,6 @@ def function_factory(
     print_func: Callable[..., str] | None = None,
     print_latex_func: Callable[..., str] | None = None,
 ) -> SymbolicFunction: ...
-
-
 def unpickle_function(
     name: str,
     nargs: int,
@@ -33,6 +30,6 @@ def unpickle_function(
     evalf_params_first: bool,
     pickled_funcs: list[bytes | None],
 ) -> SymbolicFunction: ...
-
-
-def function(s: str, **kwds: FunctionOption) -> SymbolicFunction | tuple[SymbolicFunction, ...]: ...
+def function(
+    s: str, **kwds: FunctionOption
+) -> SymbolicFunction | tuple[SymbolicFunction, ...]: ...

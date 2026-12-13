@@ -2,7 +2,6 @@ type TruthRow = list[bool]
 type TruthTableData = list[TruthRow]
 type TruthTableList = list[list[str] | TruthRow]
 
-
 class Truthtable:
     def __init__(
         self,

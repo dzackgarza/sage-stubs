@@ -1,5 +1,9 @@
 from typing import Self
-from sage.categories.covariant_functorial_construction import CovariantConstructionCategory, CovariantFunctorialConstruction
+
+from sage.categories.covariant_functorial_construction import (
+    CovariantConstructionCategory,
+    CovariantFunctorialConstruction,
+)
 
 class TensorProductFunctor(CovariantFunctorialConstruction):
     symbol: str

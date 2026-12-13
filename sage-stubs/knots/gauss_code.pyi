@@ -3,7 +3,6 @@ from collections.abc import Sequence
 from sage.graphs.graph import Graph
 from sage.rings.integer import Integer
 
-
 type SignedGaussCode = Sequence[int | Integer]
 type DowkerThistlethwaiteCode = Sequence[int | Integer]
 type CrossingPair = tuple[int, int]
@@ -19,17 +18,12 @@ type RectangularDiagram = tuple[
     tuple[CrossingCoordinates, CrossingCoordinates],
 ]
 
-
 def dowker_to_gauss(
     code: DowkerThistlethwaiteCode,
 ) -> list[int]: ...
-
-
 def recover_orientations(
     gauss: SignedGaussCode,
 ) -> RecoveredGaussData: ...
-
-
 def rectangular_diagram(
     gauss: SignedGaussCode,
 ) -> RectangularDiagram: ...

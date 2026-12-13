@@ -12,8 +12,9 @@ from sage.structure.parent import Parent
 
 type _CarlitzBase = Parent[RingElement] | RingElement | str | None
 
-def CarlitzModule(A: PolynomialRing_generic, base: _CarlitzBase = ...) -> DrinfeldModule: ...
-
+def CarlitzModule(
+    A: PolynomialRing_generic, base: _CarlitzBase = ...
+) -> DrinfeldModule: ...
 @overload
 def carlitz_exponential(
     A: PolynomialRing_generic,
@@ -26,7 +27,6 @@ def carlitz_exponential(
     prec: int | Integer,
     name: str = ...,
 ) -> PowerSeries: ...
-
 @overload
 def carlitz_logarithm(
     A: PolynomialRing_generic,
@@ -39,7 +39,6 @@ def carlitz_logarithm(
     prec: int | Integer,
     name: str = ...,
 ) -> PowerSeries: ...
-
 def carlitz_factorial(A: PolynomialRing_generic, n: Integer) -> Polynomial: ...
 
 carlitz_series: dict[Integer, LazyPowerSeries]

@@ -1,5 +1,5 @@
-from sage.categories.super_modules import SuperModulesCategory
 from sage.categories.morphism import Morphism
+from sage.categories.super_modules import SuperModulesCategory
 
 class SuperHopfAlgebrasWithBasis(SuperModulesCategory):
     class ParentMethods:

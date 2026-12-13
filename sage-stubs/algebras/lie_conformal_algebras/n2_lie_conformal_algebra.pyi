@@ -1,5 +1,3 @@
-
-
 class N2LieConformalAlgebra(GradedLieConformalAlgebra):
     def _repr_(self) -> str: ...
 

@@ -3,7 +3,6 @@ from os import PathLike
 
 from sage.calculus.interpolation import Spline
 
-
 type ODEState = Sequence[float]
 type ODEParameters = Sequence[float]
 type ODEFunction = (
@@ -17,10 +16,8 @@ type ODEJacobian = (
 type ODESolutionPoint = tuple[float, list[float]]
 type PlotOption = bool | int | float | str | tuple[float, float, float] | None
 
-
 class ode_system:
     def __init__(self) -> None: ...
-
 
 class ode_solver:
     function: ODEFunction | ode_system | None

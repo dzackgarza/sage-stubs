@@ -14,12 +14,8 @@ type DegreeData = Degree | list[Degree]
 type ShiftData = Sequence[Degree] | FreeModuleElement[Integer] | None
 type OrderData = Degree | list[Degree]
 type InterpolationPoint = RingElement | int | Integer
-type InterpolationPoints = (
-    list[InterpolationPoint]
-    | list[list[InterpolationPoint]]
-)
+type InterpolationPoints = list[InterpolationPoint] | list[list[InterpolationPoint]]
 type PolynomialVector = FreeModuleElement[Polynomial]
-
 
 class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
     def _check_shift_dimension(
@@ -27,8 +23,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         shifts: ShiftData,
         row_wise: bool = ...,
     ) -> None: ...
-
-    # Polynomial degree and coefficient structure
     def degree(self) -> int | Integer: ...
     def degree_matrix(
         self,
@@ -58,10 +52,7 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         row_wise: bool = ...,
         entry_wise: bool = ...,
     ) -> Self: ...
-
-    # Truncated series inversion and linear solving
     def inverse_series_trunc(self, d: Degree) -> Self: ...
-
     @overload
     def solve_left_series_trunc(
         self,
@@ -74,7 +65,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         B: PolynomialVector,
         d: Degree,
     ) -> PolynomialVector: ...
-
     @overload
     def solve_right_series_trunc(
         self,
@@ -87,8 +77,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         B: PolynomialVector,
         d: Degree,
     ) -> PolynomialVector: ...
-
-    # Shifted degrees and canonical pivot data
     def row_degrees(
         self,
         shifts: ShiftData = ...,
@@ -113,7 +101,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         row_wise: bool = ...,
         include_zero_vectors: bool = ...,
     ) -> bool: ...
-
     @overload
     def leading_positions(
         self,
@@ -135,7 +122,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         row_wise: bool = ...,
         return_degree: bool = ...,
     ) -> list[int] | tuple[list[int], list[int | Integer]]: ...
-
     def is_weak_popov(
         self,
         shifts: ShiftData = ...,
@@ -156,8 +142,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         lower_echelon: bool = ...,
         include_zero_vectors: bool = ...,
     ) -> bool: ...
-
-    # Reduced, weak-Popov, Popov, and Hermite bases
     @overload
     def weak_popov_form(
         self,
@@ -185,7 +169,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         ordered: bool = ...,
         include_zero_vectors: bool = ...,
     ) -> Self | tuple[Self, Self]: ...
-
     @overload
     def _weak_popov_form(
         self,
@@ -204,7 +187,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         transformation: bool = ...,
         shifts: ShiftData = ...,
     ) -> Self | None: ...
-
     @overload
     def popov_form(
         self,
@@ -229,7 +211,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         row_wise: bool = ...,
         include_zero_vectors: bool = ...,
     ) -> Self | tuple[Self, Self]: ...
-
     @overload
     def reduced_form(
         self,
@@ -254,7 +235,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         row_wise: bool = ...,
         include_zero_vectors: bool = ...,
     ) -> Self | tuple[Self, Self]: ...
-
     @overload
     def hermite_form(
         self,
@@ -273,8 +253,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         include_zero_rows: bool = ...,
         transformation: bool = ...,
     ) -> Self | tuple[Self, Self]: ...
-
-    # Polynomial matrix quotient, remainder, and normal form
     def left_quo_rem(self, B: Self) -> tuple[Self, Self]: ...
     def right_quo_rem(self, B: Self) -> tuple[Self, Self]: ...
     def _right_quo_rem_reduced(
@@ -285,7 +263,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         self,
         B: Self,
     ) -> tuple[Self, Self]: ...
-
     @overload
     def reduce(
         self,
@@ -310,8 +287,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         row_wise: bool = ...,
         return_quotient: bool = ...,
     ) -> Self | tuple[Self, Self]: ...
-
-    # Approximant and interpolant bases
     def is_minimal_approximant_basis(
         self,
         pmat: Self,
@@ -344,8 +319,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         points: list[list[InterpolationPoint]],
         shifts: Sequence[Degree],
     ) -> tuple[Self, list[int | Integer]]: ...
-
-    # Minimal kernel and relation bases
     def is_minimal_kernel_basis(
         self,
         pmat: Self,
@@ -367,8 +340,6 @@ class Matrix_polynomial_dense(Matrix_generic_dense[Polynomial]):
         normal_form: bool = ...,
         reduced_input: bool = ...,
     ) -> Self: ...
-
-    # Smith-form-preserving completion
     def _basis_completion_via_reversed_approx(self) -> Self: ...
     def basis_completion(
         self,

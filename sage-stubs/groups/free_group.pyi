@@ -1,6 +1,6 @@
 from sage.groups.group import Group
-from sage.structure.element import Element
 from sage.libs.gap.element import GapElement
+from sage.structure.element import Element
 
 class FreeGroupElement(Element): ...
 

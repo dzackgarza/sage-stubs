@@ -1,12 +1,7 @@
 from collections.abc import Callable, Mapping
 
 type ParseResult = (
-    int
-    | float
-    | str
-    | bool
-    | list[ParseResult]
-    | tuple[ParseResult, ...]
+    int | float | str | bool | list[ParseResult] | tuple[ParseResult, ...]
 )
 
 function_map: dict[str, Callable[..., ParseResult]]
@@ -36,8 +31,12 @@ class Parser:
         make_function: Callable[[str], ParseResult] | Mapping[str, ParseResult] = ...,
         implicit_multiplication: bool = True,
     ) -> None: ...
-    def _variable_constructor(self) -> Callable[[str], ParseResult] | LookupNameMaker: ...
-    def _callable_constructor(self) -> Callable[[str], ParseResult] | LookupNameMaker: ...
+    def _variable_constructor(
+        self,
+    ) -> Callable[[str], ParseResult] | LookupNameMaker: ...
+    def _callable_constructor(
+        self,
+    ) -> Callable[[str], ParseResult] | LookupNameMaker: ...
     def parse(self, s: str, accept_eqn: bool = True) -> ParseResult: ...
     def parse_expression(self, s: str) -> ParseResult: ...
     def parse_sequence(self, s: str) -> ParseResult: ...

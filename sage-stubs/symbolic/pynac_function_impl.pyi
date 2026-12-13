@@ -1,7 +1,6 @@
 from sage.structure.parent import Parent
 from sage.symbolic.function import Function, FunctionArgument, FunctionResult
 
-
 def call_registered_function(
     serial: int,
     nargs: int,

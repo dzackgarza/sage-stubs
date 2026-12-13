@@ -4,14 +4,9 @@ from sage.crypto.cryptosystem import PublicKeyCryptosystem
 from sage.monoids.string_monoid_element import StringMonoidElement
 from sage.rings.integer import Integer
 
-
 type Bit = int | Integer
 type BitBlock = list[int]
-type BlumGoldwasserPlaintext = (
-    str
-    | StringMonoidElement
-    | Sequence[Bit]
-)
+type BlumGoldwasserPlaintext = str | StringMonoidElement | Sequence[Bit]
 type BlumGoldwasserCiphertext = tuple[list[BitBlock], Integer]
 type BlumGoldwasserPrivateKey = tuple[
     int | Integer,
@@ -20,7 +15,6 @@ type BlumGoldwasserPrivateKey = tuple[
     int | Integer,
 ]
 type BlumGoldwasserPublicKey = int | Integer
-
 
 class BlumGoldwasser(PublicKeyCryptosystem):
     def __init__(self) -> None: ...

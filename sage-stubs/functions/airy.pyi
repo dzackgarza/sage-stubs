@@ -1,4 +1,9 @@
-from sage.symbolic.function import BuiltinFunction, FunctionArgument, FunctionKeyword, FunctionResult
+from sage.symbolic.function import (
+    BuiltinFunction,
+    FunctionArgument,
+    FunctionKeyword,
+    FunctionResult,
+)
 
 class FunctionAiryAiGeneral(BuiltinFunction):
     def __init__(self) -> None: ...

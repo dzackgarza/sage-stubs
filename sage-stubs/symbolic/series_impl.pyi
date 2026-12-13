@@ -4,7 +4,6 @@ from sage.rings.ring import Ring
 from sage.structure.parent import Parent
 from sage.symbolic.expression import Expression
 
-
 class SymbolicSeries:
     def __init__(self, SR: Parent[Expression]) -> None: ...
     def is_terminating_series(self) -> bool: ...

@@ -1,8 +1,8 @@
 from sage.categories.category import Category
 from sage.categories.functor import Functor
+from sage.categories.morphism import Morphism
 from sage.structure.element import Element
 
-from sage.categories.morphism import Morphism
 class ChainComplexes(Category):
     def super_categories(self) -> list[Category]: ...
     class ParentMethods:

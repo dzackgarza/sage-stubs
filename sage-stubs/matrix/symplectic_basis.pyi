@@ -10,12 +10,9 @@ _FieldScalar = TypeVar(
     default=FieldElement,
 )
 
-
 def symplectic_basis_over_field(
     M: Matrix[_FieldScalar],
 ) -> tuple[Matrix[_FieldScalar], Matrix[_FieldScalar]]: ...
-
-
 def symplectic_basis_over_ZZ(
     M: Matrix[Integer],
 ) -> tuple[Matrix[Integer], Matrix[Integer]]: ...

@@ -1,5 +1,5 @@
-from sage.categories.category_types import Category_ideal
 from sage.categories.category import Category
+from sage.categories.category_types import Category_ideal
 from sage.structure.parent import Parent
 
 class CommutativeRingIdeals(Category_ideal):

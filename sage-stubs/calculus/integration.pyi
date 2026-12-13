@@ -4,13 +4,11 @@ from typing import Literal
 from sage.rings.infinity import MinusInfinity, PlusInfinity
 from sage.symbolic.expression import Expression, SymbolicInput
 
-
 type RealBound = int | float | SymbolicInput | PlusInfinity | MinusInfinity
 type Integrand = Expression | Callable[..., float] | int | float
 type IntegrationParameters = Sequence[SymbolicInput]
 type QuadratureAlgorithm = Literal["qag", "qags", "qng"]
 type MonteCarloAlgorithm = Literal["plain", "miser", "vegas"]
-
 
 def numerical_integral(
     func: Integrand,

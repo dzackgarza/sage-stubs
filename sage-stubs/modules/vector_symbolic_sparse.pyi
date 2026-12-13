@@ -4,15 +4,11 @@ from typing import Self
 from sage.modules.free_module_element import FreeModuleElement_generic_sparse
 from sage.symbolic.expression import Expression, SymbolicInput
 
-
 def apply_map(
     phi: Callable[..., Expression],
 ) -> Callable[..., Vector_symbolic_sparse]: ...
 
-
-class Vector_symbolic_sparse(
-    FreeModuleElement_generic_sparse[Expression]
-):
+class Vector_symbolic_sparse(FreeModuleElement_generic_sparse[Expression]):
     def simplify(
         self,
         *args: SymbolicInput,

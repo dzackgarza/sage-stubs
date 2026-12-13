@@ -1,8 +1,6 @@
 from collections.abc import Iterable
 
-
 type SplinePoint = tuple[float, float]
-
 
 class Spline:
     def __init__(self, v: Iterable[SplinePoint] | None = None) -> None: ...
@@ -16,6 +14,5 @@ class Spline:
     def __call__(self, x: float) -> float: ...
     def derivative(self, x: float, order: int = 1) -> float: ...
     def definite_integral(self, a: float, b: float) -> float: ...
-
 
 spline = Spline

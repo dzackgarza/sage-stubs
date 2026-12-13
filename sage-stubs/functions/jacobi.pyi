@@ -1,17 +1,21 @@
 from typing import Literal
 
 from sage.rings.rational import Rational
-from sage.symbolic.function import BuiltinFunction, FunctionArgument, FunctionKeyword, FunctionResult
+from sage.symbolic.function import (
+    BuiltinFunction,
+    FunctionArgument,
+    FunctionKeyword,
+    FunctionResult,
+)
 
-
-type JacobiKind = Literal["nd", "ns", "nc", "dn", "ds", "dc", "sn", "sd", "sc", "cn", "cd", "cs"]
+type JacobiKind = Literal[
+    "nd", "ns", "nc", "dn", "ds", "dc", "sn", "sd", "sc", "cn", "cd", "cs"
+]
 
 HALF: Rational
 
-
 class Jacobi(BuiltinFunction):
     def __init__(self, kind: JacobiKind) -> None: ...
-
 
 jacobi_nd: Jacobi
 jacobi_ns: Jacobi
@@ -26,10 +30,8 @@ jacobi_cn: Jacobi
 jacobi_cd: Jacobi
 jacobi_cs: Jacobi
 
-
 class InverseJacobi(BuiltinFunction):
     def __init__(self, kind: JacobiKind) -> None: ...
-
 
 inverse_jacobi_nd: InverseJacobi
 inverse_jacobi_ns: InverseJacobi
@@ -44,7 +46,6 @@ inverse_jacobi_cn: InverseJacobi
 inverse_jacobi_cd: InverseJacobi
 inverse_jacobi_cs: InverseJacobi
 
-
 def jacobi(
     kind: JacobiKind,
     z: FunctionArgument,
@@ -58,10 +59,8 @@ def inverse_jacobi(
     **kwargs: FunctionKeyword,
 ) -> FunctionResult: ...
 
-
 class JacobiAmplitude(BuiltinFunction):
     def __init__(self) -> None: ...
-
 
 jacobi_am: JacobiAmplitude
 

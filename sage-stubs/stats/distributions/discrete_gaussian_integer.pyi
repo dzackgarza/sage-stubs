@@ -5,7 +5,6 @@ from sage.rings.rational import Rational
 from sage.rings.real_mpfr import RealNumber
 from sage.structure.sage_object import SageObject
 
-
 type DiscreteGaussianAlgorithm = Literal[
     "uniform+table",
     "uniform+online",
@@ -14,7 +13,6 @@ type DiscreteGaussianAlgorithm = Literal[
 ]
 type DiscreteGaussianPrecision = Literal["mp", "dp"]
 type RealInput = int | Integer | Rational | float | RealNumber
-
 
 class DiscreteGaussianDistributionIntegerSampler(SageObject):
     table_cutoff: int

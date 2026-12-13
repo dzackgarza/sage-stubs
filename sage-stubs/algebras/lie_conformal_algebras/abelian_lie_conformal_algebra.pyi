@@ -1,5 +1,3 @@
-
-
 class AbelianLieConformalAlgebra(GradedLieConformalAlgebra):
     def _repr_(self) -> str: ...
 

@@ -1,9 +1,8 @@
-
-
-from sage.rings.real_double import RealDoubleElement
 from sage.rings.integer import Integer
+from sage.rings.real_double import RealDoubleElement
 from sage.schemes.elliptic_curves.ell_rational_field import EllipticCurve_rational_field
 from sage.schemes.elliptic_curves.lseries_ell import Lseries_ell
+
 class LFunctionZeroSum_abstract:
     def ncpus(self, n: int | None = ...) -> int: ...
     def level(self) -> Integer: ...

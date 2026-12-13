@@ -1,26 +1,24 @@
-
 from collections.abc import Callable
-
-from sage.rings.commutative_ring import CommutativeRing
-from sage.rings.integer import Integer
-from sage.structure.parent import Parent
 
 from sage.modular.arithgroup.congruence_subgroup import CongruenceSubgroup
 from sage.modular.dirichlet import DirichletCharacter
 from sage.modular.modsym.ambient import ModularSymbolsAmbient
+from sage.rings.commutative_ring import CommutativeRing
+from sage.rings.integer import Integer
+from sage.structure.parent import Parent
+
 def canonical_parameters(
     group: int | CongruenceSubgroup | DirichletCharacter,
     weight: int | Integer,
     sign: int | Integer,
     base_ring: CommutativeRing | None,
-) -> tuple[CongruenceSubgroup | tuple[DirichletCharacter, Parent], Integer, Integer, CommutativeRing]:
-
-    ...
-
-def ModularSymbols_clear_cache() -> None:
-
-    ...
-
+) -> tuple[
+    CongruenceSubgroup | tuple[DirichletCharacter, Parent],
+    Integer,
+    Integer,
+    CommutativeRing,
+]: ...
+def ModularSymbols_clear_cache() -> None: ...
 def ModularSymbols(
     group: int | CongruenceSubgroup | DirichletCharacter = 1,
     weight: int | Integer = 2,
@@ -28,6 +26,4 @@ def ModularSymbols(
     base_ring: CommutativeRing | None = None,
     use_cache: bool = True,
     custom_init: Callable[[ModularSymbolsAmbient], None] | None = None,
-) -> ModularSymbolsAmbient:
-
-    ...
+) -> ModularSymbolsAmbient: ...

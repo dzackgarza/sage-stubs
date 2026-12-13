@@ -1,6 +1,6 @@
+from sage.categories.category import Category
 from sage.structure.element import Element
 
-from sage.categories.category import Category
 from .scheme import Scheme
 
 class SchemeMorphism(Element):
@@ -9,5 +9,4 @@ class SchemeMorphism(Element):
     def codomain(self) -> Scheme: ...
 
 class SchemeMorphism_point(SchemeMorphism): ...
-
 class SchemeMorphism_polynomial(SchemeMorphism): ...

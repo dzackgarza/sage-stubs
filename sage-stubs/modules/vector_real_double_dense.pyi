@@ -5,7 +5,6 @@ from sage.modules.vector_double_dense import Vector_double_dense
 from sage.rings.real_double import RealDoubleElement
 from sage.structure.parent import ElementConstructorInput
 
-
 class Vector_real_double_dense(Vector_double_dense[RealDoubleElement]):
     def stats_skew(self) -> RealDoubleElement: ...
     def __reduce__(
@@ -27,7 +26,6 @@ class Vector_real_double_dense(Vector_double_dense[RealDoubleElement]):
             bool,
         ],
     ]: ...
-
 
 def unpickle_v0(
     parent: FreeModule_generic[RealDoubleElement],

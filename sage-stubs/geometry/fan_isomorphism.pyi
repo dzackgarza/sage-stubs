@@ -8,29 +8,21 @@ from sage.modules.free_module import FreeModule_generic_pid
 from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.integer import Integer
 
-
 class FanNotIsomorphicError(Exception): ...
-
 
 def fan_isomorphic_necessary_conditions(
     fan1: RationalPolyhedralFan,
     fan2: RationalPolyhedralFan,
 ) -> bool: ...
-
-
 def fan_isomorphism_generator(
     fan1: RationalPolyhedralFan,
     fan2: RationalPolyhedralFan,
 ) -> Iterator[Matrix_integer_dense]: ...
-
-
 def find_isomorphism(
     fan1: RationalPolyhedralFan,
     fan2: RationalPolyhedralFan,
     check: bool = ...,
 ) -> FanMorphism: ...
-
-
 def fan_2d_cyclically_ordered_rays(
     fan: RationalPolyhedralFan,
 ) -> PointCollection[
@@ -38,13 +30,9 @@ def fan_2d_cyclically_ordered_rays(
     FreeModule_generic_pid[Integer],
     Integer,
 ]: ...
-
-
 def fan_2d_echelon_forms(
     fan: RationalPolyhedralFan,
 ) -> frozenset[Matrix_integer_dense]: ...
-
-
 def fan_2d_echelon_form(
     fan: RationalPolyhedralFan,
 ) -> Matrix_integer_dense: ...

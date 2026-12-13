@@ -16,7 +16,6 @@ type VectorInput[_Scalar: FieldElement] = (
 )
 type TensorMultiIndex = tuple[int | Integer, ...]
 
-
 def symmetrized_coordinate_sums(
     dim: int | Integer,
     n: int | Integer,
@@ -25,7 +24,6 @@ def antisymmetrized_coordinate_sums(
     dim: int | Integer,
     n: int | Integer,
 ) -> tuple[FormalSum, ...]: ...
-
 
 class VectorCollection(
     FreeModule_ambient_field[_Scalar],
@@ -39,7 +37,6 @@ class VectorCollection(
     ) -> None: ...
     def vectors(self) -> tuple[FreeModuleElement[_Scalar], ...]: ...
     def n_vectors(self) -> int: ...
-
 
 class TensorOperation(VectorCollection[_Scalar], Generic[_Scalar]):
     def __init__(

@@ -1,5 +1,3 @@
-
-
 from collections.abc import Iterable, Iterator
 from typing import Protocol
 
@@ -14,7 +12,6 @@ class CrystalProtocol(Protocol):
     def highest_weight_vectors(self) -> Iterable[CrystalElement]: ...
 
 class CrystalBacktracker(GenericBacktracker[CrystalElement | None, str | None]):
-
     def __init__(
         self,
         crystal: CrystalProtocol,

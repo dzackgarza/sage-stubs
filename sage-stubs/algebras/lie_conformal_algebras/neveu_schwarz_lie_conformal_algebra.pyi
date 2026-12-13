@@ -1,5 +1,3 @@
-
-
 class NeveuSchwarzLieConformalAlgebra(GradedLieConformalAlgebra):
     def _repr_(self) -> str: ...
 

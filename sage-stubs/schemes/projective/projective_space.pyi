@@ -1,5 +1,5 @@
-from sage.rings.ring import CommutativeRing
 from sage.rings.polynomial.multi_polynomial_ring import MPolynomialRing_base
+from sage.rings.ring import CommutativeRing
 
 from ..generic.morphism import SchemeMorphism_point
 from ..generic.scheme import Scheme
@@ -11,5 +11,4 @@ class ProjectiveSpace_abstract(Scheme):
     def point(self, v: list[object]) -> SchemeMorphism_point: ...
 
 class ProjectiveSpace_ring(ProjectiveSpace_abstract): ...
-
 class ProjectiveSpace_field(ProjectiveSpace_ring): ...

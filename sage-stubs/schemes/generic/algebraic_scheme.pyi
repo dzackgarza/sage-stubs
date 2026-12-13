@@ -1,12 +1,11 @@
 from collections.abc import Sequence
 
 from sage.rings.ideal import Ideal_generic
-from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.integer import Integer
+from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.structure.element import RingElement
 
 from .scheme import Scheme
-
 
 class AlgebraicScheme(Scheme):
     def ambient_space(self) -> Scheme: ...
