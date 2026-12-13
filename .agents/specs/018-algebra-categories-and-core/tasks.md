@@ -56,17 +56,17 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
 
 - [ ] T003 [US1] Complete Free, tensor and finite-dimensional algebra families: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `algebras/associated_graded.py`
-  - `algebras/clifford_algebra.py`
+  - `algebras/clifford_algebra.py` — 573ead7 changed `sage-stubs/algebras/clifford_algebra.pyi`. Re-derive widened signatures from the pinned source.
   - `algebras/clifford_algebra_element.pyx`
   - `algebras/commutative_dga.py`
   - `algebras/exterior_algebra_groebner.pyx`
-  - `algebras/finite_dimensional_algebras/finite_dimensional_algebra.py`
-  - `algebras/finite_dimensional_algebras/finite_dimensional_algebra_element.pyx`
+  - `algebras/finite_dimensional_algebras/finite_dimensional_algebra.py` — 573ead7 changed `sage-stubs/algebras/finite_dimensional_algebras/finite_dimensional_algebra.pyi`. Re-derive widened signatures from the pinned source.
+  - `algebras/finite_dimensional_algebras/finite_dimensional_algebra_element.pyx` — 573ead7 changed `sage-stubs/algebras/finite_dimensional_algebras/finite_dimensional_algebra_element.pyi`. Re-derive widened signatures from the pinned source.
   - `algebras/finite_dimensional_algebras/finite_dimensional_algebra_ideal.py`
   - `algebras/finite_dimensional_algebras/finite_dimensional_algebra_morphism.py`
   - `algebras/finite_gca.py`
   - `algebras/free_algebra.py`
-  - `algebras/free_algebra_element.py`
+  - `algebras/free_algebra_element.py` — 573ead7 changed `sage-stubs/algebras/free_algebra_element.pyi`. Re-derive widened signatures from the pinned source.
   - `algebras/free_algebra_quotient.py`
   - `algebras/free_algebra_quotient_element.py`
   - `algebras/free_zinbiel_algebra.py`
@@ -79,7 +79,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `algebras/quatalg/quaternion_algebra_element.pyx`
   - `algebras/quaternion_algebra.py`
   - `algebras/quaternion_algebra_element.py`
-  - `algebras/tensor_algebra.py`
+  - `algebras/tensor_algebra.py` — 573ead7 changed `sage-stubs/algebras/tensor_algebra.pyi`. Re-derive widened signatures from the pinned source.
 
 ## Phase 2: Feature acceptance
 

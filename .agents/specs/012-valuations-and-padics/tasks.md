@@ -21,7 +21,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `rings/valuation/scaled_valuation.py`
   - `rings/valuation/trivial_valuation.py`
   - `rings/valuation/valuation.py`
-  - `rings/valuation/valuation_space.py`
+  - `rings/valuation/valuation_space.py` — 573ead7 changed `sage-stubs/rings/valuation/valuation_space.pyi`. Re-derive widened signatures from the pinned source.
   - `rings/valuation/valuations_catalog.py`
   - `rings/valuation/value_group.py`
 
@@ -29,7 +29,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `rings/padics/common_conversion.pyx`
   - `rings/padics/eisenstein_extension_generic.py`
   - `rings/padics/factory.py`
-  - `rings/padics/generic_nodes.py`
+  - `rings/padics/generic_nodes.py` — 573ead7 changed `sage-stubs/rings/padics/generic_nodes.pyi`. Re-derive widened signatures from the pinned source.
   - `rings/padics/lattice_precision.py`
   - `rings/padics/local_generic.py`
   - `rings/padics/local_generic_element.pyx`
@@ -40,15 +40,15 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `rings/padics/padic_ZZ_pX_FM_element.pyx`
   - `rings/padics/padic_ZZ_pX_element.pyx`
   - `rings/padics/padic_base_generic.py`
-  - `rings/padics/padic_base_leaves.py`
+  - `rings/padics/padic_base_leaves.py` — 573ead7 changed `sage-stubs/rings/padics/padic_base_leaves.pyi`. Re-derive widened signatures from the pinned source.
   - `rings/padics/padic_capped_absolute_element.pyx`
   - `rings/padics/padic_capped_relative_element.pyx`
   - `rings/padics/padic_ext_element.pyx`
-  - `rings/padics/padic_extension_generic.py`
-  - `rings/padics/padic_extension_leaves.py`
+  - `rings/padics/padic_extension_generic.py` — 573ead7 changed `sage-stubs/rings/padics/padic_extension_generic.pyi`. Re-derive widened signatures from the pinned source.
+  - `rings/padics/padic_extension_leaves.py` — 573ead7 changed `sage-stubs/rings/padics/padic_extension_leaves.pyi`. Re-derive widened signatures from the pinned source.
   - `rings/padics/padic_fixed_mod_element.pyx`
   - `rings/padics/padic_floating_point_element.pyx`
-  - `rings/padics/padic_generic.py`
+  - `rings/padics/padic_generic.py` — 573ead7 changed `sage-stubs/rings/padics/padic_generic.pyi`. Re-derive widened signatures from the pinned source.
   - `rings/padics/padic_generic_element.pyx`
   - `rings/padics/padic_lattice_element.py`
 

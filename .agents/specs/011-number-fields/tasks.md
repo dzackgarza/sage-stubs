@@ -24,16 +24,16 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `rings/number_field/homset.py`
   - `rings/number_field/maps.py`
   - `rings/number_field/morphism.py`
-  - `rings/number_field/number_field.py`
+  - `rings/number_field/number_field.py` — 573ead7 changed `sage-stubs/rings/number_field/number_field.pyi`. Re-derive widened signatures from the pinned source.
   - `rings/number_field/number_field_base.pyx`
   - `rings/number_field/number_field_element.pyx`
   - `rings/number_field/number_field_element_base.pyx`
   - `rings/number_field/number_field_element_quadratic.pyx`
-  - `rings/number_field/number_field_ideal.py`
+  - `rings/number_field/number_field_ideal.py` — 573ead7 changed `sage-stubs/rings/number_field/number_field_ideal.pyi`. Re-derive widened signatures from the pinned source.
   - `rings/number_field/number_field_ideal_rel.py`
   - `rings/number_field/number_field_morphisms.pyx`
-  - `rings/number_field/number_field_rel.py`
-  - `rings/number_field/order.py`
+  - `rings/number_field/number_field_rel.py` — 573ead7 changed `sage-stubs/rings/number_field/number_field_rel.pyi`. Re-derive widened signatures from the pinned source.
+  - `rings/number_field/order.py` — 573ead7 changed `sage-stubs/rings/number_field/order.pyi`. Re-derive widened signatures from the pinned source.
   - `rings/number_field/order_ideal.py`
   - `rings/number_field/selmer_group.py`
   - `rings/number_field/small_primes_of_degree_one.py`

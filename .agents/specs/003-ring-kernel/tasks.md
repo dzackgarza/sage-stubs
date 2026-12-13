@@ -22,7 +22,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `categories/principal_ideal_domains.py`
   - `categories/quotient_fields.py`
   - `sage-stubs/categories/ring_ideals.pyi` — historical exemption; validate existing exported stub (`categories/ring_ideals.py`)
-  - `categories/rings.py`
+  - `categories/rings.py` — 573ead7 changed `sage-stubs/categories/rings.pyi`. Re-derive widened signatures from the pinned source.
   - `categories/rngs.py`
   - `categories/semirings.py`
   - `categories/unique_factorization_domains.py`
@@ -39,7 +39,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `rings/ideal_monoid.py`
   - `rings/infinity.py`
   - `rings/integer.pyx`
-  - `rings/integer_ring.pyx`
+  - `rings/integer_ring.pyx` — 573ead7 changed `sage-stubs/rings/integer_ring.pyi`. Re-derive widened signatures from the pinned source.
   - `rings/localization.py`
   - `rings/morphism.pyx`
   - `rings/noncommutative_ideals.pyx`
@@ -47,7 +47,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `rings/quotient_ring.py`
   - `rings/quotient_ring_element.py`
   - `rings/rational.pyx`
-  - `rings/rational_field.py`
+  - `rings/rational_field.py` — 573ead7 changed `sage-stubs/rings/rational_field.pyi`. Re-derive widened signatures from the pinned source.
   - `rings/ring.pyx`
   - `rings/ring_extension.pyx`
   - `rings/ring_extension_conversion.pyx`

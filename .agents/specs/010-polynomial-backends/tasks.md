@@ -86,7 +86,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
 - [ ] T005 [US1] Complete Ore modules and pseudomorphisms: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `modules/free_module_pseudohomspace.py`
   - `modules/free_module_pseudomorphism.py`
-  - `modules/ore_module.py`
+  - `modules/ore_module.py` — 573ead7 changed `sage-stubs/modules/ore_module.pyi`. Re-derive widened signatures from the pinned source.
   - `modules/ore_module_element.py`
   - `modules/ore_module_homspace.py`
   - `modules/ore_module_morphism.py`

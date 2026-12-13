@@ -43,7 +43,7 @@ Paths: .github/workflows/sage-reconciliation.yml
 ### Unit 5: T000f
 Paths: .agents/specs/**/tasks.md
 
-- [ ] T000f The planner adds to each owning feature's tasks.md the note that 573ead7 changed the module's stub and that its widened signatures are re-derived from source, for each path of `design/573ead7-outside-001.txt`. Acceptance: each of the 52 paths is named in its owning feature's task.
+- [x] T000f The planner adds to each owning feature's tasks.md the note that 573ead7 changed the module's stub and that its widened signatures are re-derived from source, for each path of `design/573ead7-outside-001.txt`. Acceptance: each of the 52 paths is named in its owning feature's task.
 
 ## Tooling
 

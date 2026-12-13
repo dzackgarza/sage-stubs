@@ -15,7 +15,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `symbolic/complexity_measures.py`
   - `symbolic/constants.py`
   - `sage-stubs/symbolic/constants_c_impl.pyi` — no matching .py/.pyx at pin; investigate runtime-generated/exported surface before correcting
-  - `symbolic/expression.pyx`
+  - `symbolic/expression.pyx` — 573ead7 changed `sage-stubs/symbolic/expression.pyi`. Re-derive widened signatures from the pinned source.
   - `symbolic/expression_conversion_algebraic.py`
   - `symbolic/expression_conversion_sympy.py`
   - `symbolic/expression_conversions.py`

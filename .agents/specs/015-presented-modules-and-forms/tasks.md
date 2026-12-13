@@ -84,16 +84,16 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `tensor/modules/format_utilities.py`
   - `tensor/modules/free_module_alt_form.py`
   - `tensor/modules/free_module_automorphism.py`
-  - `tensor/modules/free_module_basis.py`
+  - `tensor/modules/free_module_basis.py` — 573ead7 changed `sage-stubs/tensor/modules/free_module_basis.pyi`. Re-derive widened signatures from the pinned source.
   - `tensor/modules/free_module_element.py`
   - `tensor/modules/free_module_homset.py`
   - `tensor/modules/free_module_linear_group.py`
   - `tensor/modules/free_module_morphism.py`
   - `tensor/modules/free_module_tensor.py`
   - `tensor/modules/reflexive_module.py`
-  - `tensor/modules/tensor_free_module.py`
+  - `tensor/modules/tensor_free_module.py` — 573ead7 changed `sage-stubs/tensor/modules/tensor_free_module.pyi`. Re-derive widened signatures from the pinned source.
   - `tensor/modules/tensor_free_submodule.py`
-  - `tensor/modules/tensor_free_submodule_basis.py`
+  - `tensor/modules/tensor_free_submodule_basis.py` — 573ead7 changed `sage-stubs/tensor/modules/tensor_free_submodule_basis.pyi`. Re-derive widened signatures from the pinned source.
   - `tensor/modules/tensor_with_indices.py`
 
 ## Phase 2: Feature acceptance

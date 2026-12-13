@@ -45,7 +45,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `geometry/polyhedron/library.py`
   - `geometry/polyhedron/misc.py`
   - `geometry/polyhedron/palp_database.py`
-  - `geometry/polyhedron/parent.py`
+  - `geometry/polyhedron/parent.py` — 573ead7 changed `sage-stubs/geometry/polyhedron/parent.pyi`. Re-derive widened signatures from the pinned source.
   - `geometry/polyhedron/plot.py`
   - `geometry/polyhedron/ppl_lattice_polygon.py`
   - `geometry/polyhedron/ppl_lattice_polytope.py`
@@ -76,7 +76,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `geometry/integral_points.py`
   - `geometry/integral_points_generic_dense.pyx`
   - `geometry/integral_points_integer_dense.pyx`
-  - `geometry/lattice_polytope.py`
+  - `geometry/lattice_polytope.py` — 573ead7 changed `sage-stubs/geometry/lattice_polytope.pyi`. Re-derive widened signatures from the pinned source.
   - `geometry/linear_expression.py`
   - `geometry/newton_polygon.py`
   - `geometry/palp_normal_form.pyx`
@@ -96,12 +96,12 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `geometry/hyperbolic_space/hyperbolic_geodesic.py`
   - `geometry/hyperbolic_space/hyperbolic_interface.py`
   - `geometry/hyperbolic_space/hyperbolic_isometry.py`
-  - `geometry/hyperbolic_space/hyperbolic_model.py`
-  - `geometry/hyperbolic_space/hyperbolic_point.py`
+  - `geometry/hyperbolic_space/hyperbolic_model.py` — 573ead7 changed `sage-stubs/geometry/hyperbolic_space/hyperbolic_model.pyi`. Re-derive widened signatures from the pinned source.
+  - `geometry/hyperbolic_space/hyperbolic_point.py` — 573ead7 changed `sage-stubs/geometry/hyperbolic_space/hyperbolic_point.pyi`. Re-derive widened signatures from the pinned source.
 
 - [ ] T008 [US1] Complete Cones, fans, lattices and other geometry (3/5: geometry/hyperplane_arrangement/affine_subspace … geometry/hyperplane_arrangement/plot): source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `geometry/hyperplane_arrangement/affine_subspace.py`
-  - `geometry/hyperplane_arrangement/arrangement.py`
+  - `geometry/hyperplane_arrangement/arrangement.py` — 573ead7 changed `sage-stubs/geometry/hyperplane_arrangement/arrangement.pyi`. Re-derive widened signatures from the pinned source.
   - `geometry/hyperplane_arrangement/check_freeness.py`
   - `geometry/hyperplane_arrangement/hyperplane.py`
   - `geometry/hyperplane_arrangement/library.py`
@@ -114,7 +114,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
 
 - [ ] T010 [US1] Complete Cones, fans, lattices and other geometry (5/5: geometry/triangulation/base … geometry/triangulation/point_configuration): source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `geometry/triangulation/base.pyx`
-  - `geometry/triangulation/element.py`
+  - `geometry/triangulation/element.py` — 573ead7 changed `sage-stubs/geometry/triangulation/element.pyi`. Re-derive widened signatures from the pinned source.
   - `geometry/triangulation/point_configuration.py`
 
 ## Phase 2: Feature acceptance

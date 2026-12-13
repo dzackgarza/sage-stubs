@@ -53,7 +53,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
 
 - [ ] T005 [US1] Complete Species and combinatorial algebra constructions (1/2: combinat/descent_algebra … combinat/symmetric_group_representations): source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `combinat/descent_algebra.py`
-  - `combinat/diagram_algebras.py`
+  - `combinat/diagram_algebras.py` — 573ead7 changed `sage-stubs/combinat/diagram_algebras.pyi`. Re-derive widened signatures from the pinned source.
   - `combinat/fqsym.py`
   - `combinat/free_dendriform_algebra.py`
   - `combinat/free_prelie_algebra.py`

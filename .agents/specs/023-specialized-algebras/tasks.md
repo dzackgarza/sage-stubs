@@ -25,8 +25,8 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `algebras/askey_wilson.py`
   - `algebras/catalog.py`
   - `algebras/cellular_basis.py`
-  - `algebras/cluster_algebra.py`
-  - `algebras/down_up_algebra.py`
+  - `algebras/cluster_algebra.py` — 573ead7 changed `sage-stubs/algebras/cluster_algebra.pyi`. Re-derive widened signatures from the pinned source.
+  - `algebras/down_up_algebra.py` — 573ead7 changed `sage-stubs/algebras/down_up_algebra.pyi`. Re-derive widened signatures from the pinned source.
   - `algebras/hall_algebra.py`
   - `algebras/jordan_algebra.py`
   - `algebras/nil_coxeter_algebra.py`
@@ -37,7 +37,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `algebras/q_system.py`
   - `algebras/rational_cherednik_algebra.py`
   - `algebras/schur_algebra.py`
-  - `algebras/shuffle_algebra.py`
+  - `algebras/shuffle_algebra.py` — 573ead7 changed `sage-stubs/algebras/shuffle_algebra.pyi`. Re-derive widened signatures from the pinned source.
   - `algebras/splitting_algebra.py`
   - `algebras/weyl_algebra.py`
   - `algebras/yokonuma_hecke_algebra.py`

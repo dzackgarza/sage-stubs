@@ -24,7 +24,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `modular/arithgroup/farey_symbol.pyx`
   - `modular/congroup.py`
   - `modular/congroup_element.py`
-  - `modular/cusps.py`
+  - `modular/cusps.py` — 573ead7 changed `sage-stubs/modular/cusps.pyi`. Re-derive widened signatures from the pinned source.
   - `modular/cusps_nf.py`
   - `modular/dirichlet.py`
   - `modular/hecke/algebra.py`
@@ -33,7 +33,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `modular/hecke/element.py`
   - `modular/hecke/hecke_operator.py`
   - `modular/hecke/homspace.py`
-  - `modular/hecke/module.py`
+  - `modular/hecke/module.py` — 573ead7 changed `sage-stubs/modular/hecke/module.pyi`. Re-derive widened signatures from the pinned source.
   - `modular/hecke/morphism.py`
   - `modular/hecke/submodule.py`
 

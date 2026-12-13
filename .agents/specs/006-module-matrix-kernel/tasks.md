@@ -31,7 +31,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `modules/matrix_morphism.py`
   - `modules/module.pyx`
   - `modules/module_functors.py`
-  - `modules/quotient_module.py`
+  - `modules/quotient_module.py` — 573ead7 changed `sage-stubs/modules/quotient_module.pyi`. Re-derive widened signatures from the pinned source.
   - `modules/submodule.py`
   - `modules/submodule_helper.py`
   - `modules/vector_space_homspace.py`
@@ -56,8 +56,8 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
 - [ ] T003 [US1] Complete Indexed and based module owners: source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
   - `combinat/family.py`
   - `combinat/free_module.py`
-  - `modules/with_basis/cell_module.py`
-  - `modules/with_basis/indexed_element.pyx`
+  - `modules/with_basis/cell_module.py` — 573ead7 changed `sage-stubs/modules/with_basis/cell_module.pyi`. Re-derive widened signatures from the pinned source.
+  - `modules/with_basis/indexed_element.pyx` — 573ead7 changed `sage-stubs/modules/with_basis/indexed_element.pyi`. Re-derive widened signatures from the pinned source.
   - `modules/with_basis/invariant.py`
   - `modules/with_basis/morphism.py`
   - `modules/with_basis/representation.py`

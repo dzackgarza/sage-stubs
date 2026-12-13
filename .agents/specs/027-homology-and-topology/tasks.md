@@ -25,7 +25,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `homology/hochschild_complex.py`
   - `homology/homology_group.py`
   - `homology/homology_morphism.py`
-  - `homology/homology_vector_space_with_basis.py`
+  - `homology/homology_vector_space_with_basis.py` — 573ead7 changed `sage-stubs/homology/homology_vector_space_with_basis.pyi`. Re-derive widened signatures from the pinned source.
   - `homology/koszul_complex.py`
   - `homology/matrix_utils.py`
 

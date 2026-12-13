@@ -22,7 +22,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `categories/weyl_groups.py`
 
 - [ ] T002 [US1] Complete Root-system subtree (2/5: combinat/root_system/ambient_space … combinat/root_system/root_space): source-grounded direct API, mathematical signatures, existing consumer regressions and strict validation.
-  - `combinat/root_system/ambient_space.py`
+  - `combinat/root_system/ambient_space.py` — 573ead7 changed `sage-stubs/combinat/root_system/ambient_space.pyi`. Re-derive widened signatures from the pinned source.
   - `combinat/root_system/associahedron.py`
   - `combinat/root_system/braid_move_calculator.py`
   - `combinat/root_system/braid_orbit.pyx`

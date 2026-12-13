@@ -54,8 +54,8 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `algebras/lie_algebras/examples.py`
   - `algebras/lie_algebras/free_lie_algebra.py`
   - `algebras/lie_algebras/heisenberg.py`
-  - `algebras/lie_algebras/lie_algebra.py`
-  - `algebras/lie_algebras/lie_algebra_element.pyx`
+  - `algebras/lie_algebras/lie_algebra.py` — 573ead7 changed `sage-stubs/algebras/lie_algebras/lie_algebra.pyi`. Re-derive widened signatures from the pinned source.
+  - `algebras/lie_algebras/lie_algebra_element.pyx` — 573ead7 changed `sage-stubs/algebras/lie_algebras/lie_algebra_element.pyi`. Re-derive widened signatures from the pinned source.
   - `algebras/lie_algebras/morphism.py`
   - `algebras/lie_algebras/nilpotent_lie_algebra.py`
   - `algebras/lie_algebras/onsager.py`
@@ -64,7 +64,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `algebras/lie_algebras/rank_two_heisenberg_virasoro.py`
   - `algebras/lie_algebras/representation.py`
   - `algebras/lie_algebras/structure_coefficients.py`
-  - `algebras/lie_algebras/subalgebra.py`
+  - `algebras/lie_algebras/subalgebra.py` — 573ead7 changed `sage-stubs/algebras/lie_algebras/subalgebra.pyi`. Re-derive widened signatures from the pinned source.
   - `algebras/lie_algebras/symplectic_derivation.py`
   - `algebras/lie_algebras/verma_module.py`
   - `algebras/lie_algebras/virasoro.py`

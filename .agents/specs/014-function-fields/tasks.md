@@ -32,7 +32,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `rings/function_field/function_field_rational.py`
   - `rings/function_field/hermite_form_polynomial.pyx`
   - `rings/function_field/ideal.py`
-  - `rings/function_field/ideal_polymod.py`
+  - `rings/function_field/ideal_polymod.py` — 573ead7 changed `sage-stubs/rings/function_field/ideal_polymod.pyi`. Re-derive widened signatures from the pinned source.
   - `rings/function_field/ideal_rational.py`
   - `rings/function_field/jacobian_base.py`
   - `rings/function_field/jacobian_hess.py`

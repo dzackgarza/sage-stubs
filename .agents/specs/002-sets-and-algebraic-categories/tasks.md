@@ -33,14 +33,14 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `sets/condition_set.py`
   - `sets/disjoint_set.pyx`
   - `sets/disjoint_union_enumerated_sets.py`
-  - `sets/family.pyx`
+  - `sets/family.pyx` — 573ead7 changed `sage-stubs/sets/family.pyi`. Re-derive widened signatures from the pinned source.
   - `sets/finite_enumerated_set.py`
   - `sage-stubs/sets/finite_set.pyi` — no matching .py/.pyx at pin; investigate runtime-generated/exported surface before correcting
   - `sets/finite_set_map_cy.pyx`
   - `sets/finite_set_maps.py`
   - `sets/image_set.py`
   - `sets/pythonclass.pyx`
-  - `sets/recursively_enumerated_set.pyx`
+  - `sets/recursively_enumerated_set.pyx` — 573ead7 changed `sage-stubs/sets/recursively_enumerated_set.pyi`. Re-derive widened signatures from the pinned source.
   - `sets/set.py`
   - `sets/set_from_iterator.py`
   - `sets/totally_ordered_finite_set.py`
@@ -80,7 +80,7 @@ Source entries are literal paths relative to `sage-src/src/sage/`; replace the e
   - `monoids/free_abelian_monoid.py`
   - `monoids/free_abelian_monoid_element.pyx`
   - `monoids/free_monoid.py`
-  - `monoids/free_monoid_element.py`
+  - `monoids/free_monoid_element.py` — 573ead7 changed `sage-stubs/monoids/free_monoid_element.pyi`. Re-derive widened signatures from the pinned source.
   - `monoids/indexed_free_monoid.py`
   - `monoids/monoid.py`
   - `monoids/string_monoid.py`
