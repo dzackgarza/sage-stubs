@@ -9,6 +9,10 @@ The authoritative work queue is `just queue`, derived from [Spec Kit feature tas
 - Current coverage filter yields 2754 source module keys, 121 existing exemptions and **2633 in-scope modules**, of which 2618 have a stub and 15 lack one. File presence is not semantic completion. Every in-scope module and existing non-initializer Sage stub belongs to exactly one feature.
 - Existing exclusions and stub-only/export paths are reviewed, not silently deleted. Package initializers and exempt modules without stubs are audited in the final feature.
 
+## Prerequisite for new stub work
+
+Complete the [repair tasks and T900](specs/001-categorical-kernel/tasks.md#repair-existing-interfaces-before-extending-coverage) first. Fix existing declarations until both stub trees and their static consumer contracts pass type and lint checks. Preserve that result at every task boundary. A smaller, correctly typed interface takes priority over adding more declarations.
+
 ## Dependency ordering
 
 The front of the graph is deliberately small and deep: category/owner/map/coercion kernel → sets and algebraic categories → scalar/ring kernel → generic polynomial and matrix/module interfaces → concrete arithmetic, matrix and module families. Foreign library boundaries are established before consumers. Category providers are assigned to the corresponding mathematical family, not bulk-completed as an isolated directory. Higher mathematics depends on those interfaces. A broad late feature never gets to redefine an upstream owner.

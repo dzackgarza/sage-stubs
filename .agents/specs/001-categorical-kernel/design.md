@@ -65,32 +65,17 @@ At 9c13b13 the totals are at or below the baseline but the per-file rule fails i
 
 001 restores none of the 52 non-001 stub files that 573ead7 changed (design/573ead7-outside-001.txt): at 8e19151, 30 of them carry 287 strict mypy errors (measured 2026-12-10 with the push hook's command), so a restore would put back errors only to repair them. Each owning feature's module task rewrites such a file from its source and re-derives any signature that 573ead7 widened; the planner marks those tasks. A 001 repair task that touches one of these files re-derives 573ead7's widenings in the signatures it touches.
 
-By owner decision (2026-12-10) the push hook (justfile `_outgoing-contracts`) changes from "each touched stub has zero strict mypy errors" to "no new errors": a touched stub has no more strict mypy errors than at 8e19151. 001 can then touch a later feature's file to repair the conflict it caused without completing that module.
+## Static acceptance
 
-## Effects outside 001 (decided by the planner before implementation)
-
-No ledger, no rebased baseline, no waiver. One rule, "no new error", evaluated per analyzer with that analyzer's finest available tool: basedpyright against its native baseline written at 8e19151 (an error matches by file, rule and column); mypy, which has no baseline, by per-file count against 8e19151. The spec's SC-002 states this rule at the spec stage.
-
-- The ownership exception is defined by a rule and made literal by the planner: after a group's kernel module tasks land, the planner runs the per-file comparison once and writes the literal file list into that group's repair tasks, one task per owning feature, whichever feature owns the file. A repair task's files pass the commit and push hooks; the group acceptance task runs the full-tree comparison. These repair tasks are an exception to constitution III's exclusive file ownership. The pre-change plan's rule that both owners are reconciled before completion supports it; the spec states it as that plan rule's application, not as a new authority. The measurement above (`design/fallout.tsv`, 121 files) covers decisions 3 and 6 only; the stubtest-driven metaclass and `@disjoint_base` fixes are not measured. It is not the list.
-- In such a file the implementer resolves the conflict from that module's own source, adding the subclass overload before the inherited ones (decision 8). Widening to `Element`, `object` or a broader union is not a resolution. The push hook checks that each touched file has no more errors than at 8e19151, so the repair resolves only the conflict 001 caused; the rest of the file stays with its owning feature.
-- The implementer classifies nothing and extends nothing: the rule names the files, the repair rule fixes the method, and the acceptance is mechanical.
-
-## Module acceptance (static)
-
-Constitution IV, as amended on 2026-12-10 (1.1.0, commit 1c337a6) by owner decision, takes reconciliation with the running Sage out of the task loop. A module task is accepted by reading the pinned source, `just check-file` on the stub (syntax and undefined names), the commit and push hooks (each touched stub passes ruff and `check_stubs.py`, and has no more strict mypy errors than at 8e19151), every static contract file that passed at 8e19151 (`design/contracts-passing-8e19151.txt`, run by the commit hook), and the group's contract file once it exists, in mypy and basedpyright. The planner's `design/stubtest-dispositions.tsv` (measured at 11.0.beta5) is input that tells the implementer where source and stub are already known to disagree; it is not an acceptance gate. Group acceptance adds the full-tree comparison and the group's own contract file.
+[FR-008](spec.md) and [the repair tasks](tasks.md#repair-existing-interfaces-before-extending-coverage) govern static acceptance. The measurements above explain earlier conflicts. They give no allowance for errors in completed work. Resolve each conflict from the module's source. An overload must preserve the inherited cases and the more precise subclass result.
 
 ## Reconciliation with the running Sage (independent of the task loop)
 
 A separate automated job runs stubtest and the runtime checks against the published research image `ghcr.io/dzackgarza/sage:develop` with the planner's allowlist, in CI on each push and on each new image. It never blocks a task commit. Its findings are triaged by the planner into repair tasks of the owning feature; an allowlist entry needs a stated reason. The job and its CI wiring are a planner scaffolding task before implementation. The existing `typing-tests/*_runtime.sage` witnesses run in that job, not in the task loop.
 
-## Delivery route (Spec Kit native Git units)
+## Delivery route
 
-sage-stubs is enrolled in the workflow's native Git checkpoints (`git config speckit.nativeGit true`; ~/ai/spec-kit/workflows/README.md, native Git section). Each checkbox task of 001's tasks.md is one unit (element.pyx and parent.pyx form one unit). For each unit Freebuff edits, runs the public focused recipes (`just check-file`, `just test-file CONTRACT`), stages only the unit's paths and writes `commit-message.txt` whose first line starts with the task ID. It never commits or pushes. The owner-sdd execute loop commits and pushes the unit; the commit hook runs that unit's acceptance through a private recipe chosen by the task ID's kind in tasks.md:
-
-- module and repair task: the commit and push hooks (each touched stub passes ruff and `check_stubs.py`, and has no more strict mypy errors than at 8e19151), and every static contract file that passed at 8e19151 plus the group's contract file once it exists, in both analyzers;
-- group acceptance task: additionally the full-tree comparison of the "no new error" rule (mypy per-file counts against 8e19151 over every file; basedpyright with `--baselinefile` at 8e19151) and the group's static contracts. The commit hook runs it when the staged tasks.md change checks a group acceptance task.
-
-The hooks refuse a commit or push that the run did not record, so a manual commit such as 573ead7 cannot land. A unit whose acceptance fails stays open: Freebuff corrects it and the step reruns. The planner scaffolds before implementation: the enrollment, the push hook's "no new errors" rule, the independent reconciliation job in CI, `just test-file` running basedpyright as well as mypy on a contract file (today it runs mypy only, justfile:18-38), the allowlist, the basedpyright baseline outside the default path, and the private per-kind acceptance recipe.
+Spec Kit binds the first open unit in [tasks.md](tasks.md). The implementer reads pinned sources, edits stubs and submits through Spec Kit. The workflow runs the private checks and returns diagnostics. The planner owns acceptance and adds repairs for any residual findings before T900. The workflow owns commits and pushes.
 
 ## After (001's result)
 
