@@ -49,16 +49,28 @@ test-prepare:
     uv pip install --python .venv/bin/python 'mypy==2.0.0' ruff basedpyright semgrep build
 
 [private]
+[positional-arguments]
+_format-commit +paths:
+    @ruff check --quiet --config pyproject.toml --select I001 --fix -- "$@"
+    @ruff format --quiet --config pyproject.toml -- "$@"
+
+[private]
 test-commit:
-    ai-review-ci local-check --scope staged
-    python3 scripts/check_guardrails.py
-    @just _staged-stubs
-    @just _static
+    #!/usr/bin/env bash
+    set -uo pipefail
+    status=0
+    ai-review-ci local-check --scope staged || status=1
+    python3 scripts/check_guardrails.py || status=1
+    just _staged-stubs || status=1
+    just _static || status=1
+    exit "$status"
 
 [private]
 _static:
     #!/usr/bin/env python3
     import collections
+    from concurrent.futures import ThreadPoolExecutor
+    from importlib.metadata import distributions
     import json
     import os
     from pathlib import Path
@@ -66,6 +78,7 @@ _static:
     import subprocess
     import sys
     import tempfile
+    from time import monotonic
 
     def git(*args):
         return subprocess.check_output(["git", *args], text=True).strip()
@@ -74,23 +87,35 @@ _static:
     inputs = [*targets, "pyproject.toml", "pyrightconfig.json"]
     tree = git("write-tree")
     cache = Path(git("rev-parse", "--git-path", "static-diagnostics.json"))
-
-    def key(revision):
-        return git("ls-tree", revision, "--", *inputs) + versions + git("rev-parse", ":justfile")
+    saved = json.loads(cache.read_text()).get("reports", {}) if cache.exists() else {}
+    reports = {}
+    versions = [subprocess.check_output([tool, "--version"], text=True) for tool in ("ruff", "mypy", "basedpyright")]
+    packages = sorted((d.name, d.version) for d in distributions())
+    environment = [sys.version, sys.executable, sys.path[1:], packages, versions, git("hash-object", "justfile")]
 
     def diagnostics(revision):
+        key = json.dumps([git("ls-tree", revision, "--", *inputs, "uv.lock"), environment])
+        if key not in reports:
+            if key in saved:
+                print("Reusing full-tree diagnostics for identical inputs")
+                reports[key] = saved[key]
+            else:
+                reports[key] = analyze(revision)
+        return reports[key]
+
+    def analyze(revision):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             subprocess.run(["tar", "-xf", "-", "-C", directory], check=True,
                            input=subprocess.check_output(["git", "archive", revision, *inputs]))
-            for package in ("sage", "cypari2"):
-                (root / package).symlink_to(root / f"{package}-stubs")
             config = json.loads((root / "pyrightconfig.json").read_text())
             config.update(stubPath=directory, extraPaths=[directory])
             (root / "pyrightconfig.json").write_text(json.dumps(config))
             def run(*command):
+                start = monotonic()
                 result = subprocess.run(command, cwd=root, env={**os.environ, "MYPYPATH": directory},
                                         stdout=subprocess.PIPE, text=True)
+                print(f"{command[0]}: {monotonic()-start:.1f}s", flush=True)
                 if result.returncode not in (0, 1) or (result.returncode and not result.stdout.strip()):
                     sys.exit(result.stdout or f"{command[0]} failed")
                 return result.stdout.replace(directory + "/", "")
@@ -101,35 +126,33 @@ _static:
                 for finding in json.loads(run("ruff", *command, "--output-format", "json", *targets[:2])):
                     loc = finding["location"]
                     errors.append(f"{finding['filename']}:{loc['row']}:{loc['column']}: {finding['code']} {finding['message']}")
-            mypy = run("mypy", "--strict", "--no-incremental", "--no-pretty", *modules)
+            for package in ("sage", "cypari2"):
+                (root / package).symlink_to(root / f"{package}-stubs")
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pyright = pool.submit(run, "basedpyright", "--outputjson", *modules)
+                mypy = run("mypy", "--strict", "--no-incremental", "--cache-dir", os.devnull, "--no-pretty", *modules)
             if "Success:" not in mypy and "Found " not in mypy:
                 sys.exit(mypy)
             errors += [line for line in mypy.splitlines() if ": error:" in line]
-            report = json.loads(run("basedpyright", "--outputjson", *modules))
+            report = json.loads(pyright.result())
             for error in report["generalDiagnostics"]:
                 if error["severity"] == "error":
                     loc = error["range"]["start"]
                     errors.append(f"{error['file']}:{loc['line']+1}:{loc['character']+1}: {error['message']}")
             return [re.sub(r"^(sage|cypari2)/", r"\1-stubs/", line) for line in errors]
 
-    versions = "".join(subprocess.check_output([tool, "--version"], text=True) for tool in ("ruff", "mypy", "basedpyright"))
     plan = git("show", ":.agents/specs/001-categorical-kernel/tasks.md")
     repairing = "- [ ] T900 " in plan
     current = diagnostics(tree)
+    previous = diagnostics("HEAD") if repairing else []
+    if reports != saved:
+        with tempfile.NamedTemporaryFile(mode="w", dir=cache.parent, delete=False) as out:
+            json.dump({"reports": reports}, out)
+        os.replace(out.name, cache)
     touched = set(git("diff", "--cached", "--name-only", "--", *targets).splitlines())
     def identity(line):
         return re.sub(r":\d+:\d+:", ":", line, count=1)
 
-    previous = []
-    if repairing:
-        saved = json.loads(cache.read_text()) if cache.exists() else {}
-        if key("HEAD") == key(tree):
-            previous = current
-        elif saved.get("key") == key("HEAD"):
-            previous = saved["errors"]
-        else:
-            previous = diagnostics("HEAD")
-    print(f"Full tree: {len(current)} diagnostics, {len(previous)} before this task")
     remaining = collections.Counter(map(identity, previous))
     failed = False
     for line in current:
@@ -140,11 +163,12 @@ _static:
         remaining[issue] -= 1
     if failed:
         sys.exit(1)
-    if repairing:
-        cache.write_text(json.dumps({"key": key(tree), "errors": current}))
-    else:
-        subprocess.run(["just", "test-ci", "check-stubs"], check=True)
-        subprocess.run(["just", "test-ci", "guardrails"], check=True)
+    if not repairing:
+        with tempfile.TemporaryDirectory() as directory:
+            subprocess.run(["git", "checkout-index", "--all", f"--prefix={directory}/"], check=True)
+            env = {**os.environ, "GIT_DIR": git("rev-parse", "--absolute-git-dir"), "GIT_WORK_TREE": directory}
+            for gate in ("check-stubs", "guardrails"):
+                subprocess.run(["just", "test-ci", gate], cwd=directory, env=env, check=True)
 
 [private]
 _staged-stubs:
@@ -154,13 +178,20 @@ _staged-stubs:
     trap 'rm -rf -- "$tmp"' EXIT
     git checkout-index --prefix="$tmp/" -- scripts/check_quality_config.py pyproject.toml pyrightconfig.json justfile .githooks/pre-commit .githooks/pre-push .github/workflows/stub-quality.yml .github/workflows/populate-stubs.yml .github/workflows/typing-contracts.yml .semgrep/stub-quality.yml
     python3 "$tmp/scripts/check_quality_config.py"
-    git diff --cached --name-only --diff-filter=ACMR -z -- '*.pyi' > "$tmp/paths"
+    git diff --cached --name-only --diff-filter=ACMR -z -- '*.py' '*.pyi' > "$tmp/paths"
     if [[ -s "$tmp/paths" ]]; then
         git checkout-index --prefix="$tmp/" -z --stdin < "$tmp/paths"
         mapfile -d '' -t paths < "$tmp/paths"
         for i in "${!paths[@]}"; do paths[$i]="$tmp/${paths[$i]}"; done
-        python3 scripts/check_stubs.py "${paths[@]}"
-        ruff check --output-format concise -- "${paths[@]}"
+        stubs=()
+        for file in "${paths[@]}"; do
+            if [[ "$file" == *.pyi ]]; then stubs+=("$file"); fi
+        done
+        if (( ${#stubs[@]} )); then
+            python3 scripts/check_stubs.py "${stubs[@]}"
+            ruff check --output-format concise -- "${stubs[@]}"
+        fi
+        ruff check --select I001 --output-format concise -- "${paths[@]}"
         ruff format --check --output-format concise -- "${paths[@]}"
     fi
 
@@ -209,7 +240,7 @@ _outgoing-contracts:
             config.write_text((root / "pyproject.toml").read_text().replace("[tool.mypy]\n", "[tool.mypy]\nfollow_imports_for_stubs = true\n"))
             typed = [str(imports / p.replace("-stubs/", "/", 1)) if p in stubs else p for p in present]
             result = subprocess.run(
-                ["mypy", "--config-file", str(config), "--strict", "--no-incremental", "--follow-imports=silent", "--show-column-numbers", *typed],
+                ["mypy", "--config-file", str(config), "--strict", "--no-incremental", "--cache-dir", os.devnull, "--follow-imports=silent", "--show-column-numbers", *typed],
                 cwd=root, env={**os.environ, "MYPYPATH": str(imports)}, text=True, stdout=subprocess.PIPE, timeout=120,
             )
             counts = collections.Counter()

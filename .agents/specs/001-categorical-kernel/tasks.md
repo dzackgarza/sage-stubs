@@ -68,7 +68,7 @@ Paths: sage-stubs/structure/element_wrapper.pyi
 ### Unit 7b: T100a
 Paths: justfile
 
-- [ ] T100a Planner. Shorten full-tree feedback in `test-commit` under FR-008. Compare the uncached check of T100's staged interfaces and consumers with the previous recipe on those inputs. Require the same ordered diagnostics and faster feedback under SC-004. Verify concurrent analysis, disabled temporary mypy cache writes, and invalidation on configuration, environment or input changes. Use the staged files even with conflicting unstaged edits.
+- [x] T100a Planner. Shorten full-tree feedback in `test-commit` under FR-008. Compare the uncached check of T100's staged interfaces and consumers with the previous recipe on those inputs. Require the same ordered diagnostics and faster feedback under SC-004. Verify concurrent analysis, disabled temporary mypy cache writes, and invalidation on configuration, environment or input changes. Use the staged files even with conflicting unstaged edits.
 
 ### Unit 7c: T100b
 Paths: .agents/specs/001-categorical-kernel/tasks.md
