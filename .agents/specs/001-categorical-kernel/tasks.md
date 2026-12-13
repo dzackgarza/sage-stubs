@@ -35,7 +35,7 @@ Paths: justfile, scripts/check_guardrails.py
 ### Unit 3: T000e
 Paths: justfile
 
-- [ ] T000e The push hook `_outgoing-contracts` rejects a touched stub only when the hook's strict mypy command reports more errors for it than the same command reports for that file in the tree at 8e19151 (a file absent there: zero) (owner decision 2026-12-10). Acceptance: a commit touching a stub at its baseline count pushes; one that adds an error is rejected.
+- [x] T000e The push hook `_outgoing-contracts` rejects a touched stub only when the hook's strict mypy command reports more errors for it than the same command reports for that file in the tree at 8e19151 (a file absent there: zero) (owner decision 2026-12-10). Acceptance: a commit touching a stub at its baseline count pushes; one that adds an error is rejected.
 ### Unit 4: T000d
 Paths: .github/workflows/sage-reconciliation.yml
 

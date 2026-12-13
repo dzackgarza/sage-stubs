@@ -171,42 +171,59 @@ _outgoing-contracts:
     sys.path.insert(0, str(Path.home() / "ai-review-ci/src"))
     from ai_review_ci.local_check import push_changes
 
+    def check_tree(commit, paths, *, outgoing):
+        with tempfile.TemporaryDirectory(prefix="sage-stubs-push-") as directory:
+            with subprocess.Popen(["git", "archive", commit], stdout=subprocess.PIPE) as archive:
+                subprocess.run(["tar", "-xf", "-", "-C", directory], stdin=archive.stdout, check=True)
+                if archive.wait():
+                    sys.exit(f"Could not materialize {commit}")
+            root = Path(directory)
+            present = sorted(p for p in paths if outgoing or (root / p).is_file())
+            if not present:
+                return collections.Counter()
+            stubs = [p for p in present if p.endswith(".pyi")]
+            if outgoing and stubs:
+                for command in (["ruff", "check", "--"], ["ruff", "format", "--check", "--"], ["python3", "scripts/check_stubs.py"]):
+                    subprocess.run([*command, *stubs], cwd=root, check=True, timeout=120)
+            imports = root / ".typing-imports"
+            imports.mkdir()
+            for package in ("sage", "cypari2"):
+                (imports / package).symlink_to(root / f"{package}-stubs", target_is_directory=True)
+            config = imports / "pyproject.toml"
+            config.write_text((root / "pyproject.toml").read_text().replace("[tool.mypy]\n", "[tool.mypy]\nfollow_imports_for_stubs = true\n"))
+            typed = [str(imports / p.replace("-stubs/", "/", 1)) if p in stubs else p for p in present]
+            result = subprocess.run(
+                ["mypy", "--config-file", str(config), "--strict", "--no-incremental", "--follow-imports=silent", "--show-column-numbers", *typed],
+                cwd=root, env={**os.environ, "MYPYPATH": str(imports)}, text=True, stdout=subprocess.PIPE, timeout=120,
+            )
+            counts = collections.Counter()
+            for line in result.stdout.splitlines():
+                if ": error:" not in line:
+                    continue
+                path = line.split(":", 1)[0].removeprefix(directory + "/").removeprefix(".typing-imports/")
+                if path.startswith(("sage/", "cypari2/")):
+                    path = path.replace("/", "-stubs/", 1)
+                counts[path] += 1
+            if outgoing or result.returncode not in (0, 1) or (result.returncode and not counts):
+                print(result.stdout, end="", flush=True)
+            if result.returncode != int(bool(counts)):
+                sys.exit(f"mypy failed to check {commit}")
+            return counts
+
     changes = collections.defaultdict(set)
     for path, commit in push_changes():
         if path.endswith(".pyi") or (path.endswith(".py") and path.startswith(("typing_tests/", "typing-tests/"))):
             changes[commit].add(path)
     for commit, paths in changes.items():
-        with tempfile.TemporaryDirectory(prefix="sage-stubs-push-") as directory:
-            with subprocess.Popen(["git", "archive", commit], stdout=subprocess.PIPE) as archive:
-                subprocess.run(["tar", "-xf", "-", "-C", directory], stdin=archive.stdout, check=True)
-                if archive.wait():
-                    sys.exit("Could not materialize outgoing Git tree")
-            stubs = sorted(p for p in paths if p.endswith(".pyi"))
-            contracts = sorted(paths - set(stubs))
-            commands = []
-            if stubs:
-                commands += [
-                    ["ruff", "check", "--", *stubs],
-                    ["ruff", "format", "--check", "--", *stubs],
-                    ["python3", "scripts/check_stubs.py", *stubs],
-                ]
-            imports = Path(directory) / ".typing-imports"
-            imports.mkdir()
-            (imports / "sage").symlink_to(Path(directory) / "sage-stubs", target_is_directory=True)
-            (imports / "cypari2").symlink_to(Path(directory) / "cypari2-stubs", target_is_directory=True)
-            typed_paths = [
-                str(imports / p.replace("sage-stubs/", "sage/", 1).replace("cypari2-stubs/", "cypari2/", 1))
-                if p.startswith(("sage-stubs/", "cypari2-stubs/")) else p
-                for p in sorted(paths)
-            ]
-            config = imports / "pyproject.toml"
-            config.write_text((Path(directory) / "pyproject.toml").read_text().replace("[tool.mypy]\n", "[tool.mypy]\nfollow_imports_for_stubs = true\n"))
-            commands += [["mypy", "--config-file", str(config), "--strict", "--no-incremental", "--follow-imports=silent", *typed_paths]]
-            env = os.environ.copy()
-            env["MYPYPATH"] = str(imports)
-            print(f"Outgoing {commit[:12]}: {len(stubs)} stubs, {len(contracts)} typing contracts", flush=True)
-            for command in commands:
-                subprocess.run(command, cwd=directory, env=env, check=True, timeout=120)
+        outgoing = check_tree(commit, paths, outgoing=True)
+        if not outgoing:
+            continue
+        stubs = [p for p in paths if p.endswith(".pyi")]
+        baseline = check_tree("8e19151", stubs, outgoing=False)
+        for path in sorted(outgoing - baseline):
+            print(f"{path}: {outgoing[path]} strict mypy errors, {baseline[path]} permitted", flush=True)
+        if outgoing - baseline:
+            sys.exit("Outgoing strict mypy errors exceed the per-file limit")
 
 [private]
 test-ci gate="all":
