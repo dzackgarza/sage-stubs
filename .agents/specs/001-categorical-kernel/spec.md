@@ -62,6 +62,12 @@ The group contract files named in [tasks.md](tasks.md) hold these as `assert_typ
 - **FR-009**: 001 restores none of the 52 non-001 stub files that checkpoint 573ead7 changed ([design/573ead7-outside-001.txt](design/573ead7-outside-001.txt)); at 8e19151, 30 of them carry 287 strict mypy errors. Each owning feature's module task rewrites such a file from its source and re-derives any signature 573ead7 widened; the planner marks those tasks.
 - **FR-010**: Reconciliation with the running Sage is outside the task loop (constitution IV 1.1.0): a CI job runs stubtest with [design/stubtest-allowlist-001.txt](design/stubtest-allowlist-001.txt) and the runtime witnesses against `ghcr.io/dzackgarza/sage:develop` on each push and each new image, never blocking a task. The planner triages its findings into repair tasks and writes new runtime witnesses with the job. [design/stubtest-dispositions.tsv](design/stubtest-dispositions.tsv) (measured at 11.0.beta5) is implementer input, not a gate; the planner rewrites both from the job's first report at the pin.
 
+### Task feedback under FR-008
+
+The implementer submits through Spec Kit and gets all blocking diagnostics before commit. A correction goes through the same checks. Each task pushes immediately, so deferring analysis to push would still delay the next task. Run mypy and basedpyright [concurrently](https://docs.python.org/3.12/library/concurrent.futures.html#threadpoolexecutor-example) on the same staged snapshot. Keep diagnostic order and [omit mypy cache writes](https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-cache-dir) in disposable directories.
+
+Reuse a complete report only when the checked trees, configurations, recipe and analyzer environment match. Always apply the current task's acceptance rules, including when T900 changes the required result to zero.
+
 ## Success Criteria
 
 - **SC-001**: Every module assigned to this feature has verified source parity or a justified existing/new exemption; all implementation tasks are checked with evidence in the landing changes.
