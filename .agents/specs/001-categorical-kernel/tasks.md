@@ -24,14 +24,35 @@ Every group acceptance task:
 
 ## Scaffolding (planner, before implementation)
 
+### Unit 1: T000b
+Paths: .agents/specs/001-categorical-kernel/design/contracts-passing-8e19151.txt, .agents/specs/001-categorical-kernel/design/mypy-baseline-8e19151.json, .agents/specs/001-categorical-kernel/design/basedpyright-baseline-8e19151.json
+
 - [ ] T000b Write `design/contracts-passing-8e19151.txt` (the static contract files, `.py` in `typing_tests/` and `typing-tests/`, that pass `just test-file`'s mypy and basedpyright at 8e19151) and `design/mypy-baseline-8e19151.json` (per-file strict mypy error counts of the tree at 8e19151, by `just test-ci mypy`'s command) and `design/basedpyright-baseline-8e19151.json` (basedpyright `--writebaseline` on that tree, by `just test-ci basedpyright`'s command). Acceptance: the mypy file's counts sum to 2046, and basedpyright with `--baselinefile design/basedpyright-baseline-8e19151.json` reports no error on the 8e19151 tree (the baseline file holds 8075 entries against the 8059 errors of `--outputjson`, measured 2026-12-10 with basedpyright 1.40.2).
+### Unit 2: T000c
+Paths: justfile
+
 - [ ] T000c `just test-file` checks a static contract file with basedpyright as well as mypy, and a private recipe `_group-acceptance` runs the comparison of group item 2 against the two baselines; `test-commit` runs every file of `design/contracts-passing-8e19151.txt` in one mypy and one basedpyright run on each commit, and runs `_group-acceptance` when the staged `.agents/specs/001-categorical-kernel/tasks.md` change checks a group acceptance task (T007, T019, T035, T056, T077, T078). Acceptance: `just test-file typing_tests/category_kernel/homset.py` reports both analyzers; `_group-acceptance` passes on the tree at 8e19151, and on the tree at this task (whose `.pyi` files equal 9c13b13's) it fails and lists, for mypy, exactly the files above their baseline count (design.md, "Starting state of the delivery": 58 at 9c13b13) and, for basedpyright, exactly the files with an error that `design/basedpyright-baseline-8e19151.json` does not match. The planner writes repair tasks for those files into the first group before T007.
+### Unit 3: T000e
+Paths: justfile
+
 - [ ] T000e The push hook `_outgoing-contracts` rejects a touched stub only when the hook's strict mypy command reports more errors for it than the same command reports for that file in the tree at 8e19151 (a file absent there: zero) (owner decision 2026-12-10). Acceptance: a commit touching a stub at its baseline count pushes; one that adds an error is rejected.
+### Unit 4: T000d
+Paths: .github/workflows/sage-reconciliation.yml
+
 - [ ] T000d A CI workflow `sage-reconciliation.yml` runs, in `ghcr.io/dzackgarza/sage:develop`, `mypy.stubtest` over the 001 modules with `design/stubtest-allowlist-001.txt` and every `typing-tests/*_runtime.sage` witness, on each push to main and on each published image. It never gates a task. Acceptance: triggered on push to main, daily by schedule (which also picks up a newly published image), and by `workflow_dispatch`; one run on main completes and uploads the artifact `reconciliation-report` (the stubtest output and each witness's log).
+### Unit 5: T000f
+Paths: .agents/specs/**/tasks.md
+
 - [ ] T000f The planner adds to each owning feature's tasks.md the note that 573ead7 changed the module's stub and that its widened signatures are re-derived from source, for each path of `design/573ead7-outside-001.txt`. Acceptance: each of the 52 paths is named in its owning feature's task.
+### Unit 6: T000g
+Paths: .agents/specs/001-categorical-kernel/design/stubtest-dispositions.tsv, .agents/specs/001-categorical-kernel/design/stubtest-allowlist-001.txt
+
 - [ ] T000g After the first `reconciliation-report` at the pin, the planner rewrites `design/stubtest-dispositions.tsv` and `design/stubtest-allowlist-001.txt` from it. Acceptance: every finding of the report has a disposition row.
 
 ## Tooling
+
+### Unit 7: T000
+Paths: scripts/stub_coverage.py
 
 - [ ] T000 [US1] `scripts/stub_coverage.py`: `load_exempt` reads only the exemption sections of `.agents/phases/phase-01-exempt.md`, not the bullets under "In-scope missing (not exempt)"; `just coverage` then counts `categories/poor_man_map` as an in-scope module with a stub (covered), not as exempt.
 
@@ -39,102 +60,327 @@ Every group acceptance task:
 
 Group contracts: `typing_tests/category_kernel/parent_element.py`.
 
+### Unit 8: T001
+Paths: sage-stubs/structure/category_object.pyi
+
 - [ ] T001 [US1] `structure/category_object.pyx`
+### Unit 9: T002, T003
+Paths: sage-stubs/structure/element.pyi, sage-stubs/structure/parent.pyi
+
 - [ ] T002 [US1] `structure/element.pyx`
 - [ ] T003 [US1] `structure/parent.pyx`
+### Unit 10: T004
+Paths: sage-stubs/structure/element_wrapper.pyi
+
 - [ ] T004 [US1] `structure/element_wrapper.pyx`
+### Unit 11: T005
+Paths: sage-stubs/structure/parent_gens.pyi
+
 - [ ] T005 [US1] `structure/parent_gens.pyx`
+### Unit 12: T006
+Paths: sage-stubs/structure/sage_object.pyi
+
 - [ ] T006 [US1] `structure/sage_object.pyx`
+### Unit 13: T007
+Paths: typing_tests/category_kernel/parent_element.py
+
 - [ ] T007 [US1] Group acceptance for Object and owner graph: add the cases of spec.md for `isinstance(x, Element)`, the element arithmetic rows, `ZZ(3).no_such_method`, `ZZ.no_such_method`, `x.parent().zero()`, `x + 0.5`, `P(x)`, the construction from an unsupported input type, `e.parent()` and `B.coerce_map_from(A)` to `typing_tests/category_kernel/parent_element.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
 
 ## Group: Category and dynamic method providers
 
 Group contracts: `typing_tests/category_kernel/categories.py`.
 
+### Unit 14: T008
+Paths: sage-stubs/categories/basic.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T008 [US1] `sage-stubs/categories/basic.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`categories/basic.py`)
+### Unit 15: T009
+Paths: sage-stubs/categories/category.pyi
+
 - [ ] T009 [US1] `categories/category.py`
+### Unit 16: T010
+Paths: sage-stubs/categories/category_cy_helper.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T010 [US1] `sage-stubs/categories/category_cy_helper.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`categories/category_cy_helper.pyx`)
+### Unit 17: T011
+Paths: sage-stubs/categories/category_singleton.pyi
+
 - [ ] T011 [US1] `categories/category_singleton.pyx`
+### Unit 18: T012
+Paths: sage-stubs/categories/category_types.pyi
+
 - [ ] T012 [US1] `categories/category_types.py`
+### Unit 19: T013
+Paths: sage-stubs/categories/category_with_axiom.pyi
+
 - [ ] T013 [US1] `categories/category_with_axiom.py`
+### Unit 20: T014
+Paths: sage-stubs/categories/objects.pyi
+
 - [ ] T014 [US1] `categories/objects.py`
+### Unit 21: T015
+Paths: sage-stubs/categories/primer.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T015 [US1] `sage-stubs/categories/primer.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`categories/primer.py`)
+### Unit 22: T016
+Paths: sage-stubs/structure/dynamic_class.pyi
+
 - [ ] T016 [US1] `structure/dynamic_class.py`
+### Unit 23: T017
+Paths: sage-stubs/structure/factory.pyi
+
 - [ ] T017 [US1] `structure/factory.pyx`
+### Unit 24: T018
+Paths: sage-stubs/structure/unique_representation.pyi
+
 - [ ] T018 [US1] `structure/unique_representation.py`
+### Unit 25: T019
+Paths: typing_tests/category_kernel/categories.py
+
 - [ ] T019 [US1] Group acceptance for Category and dynamic method providers: add the cases of spec.md for `C.parent_class`, `C.element_class` and `dynamic_class` to `typing_tests/category_kernel/categories.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
 
 ## Group: Maps, homsets, functors and coercion
 
 Group contracts: `typing_tests/category_kernel/homset.py`.
 
+### Unit 26: T020
+Paths: sage-stubs/categories/action.pyi
+
 - [ ] T020 [US1] `categories/action.pyx`
+### Unit 27: T021
+Paths: sage-stubs/categories/coercion_methods.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T021 [US1] `sage-stubs/categories/coercion_methods.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`categories/coercion_methods.pyx`)
+### Unit 28: T022
+Paths: sage-stubs/categories/covariant_functorial_construction.pyi
+
 - [ ] T022 [US1] `categories/covariant_functorial_construction.py`
+### Unit 29: T023
+Paths: sage-stubs/categories/functor.pyi
+
 - [ ] T023 [US1] `categories/functor.pyx`
+### Unit 30: T024
+Paths: sage-stubs/categories/homset.pyi
+
 - [ ] T024 [US1] `categories/homset.py`
+### Unit 31: T025
+Paths: sage-stubs/categories/homsets.pyi
+
 - [ ] T025 [US1] `categories/homsets.py`
+### Unit 32: T026
+Paths: sage-stubs/categories/map.pyi
+
 - [ ] T026 [US1] `categories/map.pyx`
+### Unit 33: T027
+Paths: sage-stubs/categories/morphism.pyi
+
 - [ ] T027 [US1] `categories/morphism.pyx`
+### Unit 34: T028
+Paths: sage-stubs/categories/poor_man_map.pyi
+
 - [ ] T028 [US1] `categories/poor_man_map.py`
+### Unit 35: T029
+Paths: sage-stubs/categories/pushout.pyi
+
 - [ ] T029 [US1] `categories/pushout.py`
+### Unit 36: T030
+Paths: sage-stubs/structure/coerce.pyi
+
 - [ ] T030 [US1] `structure/coerce.pyx`
+### Unit 37: T031
+Paths: sage-stubs/structure/coerce_actions.pyi
+
 - [ ] T031 [US1] `structure/coerce_actions.pyx`
+### Unit 38: T032
+Paths: sage-stubs/structure/coerce_dict.pyi
+
 - [ ] T032 [US1] `structure/coerce_dict.pyx`
+### Unit 39: T033
+Paths: sage-stubs/structure/coerce_exceptions.pyi
+
 - [ ] T033 [US1] `structure/coerce_exceptions.py`
+### Unit 40: T034
+Paths: sage-stubs/structure/coerce_maps.pyi
+
 - [ ] T034 [US1] `structure/coerce_maps.pyx`
+### Unit 41: T035
+Paths: typing_tests/category_kernel/homset.py
+
 - [ ] T035 [US1] Group acceptance for Maps, homsets, functors and coercion: add the cases of spec.md for `Hom(ZZ, ZZ)`, `f(y)`, `g * f`, `n * m`, `m * m`, `f.post_compose(g)` and the unchecked `coerce_map_from` result to `typing_tests/category_kernel/homset.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
 
 ## Group: Kernel decorators and Cython support
 
 Group contracts: `typing_tests/category_kernel/decorators.py`.
 
+### Unit 42: T036
+Paths: sage-stubs/cpython/atexit.pyi
+
 - [ ] T036 [US1] Remove `sage-stubs/cpython/atexit.pyi`: the pinned source has no `cpython/atexit.pyx` (removed between 10.10.beta8 and 11.0.beta5) and no stub imports it.
+### Unit 43: T037
+Paths: sage-stubs/cpython/builtin_types.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T037 [US1] `sage-stubs/cpython/builtin_types.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`cpython/builtin_types.pyx`)
+### Unit 44: T038
+Paths: sage-stubs/cpython/cython_metaclass.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T038 [US1] `sage-stubs/cpython/cython_metaclass.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`cpython/cython_metaclass.pyx`)
+### Unit 45: T039
+Paths: sage-stubs/cpython/debug.pyi
+
 - [ ] T039 [US1] `cpython/debug.pyx`
+### Unit 46: T040
+Paths: sage-stubs/cpython/dict_del_by_value.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T040 [US1] `sage-stubs/cpython/dict_del_by_value.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`cpython/dict_del_by_value.pyx`)
+### Unit 47: T041
+Paths: sage-stubs/cpython/getattr.pyi
+
 - [ ] T041 [US1] `cpython/getattr.pyx`
+### Unit 48: T042
+Paths: sage-stubs/cpython/string.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T042 [US1] `sage-stubs/cpython/string.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`cpython/string.pyx`)
+### Unit 49: T043
+Paths: sage-stubs/cpython/type.pyi
+
 - [ ] T043 [US1] `cpython/type.pyx`
+### Unit 50: T044
+Paths: sage-stubs/misc/abstract_method.pyi
+
 - [ ] T044 [US1] `misc/abstract_method.py`
+### Unit 51: T045
+Paths: sage-stubs/misc/bindable_class.pyi
+
 - [ ] T045 [US1] `misc/bindable_class.py`
+### Unit 52: T046
+Paths: sage-stubs/misc/c3.pyi
+
 - [ ] T046 [US1] `misc/c3.pyx`
+### Unit 53: T047
+Paths: sage-stubs/misc/c3_controlled.pyi
+
 - [ ] T047 [US1] `misc/c3_controlled.pyx`
+### Unit 54: T048
+Paths: sage-stubs/misc/cachefunc.pyi
+
 - [ ] T048 [US1] `misc/cachefunc.pyx`
+### Unit 55: T049
+Paths: sage-stubs/misc/classcall_metaclass.pyi
+
 - [ ] T049 [US1] `misc/classcall_metaclass.pyx`
+### Unit 56: T050
+Paths: sage-stubs/misc/decorators.pyi
+
 - [ ] T050 [US1] `misc/decorators.py`
+### Unit 57: T051
+Paths: sage-stubs/misc/fast_methods.pyi
+
 - [ ] T051 [US1] `misc/fast_methods.pyx`
+### Unit 58: T052
+Paths: sage-stubs/misc/lazy_attribute.pyi
+
 - [ ] T052 [US1] `misc/lazy_attribute.pyx`
+### Unit 59: T053
+Paths: sage-stubs/misc/lazy_import.pyi
+
 - [ ] T053 [US1] `misc/lazy_import.pyx`
+### Unit 60: T054
+Paths: sage-stubs/misc/lazy_import_cache.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T054 [US1] `sage-stubs/misc/lazy_import_cache.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`misc/lazy_import_cache.py`)
+### Unit 61: T055
+Paths: sage-stubs/misc/method_decorator.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T055 [US1] `sage-stubs/misc/method_decorator.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`misc/method_decorator.py`)
+### Unit 62: T056
+Paths: typing_tests/category_kernel/decorators.py
+
 - [ ] T056 [US1] Group acceptance for Kernel decorators and Cython support: add the cases of spec.md for `@cached_method` (`C().m()` is `int` under strict mode) to `typing_tests/category_kernel/decorators.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
 
 ## Group: Other structure primitives
 
 Group contracts: `typing_tests/category_kernel/structure_primitives.py`.
 
+### Unit 63: T057
+Paths: sage-stubs/structure/debug_options.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T057 [US1] `sage-stubs/structure/debug_options.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`structure/debug_options.pyx`)
+### Unit 64: T058
+Paths: sage-stubs/structure/factorization.pyi
+
 - [ ] T058 [US1] `structure/factorization.py`
+### Unit 65: T059
+Paths: sage-stubs/structure/factorization_integer.pyi
+
 - [ ] T059 [US1] `structure/factorization_integer.py`
+### Unit 66: T060
+Paths: sage-stubs/structure/formal_sum.pyi
+
 - [ ] T060 [US1] `structure/formal_sum.py`
+### Unit 67: T061
+Paths: sage-stubs/structure/gens_py.pyi
+
 - [ ] T061 [US1] `structure/gens_py.py`
+### Unit 68: T062
+Paths: sage-stubs/structure/global_options.pyi
+
 - [ ] T062 [US1] `structure/global_options.py`
+### Unit 69: T063
+Paths: sage-stubs/structure/list_clone.pyi
+
 - [ ] T063 [US1] `structure/list_clone.pyx`
+### Unit 70: T064
+Paths: sage-stubs/structure/list_clone_demo.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T064 [US1] `sage-stubs/structure/list_clone_demo.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`structure/list_clone_demo.pyx`)
+### Unit 71: T065
+Paths: sage-stubs/structure/list_clone_timings.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T065 [US1] `sage-stubs/structure/list_clone_timings.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`structure/list_clone_timings.py`)
+### Unit 72: T066
+Paths: sage-stubs/structure/list_clone_timings_cy.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T066 [US1] `sage-stubs/structure/list_clone_timings_cy.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`structure/list_clone_timings_cy.pyx`)
+### Unit 73: T067
+Paths: sage-stubs/structure/mutability.pyi
+
 - [ ] T067 [US1] `structure/mutability.pyx`
+### Unit 74: T068
+Paths: sage-stubs/structure/nonexact.pyi
+
 - [ ] T068 [US1] `structure/nonexact.py`
+### Unit 75: T071
+Paths: sage-stubs/structure/proof/proof.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T071 [US1] `sage-stubs/structure/proof/proof.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`structure/proof/proof.py`)
+### Unit 76: T072
+Paths: sage-stubs/structure/richcmp.pyi
+
 - [ ] T072 [US1] `structure/richcmp.pyx`
+### Unit 77: T073
+Paths: sage-stubs/structure/sequence.pyi
+
 - [ ] T073 [US1] `structure/sequence.py`
+### Unit 78: T074
+Paths: sage-stubs/structure/set_factories.pyi
+
 - [ ] T074 [US1] `structure/set_factories.py`
+### Unit 79: T075
+Paths: sage-stubs/structure/set_factories_example.pyi, .agents/phases/phase-01-exempt.md
+
 - [ ] T075 [US1] `sage-stubs/structure/set_factories_example.pyi` — historical exemption: keep the exemption only if FR-006 holds (no Python-reachable consumer API); otherwise remove its bullet from `.agents/phases/phase-01-exempt.md` and give the stub full parity under module items 1-4 (`structure/set_factories_example.py`)
+### Unit 80: T076
+Paths: sage-stubs/structure/support_view.pyi
+
 - [ ] T076 [US1] `structure/support_view.py`
+### Unit 81: T077
+Paths: typing_tests/category_kernel/structure_primitives.py
+
 - [ ] T077 [US1] Group acceptance for Other structure primitives: add the cases of spec.md for `UniqueFactory` (`F(*args)`) to `typing_tests/category_kernel/structure_primitives.py`; it passes, and the full-tree comparison of the Acceptance section shows no new error.
 
 ## Feature acceptance
+
+### Unit 82: T078
+Paths: typing_tests/category_kernel/**, scripts/check_category_kernel.py
 
 - [ ] T078 Verify the complete feature: the scenarios of spec.md pass in both analyzers; `scripts/check_category_kernel.py` passes; the full-tree comparison shows no new error; the coverage report lists every in-scope module of this feature as covered and each remaining exemption of this feature (FR-006) as exempt.
