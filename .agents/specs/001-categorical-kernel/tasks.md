@@ -78,7 +78,7 @@ Paths: .agents/specs/001-categorical-kernel/tasks.md
 ### Unit 7d: T100c
 Paths: justfile
 
-- [ ] T100c Planner. Make the repository's private `test-commit` own the complete submission policy for every Spec Kit implementer. Verify the committed contents through the native task boundary.
+- [x] T100c Planner. Make the repository's private `test-commit` own the complete submission policy for every Spec Kit implementer. Verify the committed contents through the native task boundary.
 
 ### Unit R101: T101
 Paths: sage-stubs/structure/element.pyi, sage-stubs/structure/gens_py.pyi, sage-stubs/structure/indexed_generators.pyi, sage-stubs/structure/list_clone_demo.pyi, sage-stubs/structure/list_clone_timings.pyi, sage-stubs/structure/list_clone_timings_cy.pyi, sage-stubs/structure/mutability.pyi, sage-stubs/structure/richcmp.pyi

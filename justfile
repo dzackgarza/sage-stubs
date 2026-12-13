@@ -49,19 +49,13 @@ test-prepare:
     uv pip install --python .venv/bin/python 'mypy==2.0.0' ruff basedpyright semgrep build
 
 [private]
-[positional-arguments]
-_format-commit +paths:
-    @ruff check --quiet --config pyproject.toml --select I001 --fix -- "$@"
-    @ruff format --quiet --config pyproject.toml -- "$@"
-
-[private]
 test-commit:
     #!/usr/bin/env bash
     set -uo pipefail
     status=0
+    just _staged-stubs || status=1
     ai-review-ci local-check --scope staged || status=1
     python3 scripts/check_guardrails.py || status=1
-    just _staged-stubs || status=1
     just _static || status=1
     exit "$status"
 
@@ -180,8 +174,16 @@ _staged-stubs:
     python3 "$tmp/scripts/check_quality_config.py"
     git diff --cached --name-only --diff-filter=ACMR -z -- '*.py' '*.pyi' > "$tmp/paths"
     if [[ -s "$tmp/paths" ]]; then
-        git checkout-index --prefix="$tmp/" -z --stdin < "$tmp/paths"
+        git checkout-index --force --prefix="$tmp/" -z --stdin < "$tmp/paths"
         mapfile -d '' -t paths < "$tmp/paths"
+        for file in "${paths[@]}"; do
+            [[ -f "$tmp/$file" && ! -L "$tmp/$file" ]] || exit 1
+        done
+        (cd "$tmp" && ruff check --fix-only --no-unsafe-fixes -- "${paths[@]}" && ruff format -- "${paths[@]}")
+        git --work-tree="$tmp" diff --no-ext-diff --binary -- "${paths[@]}" > "$tmp/fixes.patch"
+        if [[ -s "$tmp/fixes.patch" ]]; then
+            git apply --index "$tmp/fixes.patch"
+        fi
         for i in "${!paths[@]}"; do paths[$i]="$tmp/${paths[$i]}"; done
         stubs=()
         for file in "${paths[@]}"; do
