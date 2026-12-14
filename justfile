@@ -144,6 +144,10 @@ _static:
             json.dump({"reports": reports}, out)
         os.replace(out.name, cache)
     touched = set(git("diff", "--cached", "--name-only", "--", *targets).splitlines())
+    run = os.environ.get("SPECKIT_GIT_RUN")
+    if repairing and run and os.environ.get("SPECKIT_GIT_STEP") == "git-commit-execute":
+        binding = json.loads((Path(".specify/workflows/runs") / run / "binding.json").read_text())
+        touched.update(git("ls-files", "--", *(f":(glob){path}" for path in binding["paths"])).splitlines())
     def identity(line):
         return re.sub(r":\d+:\d+:", ":", line, count=1)
 

@@ -161,7 +161,7 @@ Paths: justfile
 ### Unit 7e: T100d
 Paths: justfile
 
-- [ ] T100d id = "T100d"
+- [x] T100d id = "T100d"
     order = 11
     prerequisites = ["T100c"]
     requirements = ["FR-008"]
