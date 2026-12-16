@@ -90,6 +90,10 @@ the selected contract rather than unrelated dependency files.
 | Review | PR reviewer | Mathematical source correspondence, ownership, completeness and acceptance evidence |
 
 Git hooks delegate changed-file syntax to the shared `ai-review-ci` checker.
+
+The [feedback-loop specification](.agents/feedback-loop.md) records each command's
+actual scope, bound and timing record, and which shared feedback defaults are not
+yet met.
 Sage-specific rules and quality-configuration invariants live under
 `scripts/`, `.semgrep/` and the project typing configuration. Workflows
 call the private CI recipe's individual gates and retain their reports.
