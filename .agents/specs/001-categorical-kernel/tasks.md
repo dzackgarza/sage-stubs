@@ -173,7 +173,7 @@ Paths: justfile
 ### Unit R101: T101
 Paths: sage-stubs/structure/element.pyi, sage-stubs/structure/gens_py.pyi, sage-stubs/structure/indexed_generators.pyi, sage-stubs/structure/list_clone_demo.pyi, sage-stubs/structure/list_clone_timings.pyi, sage-stubs/structure/list_clone_timings_cy.pyi, sage-stubs/structure/mutability.pyi, sage-stubs/structure/richcmp.pyi
 
-- [ ] T101 id = "T101"
+- [x] T101 id = "T101"
     order = 12
     prerequisites = ["T100d"]
     requirements = []
