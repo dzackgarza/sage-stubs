@@ -1,4 +1,5 @@
-from collections.abc import Callable, Hashable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
+from types import NotImplementedType
 from typing import Generic, Self, TypeVar, overload
 
 from sage.categories.action import Action
@@ -20,24 +21,12 @@ type ParentCallAtom = Element | SageCoercionAtom
 type ParentCallInput = ParentCallAtom | Sequence[ParentCallAtom]
 type ElementConstructorInput = ParentCallInput
 type MembershipInput = ElementConstructorInput
-type SetObjectInput = (
-    CategoryObject | Iterable[Element | Hashable | list[Hashable]] | None
-)
-type AlgebraPrintOption = (
-    str
-    | bool
-    | tuple[str, str]
-    | list[str]
-    | dict[Hashable, str]
-    | Sequence[str]
-    | Callable[[Element], Hashable]
-    | None
-)
 type _TesterOption = bool | int | str | None
 type _CoercionSource = Parent | type[Element]
 type _CoercionResult = Element | bool | Callable[..., Element] | None
 
 _E = TypeVar("_E", default=Element, covariant=True)
+_CodomainElement = TypeVar("_CodomainElement", default=Element)
 _SourceElement = TypeVar("_SourceElement")
 
 def is_Parent(x: object) -> bool: ...
@@ -56,9 +45,15 @@ class Parent(CategoryObject, Generic[_E]):
     @overload
     def Hom(
         self,
-        codomain: SageObject,
+        codomain: Parent[_CodomainElement],
         category: Sets,
-    ) -> Homset[SetMorphism, Element, Element]: ...
+    ) -> Homset[SetMorphism[_E, _CodomainElement], _E, _CodomainElement]: ...
+    @overload
+    def Hom(
+        self,
+        codomain: Parent[_CodomainElement],
+        category: Category | None = ...,
+    ) -> Homset[Map[_E, _CodomainElement], _E, _CodomainElement]: ...
     @overload
     def Hom(
         self,
@@ -91,7 +86,7 @@ class Parent(CategoryObject, Generic[_E]):
         **kwds: ElementConstructorInput,
     ) -> _E: ...
     def __mul__(self, x: Element) -> SageObject: ...
-    def __pow__(self, x: int | Integer, mod: object) -> Parent: ...
+    def __pow__(self, x: int | Integer, mod: object) -> Parent | NotImplementedType: ...
     def __getitem__(self, n: int, /) -> Element | Parent | Sequence[Element]: ...
     def _is_valid_homomorphism_(
         self,

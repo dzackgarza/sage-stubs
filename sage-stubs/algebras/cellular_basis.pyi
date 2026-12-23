@@ -1,6 +1,4 @@
-from __future__ import annotations
-
-from collections.abc import Callable, Hashable, Iterator
+from collections.abc import Callable, Hashable, Iterator, Sequence
 from types import NotImplementedType
 from typing import Generic, Protocol, Self, TypeVar
 
@@ -8,8 +6,19 @@ from sage.categories.category import Category
 from sage.combinat.free_module import CombinatorialFreeModule
 from sage.combinat.posets.posets import FinitePoset
 from sage.rings.integer import Integer
-from sage.structure.element import RingElement
-from sage.structure.parent import AlgebraPrintOption, Parent
+from sage.structure.element import Element, RingElement
+from sage.structure.parent import Parent
+
+type AlgebraPrintOption = (
+    str
+    | bool
+    | tuple[str, str]
+    | list[str]
+    | dict[Hashable, str]
+    | Sequence[str]
+    | Callable[[Element], Hashable]
+    | None
+)
 
 _Coefficient = TypeVar(
     "_Coefficient",
